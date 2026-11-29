@@ -3,1557 +3,1710 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Meus Remédios - Controle para Idosos, Cuidadores e Familiares</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <title>Meus Remédios - Controle do Paciente</title>
     <style>
-        * {
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-            -webkit-tap-highlight-color: transparent;
+        :root {
+            --primary: #0f766e;
+            --primary-dark: #115e59;
+            --primary-light: #ccfbf1;
+            --bg-body: #e2e8f0;
+            --bg-app: #f8fafc;
+            --card: #ffffff;
+            --text: #0f172a;
+            --text-muted: #475569;
+            --border: #cbd5e1;
+            --success: #15803d;
+            --success-bg: #dcfce7;
+            --warning: #b45309;
+            --warning-bg: #fef3c7;
+            --danger: #b91c1c;
+            --danger-bg: #fee2e2;
+            --radius: 16px;
         }
-        body {
-            background-color: #cbd5e1;
+
+        * {
+            box-sizing: border-box;
             margin: 0;
             padding: 0;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            -webkit-tap-highlight-color: transparent;
         }
-        .no-scrollbar::-webkit-scrollbar {
+
+        body {
+            background-color: var(--bg-body);
+            color: var(--text);
+            display: flex;
+            justify-content: center;
+            min-height: 100vh;
+        }
+
+        /* Estrutura estilo App Mobile (centralizada no PC) */
+        .app-shell {
+            width: 100%;
+            max-width: 480px;
+            background-color: var(--bg-app);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 0 30px rgba(15, 23, 42, 0.15);
+            position: relative;
+        }
+
+        /* Tela de Autenticação */
+        .auth-screen {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 24px 20px;
+            background: linear-gradient(180deg, #0f766e 0%, #115e59 42%, #f8fafc 42%);
+        }
+
+        .auth-brand {
+            text-align: center;
+            color: #ffffff;
+            margin-bottom: 24px;
+        }
+
+        .auth-brand .icon {
+            font-size: 3.2rem;
+            display: block;
+            margin-bottom: 6px;
+        }
+
+        .auth-brand h1 {
+            font-size: 1.75rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+        }
+
+        .auth-brand p {
+            font-size: 0.98rem;
+            opacity: 0.95;
+            margin-top: 4px;
+        }
+
+        .auth-card {
+            background: var(--card);
+            border-radius: 22px;
+            padding: 22px 20px;
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.12);
+            border: 1px solid var(--border);
+        }
+
+        .auth-tabs {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            background: #f1f5f9;
+            padding: 6px;
+            border-radius: 14px;
+            margin-bottom: 20px;
+        }
+
+        .auth-tab {
+            border: none;
+            background: transparent;
+            padding: 12px 8px;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--text-muted);
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .auth-tab.active {
+            background: #ffffff;
+            color: var(--primary);
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+        }
+
+        /* Formulários com legibilidade alta */
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: 6px;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 14px;
+            font-size: 1.05rem;
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            background: #ffffff;
+            color: var(--text);
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: var(--primary);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 14px;
+            font-size: 1.08rem;
+            font-weight: 800;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: transform 0.1s, opacity 0.2s;
+        }
+
+        .btn:active {
+            transform: scale(0.98);
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: #ffffff;
+            box-shadow: 0 4px 12px rgba(15, 118, 110, 0.28);
+        }
+
+        .btn-secondary {
+            background: #e2e8f0;
+            color: var(--text);
+        }
+
+        .btn-danger {
+            background: var(--danger-bg);
+            color: var(--danger);
+        }
+
+        .btn-sm {
+            padding: 9px 12px;
+            font-size: 0.92rem;
+            border-radius: 10px;
+            width: auto;
+        }
+
+        .alert-box {
+            padding: 12px 14px;
+            border-radius: 12px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            margin-bottom: 14px;
+            line-height: 1.4;
+        }
+
+        .alert-error {
+            background: var(--danger-bg);
+            color: var(--danger);
+            border: 1px solid #fca5a5;
+        }
+
+        .alert-info {
+            background: #e0f2fe;
+            color: #0369a1;
+            border: 1px solid #7dd3fc;
+        }
+
+        .alert-warning {
+            background: var(--warning-bg);
+            color: var(--warning);
+            border: 1px solid #fcd34d;
+        }
+
+        /* Cabeçalho Principal do App */
+        .app-header {
+            background: var(--primary);
+            color: #ffffff;
+            padding: 16px 18px;
+            position: sticky;
+            top: 0;
+            z-index: 20;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .patient-badge {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            background: rgba(255, 255, 255, 0.14);
+            padding: 8px 12px;
+            border-radius: 12px;
+            flex: 1;
+            min-width: 0;
+        }
+
+        .patient-badge .avatar {
+            font-size: 1.5rem;
+            background: #ffffff;
+            color: var(--primary);
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            font-weight: 800;
+        }
+
+        .patient-info {
+            overflow: hidden;
+        }
+
+        .patient-info small {
+            display: block;
+            font-size: 0.78rem;
+            opacity: 0.9;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .patient-info strong {
+            display: block;
+            font-size: 1.05rem;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        .icon-btn {
+            background: rgba(255, 255, 255, 0.18);
+            border: none;
+            color: #ffffff;
+            padding: 10px 12px;
+            border-radius: 12px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .sync-status {
+            margin-top: 8px;
+            font-size: 0.82rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            opacity: 0.95;
+        }
+
+        /* Conteúdo Principal */
+        .app-content {
+            flex: 1;
+            padding: 16px 16px 96px 16px;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 14px;
+            gap: 10px;
+        }
+
+        .section-title {
+            font-size: 1.3rem;
+            font-weight: 800;
+            color: var(--text);
+        }
+
+        /* Navegador de Data na Agenda */
+        .date-bar {
+            background: var(--card);
+            border-radius: var(--radius);
+            padding: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border: 1px solid var(--border);
+            margin-bottom: 14px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+        }
+
+        .date-nav-btn {
+            background: #f1f5f9;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            width: 44px;
+            height: 44px;
+            font-size: 1.3rem;
+            font-weight: 800;
+            cursor: pointer;
+            color: var(--text);
+        }
+
+        .date-center {
+            text-align: center;
+        }
+
+        .date-center input[type="date"] {
+            border: none;
+            font-size: 1.05rem;
+            font-weight: 800;
+            color: var(--primary);
+            background: transparent;
+            text-align: center;
+            cursor: pointer;
+        }
+
+        .date-label {
+            font-size: 0.88rem;
+            color: var(--text-muted);
+            font-weight: 600;
+            margin-top: 2px;
+        }
+
+        /* Barra de Progresso */
+        .progress-card {
+            background: var(--card);
+            border-radius: var(--radius);
+            padding: 14px 16px;
+            border: 1px solid var(--border);
+            margin-bottom: 16px;
+        }
+
+        .progress-top {
+            display: flex;
+            justify-content: space-between;
+            font-weight: 700;
+            font-size: 0.98rem;
+            margin-bottom: 8px;
+        }
+
+        .progress-track {
+            height: 12px;
+            background: #e2e8f0;
+            border-radius: 99px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--success);
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        /* Cartões de Itens */
+        .card {
+            background: var(--card);
+            border-radius: var(--radius);
+            padding: 16px;
+            margin-bottom: 14px;
+            border: 2px solid var(--border);
+            box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+        }
+
+        .card.taken {
+            border-color: #86efac;
+            background: #f0fdf4;
+        }
+
+        .dose-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+
+        .time-pill {
+            background: var(--primary-light);
+            color: var(--primary-dark);
+            font-size: 1.2rem;
+            font-weight: 900;
+            padding: 6px 14px;
+            border-radius: 12px;
+        }
+
+        .card.taken .time-pill {
+            background: var(--success-bg);
+            color: var(--success);
+        }
+
+        .med-title {
+            font-size: 1.22rem;
+            font-weight: 800;
+            color: var(--text);
+            margin-bottom: 4px;
+        }
+
+        .med-sub {
+            font-size: 0.96rem;
+            color: var(--text-muted);
+            margin-bottom: 12px;
+            line-height: 1.4;
+        }
+
+        .dose-btn {
+            width: 100%;
+            padding: 14px;
+            border-radius: 12px;
+            border: none;
+            font-size: 1.05rem;
+            font-weight: 800;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .dose-btn.pending {
+            background: var(--primary);
+            color: #ffffff;
+        }
+
+        .dose-btn.done {
+            background: var(--success);
+            color: #ffffff;
+        }
+
+        /* Badges de Estoque / Validade */
+        .badge-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin: 10px 0 12px 0;
+        }
+
+        .badge {
+            padding: 6px 10px;
+            border-radius: 8px;
+            font-size: 0.88rem;
+            font-weight: 700;
+        }
+
+        .badge-ok { background: var(--success-bg); color: var(--success); }
+        .badge-warn { background: var(--warning-bg); color: var(--warning); }
+        .badge-danger { background: var(--danger-bg); color: var(--danger); }
+        .badge-neutral { background: #f1f5f9; color: var(--text-muted); }
+
+        .stock-actions {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            padding-top: 10px;
+            border-top: 1px solid #e2e8f0;
+        }
+
+        .stock-btn {
+            flex: 1;
+            min-width: 70px;
+            padding: 10px 8px;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            background: #f8fafc;
+            font-weight: 800;
+            font-size: 0.95rem;
+            cursor: pointer;
+            color: var(--text);
+        }
+
+        .stock-btn:active {
+            background: #e2e8f0;
+        }
+
+        /* Atalhos de Validade de Receita */
+        .shortcut-row {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 6px;
+            margin-top: 8px;
+        }
+
+        .shortcut-btn {
+            padding: 8px 4px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            background: #f1f5f9;
+            font-size: 0.85rem;
+            font-weight: 700;
+            cursor: pointer;
+            color: var(--primary-dark);
+        }
+
+        /* Barra de Navegação Inferior */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+            max-width: 480px;
+            background: #ffffff;
+            border-top: 2px solid var(--border);
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            padding: 6px 4px 10px 4px;
+            z-index: 30;
+            box-shadow: 0 -4px 15px rgba(0, 0, 0, 0.06);
+        }
+
+        .nav-item {
+            border: none;
+            background: transparent;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 3px;
+            padding: 6px 2px;
+            color: var(--text-muted);
+            font-size: 0.82rem;
+            font-weight: 700;
+            cursor: pointer;
+            border-radius: 12px;
+        }
+
+        .nav-item .nav-icon {
+            font-size: 1.45rem;
+        }
+
+        .nav-item.active {
+            color: var(--primary);
+            background: var(--primary-light);
+        }
+
+        /* Modal */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.65);
             display: none;
+            align-items: flex-end;
+            justify-content: center;
+            z-index: 50;
         }
-        .no-scrollbar {
-            -ms-overflow-style: none;
-            scrollbar-width: none;
+
+        .modal-backdrop.open {
+            display: flex;
         }
-        @keyframes modalFadeUp {
-            0% { transform: translateY(16px) scale(0.98); opacity: 0; }
-            100% { transform: translateY(0) scale(1); opacity: 1; }
+
+        .modal-box {
+            background: #ffffff;
+            width: 100%;
+            max-width: 480px;
+            max-height: 92vh;
+            overflow-y: auto;
+            border-radius: 24px 24px 0 0;
+            padding: 22px 20px 30px 20px;
+            animation: slideUp 0.2s ease-out;
         }
-        .animate-modal {
-            animation: modalFadeUp 0.2s ease-out forwards;
+
+        @keyframes slideUp {
+            from { transform: translateY(100%); }
+            to { transform: translateY(0); }
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 18px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .modal-header h3 {
+            font-size: 1.25rem;
+            font-weight: 800;
+        }
+
+        .close-btn {
+            background: #f1f5f9;
+            border: none;
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            font-size: 1.2rem;
+            font-weight: 800;
+            cursor: pointer;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 36px 20px;
+            background: #ffffff;
+            border-radius: var(--radius);
+            border: 2px dashed var(--border);
+            color: var(--text-muted);
+        }
+
+        .empty-state .empty-icon {
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .hidden {
+            display: none !important;
         }
     </style>
 </head>
-<body class="min-h-screen flex justify-center items-start sm:py-6 bg-slate-300 text-slate-900">
+<body>
 
-    <!-- Container Estilo Aplicativo Mobile (100% no celular, moldura 480px centralizada no PC) -->
-    <div id="app-container" class="w-full max-w-[480px] min-h-screen sm:min-h-[850px] sm:max-h-[920px] bg-slate-50 sm:rounded-[2.5rem] sm:shadow-2xl sm:border-[6px] sm:border-slate-800 flex flex-col relative overflow-hidden">
+<div class="app-shell">
 
-        <!-- =====================================================================
-             TELA 1: ACESSO SIMPLIFICADO (IDOSOS, CUIDADORES E FAMILIARES)
-             ===================================================================== -->
-        <div id="screen-login" class="flex-1 flex flex-col justify-between bg-slate-50 overflow-y-auto">
-            <div>
-                <!-- Topo Acolhedor e de Alto Contraste -->
-                <div class="bg-gradient-to-br from-teal-700 via-teal-800 to-emerald-900 text-white px-6 pt-10 pb-12 rounded-b-[2.5rem] shadow-lg text-center">
-                    <div class="w-20 h-20 mx-auto bg-white/15 backdrop-blur-xs rounded-3xl flex items-center justify-center mb-4 border-2 border-white/25 shadow-inner">
-                        <span class="text-5xl">💊</span>
-                    </div>
-                    <h1 class="text-3xl font-black tracking-tight">Meus Remédios</h1>
-                    <p class="text-base text-teal-100 mt-2 font-semibold leading-snug">
-                        Agenda de horários, estoque e receitas do posto sincronizados para toda a família.
-                    </p>
-                </div>
-
-                <!-- Cartão de Login -->
-                <div class="px-5 -mt-6">
-                    <div class="bg-white rounded-3xl p-6 shadow-xl border-2 border-slate-200">
-                        <div class="text-center mb-5">
-                            <h2 class="text-xl font-black text-slate-900">Entrar na Pasta do Idoso(a)</h2>
-                            <p class="text-sm text-slate-600 mt-1 font-medium leading-relaxed">
-                                Digite o nome e 4 números. Se for o primeiro acesso, criamos a pasta automaticamente!
-                            </p>
-                        </div>
-
-                        <!-- Alerta de Erro de Validação -->
-                        <div id="login-alert" class="hidden mb-4 p-4 rounded-2xl bg-rose-50 border-2 border-rose-300 text-rose-900 text-sm font-extrabold flex items-start gap-2.5">
-                            <span class="text-lg leading-none">⚠️</span>
-                            <span id="login-alert-text">Preencha o nome e os 4 números.</span>
-                        </div>
-
-                        <form id="login-form" onsubmit="handleUserLogin(event)" class="space-y-5">
-                            <div>
-                                <label for="login-elder-name" class="block text-base font-extrabold text-slate-800 mb-2">
-                                    1. Nome do Idoso(a)
-                                </label>
-                                <input
-                                    type="text"
-                                    id="login-elder-name"
-                                    required
-                                    autocomplete="name"
-                                    placeholder="Ex: Dona Maria"
-                                    class="w-full px-4 py-4 bg-slate-50 border-2 border-slate-300 rounded-2xl text-lg font-bold text-slate-900 placeholder-slate-400 focus:outline-none focus:border-teal-600 focus:bg-white transition"
-                                >
-                            </div>
-
-                            <div>
-                                <label for="login-elder-pin" class="block text-base font-extrabold text-slate-800 mb-2">
-                                    2. Senha de 4 Números
-                                </label>
-                                <div class="relative">
-                                    <input
-                                        type="tel"
-                                        inputmode="numeric"
-                                        pattern="[0-9]{4}"
-                                        maxlength="4"
-                                        id="login-elder-pin"
-                                        required
-                                        placeholder="Ex: 1950"
-                                        class="w-full pl-4 pr-14 py-4 bg-slate-50 border-2 border-slate-300 rounded-2xl text-2xl tracking-[0.45em] font-black text-slate-900 placeholder-slate-400 placeholder:tracking-normal placeholder:text-lg placeholder:font-bold focus:outline-none focus:border-teal-600 focus:bg-white transition"
-                                    >
-                                    <button
-                                        type="button"
-                                        onclick="togglePinVisibility()"
-                                        title="Mostrar ou ocultar números"
-                                        class="absolute right-3 top-1/2 -translate-y-1/2 p-2.5 text-slate-500 hover:text-slate-900 rounded-xl"
-                                    >
-                                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                                            <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
-                                            <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
-                                        </svg>
-                                    </button>
-                                </div>
-                                <p class="text-xs text-slate-500 font-semibold mt-1.5">
-                                    Use os mesmos 4 números no celular dos cuidadores e familiares para verem tudo juntos.
-                                </p>
-                            </div>
-
-                            <button
-                                type="submit"
-                                id="btn-submit-login"
-                                class="w-full py-4 px-5 rounded-2xl bg-teal-700 hover:bg-teal-800 active:scale-[0.98] text-white font-black text-lg shadow-lg transition flex items-center justify-center gap-2"
-                            >
-                                <span id="btn-submit-login-text">Entrar nos Meus Remédios ➜</span>
-                            </button>
-                        </form>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Rodapé de Status da Conexão -->
-            <div class="p-6 text-center space-y-2">
-                <div id="login-connection-badge" class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-extrabold bg-slate-200 text-slate-700">
-                    <span class="w-2.5 h-2.5 rounded-full bg-slate-500"></span>
-                    <span>Verificando conexão...</span>
-                </div>
-                <p class="text-xs text-slate-600 font-medium leading-relaxed max-w-[340px] mx-auto">
-                    🔒 Cada idoso(a) possui sua pasta exclusiva para não misturar receitas nem horários.
-                </p>
-            </div>
+    <!-- ==================== TELA DE LOGIN / CADASTRO ==================== -->
+    <div id="authScreen" class="auth-screen">
+        <div class="auth-brand">
+            <span class="icon">💊</span>
+            <h1>Controle de Remédios</h1>
+            <p>Agenda sincronizada para cuidadores e familiares</p>
         </div>
 
-        <!-- =====================================================================
-             TELA 2: APLICATIVO PRINCIPAL (APÓS LOGIN)
-             ===================================================================== -->
-        <div id="screen-main" class="hidden flex-1 flex flex-col h-full overflow-hidden">
+        <div class="auth-card">
+            <div id="firebaseWarning" class="alert-box alert-warning hidden">
+                ⚠️ <strong>Aviso:</strong> Cole as chaves do seu Firebase no início do código (<code>MEU_FIREBASE</code>) para sincronizar na nuvem.
+            </div>
 
-            <!-- Cabeçalho Superior Fixo -->
-            <header class="bg-teal-800 text-white px-4 pt-4 pb-3.5 shadow-md shrink-0 z-10">
-                <div class="flex items-center justify-between gap-2">
-                    <div class="min-w-0">
-                        <div class="flex items-center gap-2">
-                            <span class="text-xl">👤</span>
-                            <h1 id="header-elder-title" class="text-lg font-black truncate">Dona Maria</h1>
-                        </div>
-                        <div class="mt-1">
-                            <span id="header-sync-badge" class="inline-flex items-center gap-1.5 text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-white/15 text-teal-50">
-                                <span id="header-sync-dot" class="w-2 h-2 rounded-full bg-emerald-300"></span>
-                                <span id="header-sync-text">Modo Local</span>
-                            </span>
-                        </div>
-                    </div>
+            <div class="auth-tabs">
+                <button type="button" id="tabLoginBtn" class="auth-tab active" onclick="switchAuthMode('login')">Entrar</button>
+                <button type="button" id="tabRegisterBtn" class="auth-tab" onclick="switchAuthMode('register')">Criar Cadastro</button>
+            </div>
 
-                    <button
-                        type="button"
-                        onclick="handleUserLogout()"
-                        class="px-3.5 py-2.5 rounded-2xl bg-white/15 hover:bg-white/25 active:scale-95 text-white text-xs font-black border border-white/25 transition shrink-0"
-                    >
-                        🚪 Sair / Trocar
-                    </button>
+            <div id="authErrorBox" class="alert-box alert-error hidden"></div>
+
+            <form id="authForm" onsubmit="handleAuthSubmit(event)">
+                <!-- Campo extra exibido apenas ao Criar Cadastro -->
+                <div id="patientNameGroup" class="form-group hidden">
+                    <label for="regPatientName">Nome Completo do Paciente *</label>
+                    <input type="text" id="regPatientName" placeholder="Ex: Maria Aparecida da Silva">
                 </div>
-            </header>
 
-            <!-- Área Central Rolável -->
-            <main class="flex-1 overflow-y-auto px-4 pt-4 pb-28 space-y-4">
+                <div class="form-group">
+                    <label for="authEmail">E-mail de Acesso *</label>
+                    <input type="email" id="authEmail" required placeholder="exemplo@email.com">
+                </div>
 
-                <!-- ===============================================================
-                     ABA 1: AGENDA DIÁRIA DE DOSES
-                     =============================================================== -->
-                <section id="view-agenda" class="space-y-4">
-                    <!-- Cartão de Navegação de Data e Progresso -->
-                    <div class="bg-white rounded-3xl p-4 shadow-xs border-2 border-slate-200">
-                        <div class="grid grid-cols-3 gap-2 mb-3">
-                            <button type="button" onclick="changeAgendaDateBy(-1)" class="py-2.5 px-2 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-900 text-xs font-black active:scale-95 transition">
-                                ◀ Ontem
-                            </button>
-                            <button type="button" onclick="resetAgendaToToday()" class="py-2.5 px-2 rounded-2xl bg-teal-50 hover:bg-teal-100 text-teal-900 border-2 border-teal-200 text-xs font-black active:scale-95 transition">
-                                📅 Hoje
-                            </button>
-                            <button type="button" onclick="changeAgendaDateBy(1)" class="py-2.5 px-2 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-900 text-xs font-black active:scale-95 transition">
-                                Amanhã ▶
-                            </button>
-                        </div>
+                <div class="form-group">
+                    <label for="authPassword">Senha (mínimo 6 caracteres) *</label>
+                    <input type="password" id="authPassword" required minlength="6" placeholder="Digite sua senha">
+                </div>
 
-                        <div class="flex items-center justify-between gap-2 bg-slate-50 p-3 rounded-2xl border border-slate-200">
-                            <div>
-                                <p id="agenda-day-label" class="text-lg font-black text-slate-900 capitalize">Hoje</p>
-                                <p id="agenda-date-br" class="text-xs font-bold text-slate-500">29/11/2026</p>
-                            </div>
-                            <input
-                                type="date"
-                                id="agenda-date-input"
-                                onchange="selectAgendaDate(this.value)"
-                                class="px-3 py-2 rounded-xl border-2 border-slate-300 bg-white text-sm font-extrabold text-slate-900 focus:outline-none focus:border-teal-600"
-                            >
-                        </div>
-
-                        <!-- Barra de Progresso -->
-                        <div class="mt-4">
-                            <div class="flex items-center justify-between text-xs font-extrabold mb-1.5">
-                                <span class="text-slate-700">Doses tomadas neste dia</span>
-                                <span id="agenda-progress-text" class="text-teal-800">0 de 0 tomados</span>
-                            </div>
-                            <div class="w-full h-4 bg-slate-200 rounded-full overflow-hidden">
-                                <div id="agenda-progress-fill" class="h-full bg-emerald-600 rounded-full transition-all duration-300" style="width: 0%"></div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Botão + Agendar Horário -->
-                    <button
-                        type="button"
-                        onclick="openScheduleModal()"
-                        class="w-full py-4 px-5 rounded-2xl bg-teal-700 hover:bg-teal-800 active:scale-[0.99] text-white font-black text-base shadow-md flex items-center justify-center gap-2 transition"
-                    >
-                        <span class="text-xl">⏰</span>
-                        <span>+ Agendar Horário</span>
-                    </button>
-
-                    <!-- Lista de Horários do Dia -->
-                    <div id="agenda-items-container" class="space-y-3"></div>
-                </section>
-
-                <!-- ===============================================================
-                     ABA 2: REMÉDIOS E ESTOQUE
-                     =============================================================== -->
-                <section id="view-remedios" class="hidden space-y-4">
-                    <div class="bg-white rounded-3xl p-4 shadow-xs border-2 border-slate-200 flex items-center justify-between gap-3">
-                        <div>
-                            <h2 class="text-lg font-black text-slate-900">Estoque de Remédios</h2>
-                            <p class="text-xs font-semibold text-slate-600">Controle de caixas, comprimidos e validade</p>
-                        </div>
-                        <span id="meds-total-pill" class="px-3 py-1.5 rounded-xl bg-teal-50 text-teal-900 font-black text-xs border border-teal-200 shrink-0">
-                            0 itens
-                        </span>
-                    </div>
-
-                    <button
-                        type="button"
-                        onclick="openMedicationModal()"
-                        class="w-full py-4 px-5 rounded-2xl bg-teal-700 hover:bg-teal-800 active:scale-[0.99] text-white font-black text-base shadow-md flex items-center justify-center gap-2 transition"
-                    >
-                        <span class="text-xl">💊</span>
-                        <span>+ Cadastrar Novo Remédio</span>
-                    </button>
-
-                    <!-- Lista de Remédios -->
-                    <div id="medications-items-container" class="space-y-3"></div>
-                </section>
-
-                <!-- ===============================================================
-                     ABA 3: RECEITAS DO POSTO DE SAÚDE
-                     =============================================================== -->
-                <section id="view-receitas" class="hidden space-y-4">
-                    <div class="bg-white rounded-3xl p-4 shadow-xs border-2 border-slate-200 flex items-center justify-between gap-3">
-                        <div>
-                            <h2 class="text-lg font-black text-slate-900">Receitas do Posto</h2>
-                            <p class="text-xs font-semibold text-slate-600">Acompanhe o vencimento para renovar no posto</p>
-                        </div>
-                        <span id="rx-total-pill" class="px-3 py-1.5 rounded-xl bg-teal-50 text-teal-900 font-black text-xs border border-teal-200 shrink-0">
-                            0 receitas
-                        </span>
-                    </div>
-
-                    <button
-                        type="button"
-                        onclick="openPrescriptionModal()"
-                        class="w-full py-4 px-5 rounded-2xl bg-teal-700 hover:bg-teal-800 active:scale-[0.99] text-white font-black text-base shadow-md flex items-center justify-center gap-2 transition"
-                    >
-                        <span class="text-xl">📋</span>
-                        <span>+ Nova Receita do Posto</span>
-                    </button>
-
-                    <!-- Lista de Receitas -->
-                    <div id="prescriptions-items-container" class="space-y-3"></div>
-                </section>
-
-            </main>
-
-            <!-- Barra de Navegação Inferior Fixa (3 Abas Grandes) -->
-            <nav class="bg-white border-t-2 border-slate-200 px-2 py-2 grid grid-cols-3 gap-1.5 shrink-0 z-20 shadow-[0_-4px_16px_rgba(0,0,0,0.06)]">
-                <button
-                    type="button"
-                    id="tab-btn-agenda"
-                    onclick="switchMainTab('agenda')"
-                    class="relative flex flex-col items-center justify-center py-2.5 px-1 rounded-2xl bg-teal-700 text-white font-black transition"
-                >
-                    <span class="text-2xl leading-none mb-1">⏰</span>
-                    <span class="text-xs tracking-wide">Agenda</span>
+                <button type="submit" id="authSubmitBtn" class="btn btn-primary">
+                    Entrar na Conta
                 </button>
+            </form>
 
-                <button
-                    type="button"
-                    id="tab-btn-remedios"
-                    onclick="switchMainTab('remedios')"
-                    class="relative flex flex-col items-center justify-center py-2.5 px-1 rounded-2xl text-slate-700 hover:bg-slate-100 font-black transition"
-                >
-                    <span id="badge-alert-remedios" class="hidden absolute top-1.5 right-4 w-3 h-3 rounded-full bg-rose-600 ring-2 ring-white"></span>
-                    <span class="text-2xl leading-none mb-1">💊</span>
-                    <span class="text-xs tracking-wide">Remédios</span>
-                </button>
-
-                <button
-                    type="button"
-                    id="tab-btn-receitas"
-                    onclick="switchMainTab('receitas')"
-                    class="relative flex flex-col items-center justify-center py-2.5 px-1 rounded-2xl text-slate-700 hover:bg-slate-100 font-black transition"
-                >
-                    <span id="badge-alert-receitas" class="hidden absolute top-1.5 right-4 w-3 h-3 rounded-full bg-amber-500 ring-2 ring-white"></span>
-                    <span class="text-2xl leading-none mb-1">📋</span>
-                    <span class="text-xs tracking-wide">Receitas</span>
-                </button>
-            </nav>
+            <p style="margin-top: 16px; font-size: 0.88rem; color: var(--text-muted); text-align: center; line-height: 1.4;">
+                Cada conta cria uma <strong>pasta exclusiva</strong> no banco de dados. Compartilhe o mesmo e-mail e senha com familiares e cuidadores para manter tudo sincronizado.
+            </p>
         </div>
-
-        <!-- =====================================================================
-             MODAL 1: AGENDAR HORÁRIO NA AGENDA
-             ===================================================================== -->
-        <div id="modal-schedule" class="hidden fixed inset-0 bg-slate-900/70 backdrop-blur-xs z-50 flex items-end sm:items-center justify-center p-0 sm:p-4">
-            <div class="bg-white w-full max-w-[460px] rounded-t-3xl sm:rounded-3xl p-6 shadow-2xl animate-modal max-h-[92vh] overflow-y-auto">
-                <div class="flex items-center justify-between mb-4">
-                    <h3 class="text-xl font-black text-slate-900">⏰ Agendar Horário</h3>
-                    <button type="button" onclick="closeModal('modal-schedule')" class="w-10 h-10 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-800 font-black text-lg">✕</button>
-                </div>
-
-                <form id="form-schedule" onsubmit="saveScheduleItem(event)" class="space-y-4">
-                    <div>
-                        <label class="block text-sm font-extrabold text-slate-800 mb-1.5">Qual Remédio? *</label>
-                        <select id="sched-med-select" required class="w-full px-4 py-3.5 bg-slate-50 border-2 border-slate-300 rounded-2xl text-base font-bold text-slate-900 focus:outline-none focus:border-teal-600 focus:bg-white">
-                        </select>
-                    </div>
-
-                    <div class="grid grid-cols-2 gap-3">
-                        <div>
-                            <label class="block text-sm font-extrabold text-slate-800 mb-1.5">Horário *</label>
-                            <input type="time" id="sched-time-input" required value="08:00" class="w-full px-4 py-3.5 bg-slate-50 border-2 border-slate-300 rounded-2xl text-lg font-black text-slate-900 focus:outline-none focus:border-teal-600 focus:bg-white">
-                        </div>
-                        <div>
-                            <label class="block text-sm font-extrabold text-slate-800 mb-1.5">Frequência *</label>
-                            <select id="sched-freq-select" onchange="toggleSpecificDateField()" class="w-full px-3 py-3.5 bg-slate-50 border-2 border-slate-300 rounded-2xl text-sm font-extrabold text-slate-900 focus:outline-none focus:border-teal-600 focus:bg-white">
-                                <option value="daily">Todos os dias</option>
-                                <option value="specific">Data específica</option>
-                            </select>
-                        </div>
-                    </div>
-
-                    <div id="sched-specific-date-box" class="hidden">
-                        <label class="block text-sm font-extrabold text-slate-800 mb-1.5">Escolha a Data Específica *</label>
-                        <input type="date" id="sched-specific-date-input" class="w-full px-4 py-3.5 bg-slate-50 border-2 border-slate-300 rounded-2xl text-base font-bold text-slate-900 focus:outline-none focus:border-teal-600 focus:bg-white">
-                    </div>
-
-                    <div>
-                        <label class="block text-sm font-extrabold text-slate-800 mb-1.5">Dosagem / Observação *</label>
-                        <input type="text" id="sched-dosage-input" required value="1 comprimido" placeholder="Ex: 1 comprimido após o almoço" class="w-full px-4 py-3.5 bg-slate-50 border-2 border-slate-300 rounded-2xl text-base font-bold text-slate-900 focus:outline-none focus:border-teal-600 focus:bg-white">
-                    </div>
-
-                    <div class="pt-2 flex gap-3">
-                        <button type="button" onclick="closeModal('modal-schedule')" class="flex-1 py-3.5 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-extrabold text-base">
-                            Cancelar
-                        </button>
-                        <button type="submit" class="flex-1 py-3.5 rounded-2xl bg-teal-700 hover:bg-teal-800 text-white font-black text-base shadow-md">
-                            Salvar Horário
-                        </button>
-                    </div>
-                </form>
-            </div>
-        </div>
-
-        <!-- =====================================================================
-             MODAL 2: CADASTRAR NOVO REMÉDIO
-             ===================================================================== -->
-        <div id="modal-medication" class="hidden fixed inset-0 bg-slate-900/70 backdrop-blur-xs z-50 flex items-end sm:items-center justify-center p-0 sm:p-4">
-            <div class="bg-white w-full max-w-[460px] rounded-t-3xl sm:rounded-3xl p-6 shadow-2xl animate-modal max-h-[92vh] overflow-y-auto">
-                <div class="flex items-center justify-between mb-4">
-                    <h3 class="text-xl font-black text-slate-900">💊 Cadastrar Novo Remédio</h3>
-                    <button type="button" onclick="closeModal('modal-medication')" class="w-10 h-10 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-800 font-black text-lg">✕</button>
-                </div>
-
-                <form id="form-medication" onsubmit="saveMedicationItem(event)" class="space-y-4">
-                    <div>
-                        <label class="block text-sm font-extrabold text-slate-800 mb-1.5">Nome do Remédio *</label>
-                        <input type="text" id="med-name-input" required placeholder="Ex: Losartana 50mg" class="w-full px-4 py-3.5 bg-slate-50 border-2 border-slate-300 rounded-2xl text-base font-bold text-slate-900 focus:outline-none focus:border-teal-600 focus:bg-white">
-                    </div>
-
-                    <div class="grid grid-cols-2 gap-3">
-                        <div>
-                            <label class="block text-sm font-extrabold text-slate-800 mb-1.5">Quantidade em Estoque *</label>
-                            <input type="number" id="med-stock-input" required min="0" step="1" value="30" class="w-full px-4 py-3.5 bg-slate-50 border-2 border-slate-300 rounded-2xl text-base font-bold text-slate-900 focus:outline-none focus:border-teal-600 focus:bg-white">
-                        </div>
-                        <div>
-                            <label class="block text-sm font-extrabold text-slate-800 mb-1.5">Unidade *</label>
-                            <select id="med-unit-select" class="w-full px-3 py-3.5 bg-slate-50 border-2 border-slate-300 rounded-2xl text-base font-bold text-slate-900 focus:outline-none focus:border-teal-600 focus:bg-white">
-                                <option value="comprimidos">Comprimidos</option>
-                                <option value="gotas">Gotas</option>
-                                <option value="ml">ml</option>
-                                <option value="cápsulas">Cápsulas</option>
-                            </select>
-                        </div>
-                    </div>
-
-                    <div>
-                        <label class="block text-sm font-extrabold text-slate-800 mb-1.5">Data de Validade da Caixa</label>
-                        <input type="date" id="med-expiry-input" class="w-full px-4 py-3.5 bg-slate-50 border-2 border-slate-300 rounded-2xl text-base font-bold text-slate-900 focus:outline-none focus:border-teal-600 focus:bg-white">
-                    </div>
-
-                    <div class="pt-2 flex gap-3">
-                        <button type="button" onclick="closeModal('modal-medication')" class="flex-1 py-3.5 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-extrabold text-base">
-                            Cancelar
-                        </button>
-                        <button type="submit" class="flex-1 py-3.5 rounded-2xl bg-teal-700 hover:bg-teal-800 text-white font-black text-base shadow-md">
-                            Salvar Remédio
-                        </button>
-                    </div>
-                </form>
-            </div>
-        </div>
-
-        <!-- =====================================================================
-             MODAL 3: NOVA RECEITA DO POSTO DE SAÚDE
-             ===================================================================== -->
-        <div id="modal-prescription" class="hidden fixed inset-0 bg-slate-900/70 backdrop-blur-xs z-50 flex items-end sm:items-center justify-center p-0 sm:p-4">
-            <div class="bg-white w-full max-w-[460px] rounded-t-3xl sm:rounded-3xl p-6 shadow-2xl animate-modal max-h-[92vh] overflow-y-auto">
-                <div class="flex items-center justify-between mb-4">
-                    <h3 class="text-xl font-black text-slate-900">📋 Nova Receita do Posto</h3>
-                    <button type="button" onclick="closeModal('modal-prescription')" class="w-10 h-10 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-800 font-black text-lg">✕</button>
-                </div>
-
-                <form id="form-prescription" onsubmit="savePrescriptionItem(event)" class="space-y-4">
-                    <div>
-                        <label class="block text-sm font-extrabold text-slate-800 mb-1.5">Nome do Remédio / Receita *</label>
-                        <input type="text" id="rx-name-input" required placeholder="Ex: Receita Pressão e Diabetes" class="w-full px-4 py-3.5 bg-slate-50 border-2 border-slate-300 rounded-2xl text-base font-bold text-slate-900 focus:outline-none focus:border-teal-600 focus:bg-white">
-                    </div>
-
-                    <div>
-                        <label class="block text-sm font-extrabold text-slate-800 mb-1.5">Data da Receita *</label>
-                        <input type="date" id="rx-issue-input" required onchange="onRxIssueDateChange()" class="w-full px-4 py-3.5 bg-slate-50 border-2 border-slate-300 rounded-2xl text-base font-bold text-slate-900 focus:outline-none focus:border-teal-600 focus:bg-white">
-                    </div>
-
-                    <div>
-                        <label class="block text-sm font-extrabold text-slate-800 mb-1.5">Validade em Dias (Atalhos Rápidos)</label>
-                        <div class="grid grid-cols-4 gap-2 mb-2.5">
-                            <button type="button" onclick="setRxValidityDays(30)" class="py-2.5 rounded-xl bg-teal-50 hover:bg-teal-100 text-teal-900 border-2 border-teal-200 text-xs font-black active:scale-95">
-                                30 dias
-                            </button>
-                            <button type="button" onclick="setRxValidityDays(60)" class="py-2.5 rounded-xl bg-teal-50 hover:bg-teal-100 text-teal-900 border-2 border-teal-200 text-xs font-black active:scale-95">
-                                60 dias
-                            </button>
-                            <button type="button" onclick="setRxValidityDays(90)" class="py-2.5 rounded-xl bg-teal-50 hover:bg-teal-100 text-teal-900 border-2 border-teal-200 text-xs font-black active:scale-95">
-                                90 dias
-                            </button>
-                            <button type="button" onclick="setRxValidityDays(180)" class="py-2.5 rounded-xl bg-teal-50 hover:bg-teal-100 text-teal-900 border-2 border-teal-200 text-xs font-black active:scale-95">
-                                180 dias
-                            </button>
-                        </div>
-                        <label class="block text-xs font-bold text-slate-600 mb-1">Ou escolha a data de vencimento manual:</label>
-                        <input type="date" id="rx-expiry-input" required class="w-full px-4 py-3.5 bg-slate-50 border-2 border-slate-300 rounded-2xl text-base font-bold text-slate-900 focus:outline-none focus:border-teal-600 focus:bg-white">
-                    </div>
-
-                    <div>
-                        <label class="block text-sm font-extrabold text-slate-800 mb-1.5">Observação Opcional</label>
-                        <input type="text" id="rx-notes-input" placeholder="Ex: Retirar na UBS Vila Nova" class="w-full px-4 py-3 bg-slate-50 border-2 border-slate-300 rounded-2xl text-sm font-bold text-slate-900 focus:outline-none focus:border-teal-600 focus:bg-white">
-                    </div>
-
-                    <div class="pt-2 flex gap-3">
-                        <button type="button" onclick="closeModal('modal-prescription')" class="flex-1 py-3.5 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-extrabold text-base">
-                            Cancelar
-                        </button>
-                        <button type="submit" class="flex-1 py-3.5 rounded-2xl bg-teal-700 hover:bg-teal-800 text-white font-black text-base shadow-md">
-                            Salvar Receita
-                        </button>
-                    </div>
-                </form>
-            </div>
-        </div>
-
-        <!-- =====================================================================
-             MODAL DE CONFIRMAÇÃO PERSONALIZADO (SEM USAR confirm() DO NAVEGADOR)
-             ===================================================================== -->
-        <div id="modal-confirm-delete" class="hidden fixed inset-0 bg-slate-900/75 backdrop-blur-xs z-50 flex items-center justify-center p-5">
-            <div class="bg-white w-full max-w-[360px] rounded-3xl p-6 shadow-2xl animate-modal text-center">
-                <div class="w-14 h-14 mx-auto rounded-2xl bg-rose-100 text-rose-600 flex items-center justify-center text-3xl mb-3">
-                    🗑️
-                </div>
-                <h3 id="confirm-delete-title" class="text-lg font-black text-slate-900">Apagar este item?</h3>
-                <p id="confirm-delete-desc" class="text-sm text-slate-600 mt-1.5 font-medium leading-relaxed">Esta ação não pode ser desfeita.</p>
-                <div class="mt-5 flex gap-3">
-                    <button type="button" onclick="closeModal('modal-confirm-delete')" class="flex-1 py-3.5 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-extrabold text-sm">
-                        Cancelar
-                    </button>
-                    <button type="button" id="btn-confirm-delete-yes" class="flex-1 py-3.5 rounded-2xl bg-rose-600 hover:bg-rose-700 text-white font-black text-sm shadow-md">
-                        Sim, Apagar
-                    </button>
-                </div>
-            </div>
-        </div>
-
-        <!-- =====================================================================
-             NOTIFICAÇÃO FLUTUANTE (TOAST)
-             ===================================================================== -->
-        <div id="toast-notification" class="pointer-events-none fixed top-5 left-1/2 -translate-x-1/2 z-[60] transition-all duration-300 opacity-0 -translate-y-4 w-[90%] max-w-[420px]">
-            <div class="bg-slate-900/95 text-white px-4 py-3.5 rounded-2xl shadow-2xl flex items-center gap-3 border border-slate-700">
-                <span id="toast-emoji" class="text-xl shrink-0">✅</span>
-                <span id="toast-message" class="text-sm font-bold leading-snug">Salvo com sucesso!</span>
-            </div>
-        </div>
-
     </div>
 
-    <!-- =========================================================================
-         JAVASCRIPT UNIFICADO (FIREBASE CLOUD FIRESTORE + FALLBACK LOCALSTORAGE)
-         ========================================================================= -->
-    <script type="module">
-        // ⬇️ COLE AQUI AS CHAVES DO SEU PROJETO FIREBASE ⬇️
-        const MEU_FIREBASE = {
-            apiKey: "COLE_SUA_API_KEY_AQUI",
-            authDomain: "COLE_SEU_AUTH_DOMAIN_AQUI",
-            projectId: "COLE_SEU_PROJECT_ID_AQUI",
-            storageBucket: "COLE_SEU_STORAGE_BUCKET_AQUI",
-            messagingSenderId: "COLE_SEU_MESSAGING_SENDER_ID_AQUI",
-            appId: "COLE_SEU_APP_ID_AQUI"
-        };
+    <!-- ==================== APLICATIVO PRINCIPAL ==================== -->
+    <div id="mainApp" class="hidden" style="display: flex; flex-direction: column; flex: 1;">
+        <header class="app-header">
+            <div class="header-top">
+                <div class="patient-badge" onclick="switchTab('paciente')" title="Ver ou editar cadastro do paciente">
+                    <div class="avatar" id="headerAvatar">P</div>
+                    <div class="patient-info">
+                        <small>Paciente</small>
+                        <strong id="headerPatientName">Carregando...</strong>
+                    </div>
+                </div>
+                <div class="header-actions">
+                    <button type="button" class="icon-btn" onclick="logoutUser()">Sair</button>
+                </div>
+            </div>
+            <div class="sync-status">
+                <span id="syncIndicator">🟢 Sincronizado na nuvem</span>
+                <span id="userEmailDisplay" style="font-size: 0.78rem; opacity: 0.85;"></span>
+            </div>
+        </header>
 
-        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
-        import {
-            getFirestore,
-            doc,
-            getDoc,
-            setDoc,
-            onSnapshot
-        } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
+        <main class="app-content">
+            <!-- Alerta de Alergias / Observações Críticas do Paciente -->
+            <div id="patientAllergyBanner" class="alert-box alert-error hidden"></div>
 
-        // Detecta se as chaves reais do Firebase já foram inseridas
-        const isFirebaseConfigured = Boolean(
-            MEU_FIREBASE &&
-            MEU_FIREBASE.apiKey &&
-            !MEU_FIREBASE.apiKey.includes("COLE_SUA") &&
-            MEU_FIREBASE.projectId &&
-            !MEU_FIREBASE.projectId.includes("COLE_SEU")
-        );
+            <!-- ABA 1: AGENDA DIÁRIA -->
+            <section id="viewAgenda">
+                <div class="section-header">
+                    <h2 class="section-title">📅 Horários do Dia</h2>
+                    <button type="button" class="btn btn-primary btn-sm" onclick="openScheduleModal()">+ Horário</button>
+                </div>
 
-        let firestoreDb = null;
-        let realtimeUnsubscribe = null;
+                <div class="date-bar">
+                    <button type="button" class="date-nav-btn" onclick="changeAgendaDate(-1)">◀</button>
+                    <div class="date-center">
+                        <input type="date" id="agendaDateInput" onchange="onAgendaDateChange()">
+                        <div class="date-label" id="agendaDateLabel">Hoje</div>
+                    </div>
+                    <button type="button" class="date-nav-btn" onclick="changeAgendaDate(1)">▶</button>
+                </div>
 
-        if (isFirebaseConfigured) {
-            try {
-                const appInstance = initializeApp(MEU_FIREBASE);
-                firestoreDb = getFirestore(appInstance);
-            } catch (error) {
-                console.error("Falha ao inicializar Firebase:", error);
-                firestoreDb = null;
-            }
+                <div class="progress-card">
+                    <div class="progress-top">
+                        <span>Progresso do dia</span>
+                        <span id="progressText">0 de 0 tomados</span>
+                    </div>
+                    <div class="progress-track">
+                        <div class="progress-fill" id="progressBar"></div>
+                    </div>
+                </div>
+
+                <div id="agendaList"></div>
+            </section>
+
+            <!-- ABA 2: REMÉDIOS E ESTOQUE -->
+            <section id="viewRemedios" class="hidden">
+                <div class="section-header">
+                    <h2 class="section-title">💊 Estoque de Remédios</h2>
+                    <button type="button" class="btn btn-primary btn-sm" onclick="openMedModal()">+ Remédio</button>
+                </div>
+                <div id="medsList"></div>
+            </section>
+
+            <!-- ABA 3: RECEITAS DO POSTO -->
+            <section id="viewReceitas" class="hidden">
+                <div class="section-header">
+                    <h2 class="section-title">📄 Receitas / Posto</h2>
+                    <button type="button" class="btn btn-primary btn-sm" onclick="openRecipeModal()">+ Receita</button>
+                </div>
+                <div id="recipesList"></div>
+            </section>
+
+            <!-- ABA 4: CADASTRO DO PACIENTE -->
+            <section id="viewPaciente" class="hidden">
+                <div class="section-header">
+                    <h2 class="section-title">🩺 Cadastro do Paciente</h2>
+                </div>
+
+                <div class="card">
+                    <form id="patientForm" onsubmit="savePatientProfile(event)">
+                        <div class="form-group">
+                            <label for="patName">Nome Completo do Paciente *</label>
+                            <input type="text" id="patName" required placeholder="Nome completo">
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="patBirth">Data de Nascimento</label>
+                                <input type="date" id="patBirth">
+                            </div>
+                            <div class="form-group">
+                                <label for="patSus">Cartão SUS / Prontuário</label>
+                                <input type="text" id="patSus" placeholder="Opcional">
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="patEmergency">Telefone de Emergência / Familiar</label>
+                            <input type="tel" id="patEmergency" placeholder="(11) 99999-9999">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="patAllergies">Alergias ou Restrições (Destaque no topo)</label>
+                            <input type="text" id="patAllergies" placeholder="Ex: Alérgico a Dipirona">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="patNotes">Observações Médicas / Posto de Saúde</label>
+                            <textarea id="patNotes" rows="3" placeholder="Ex: Retirar medicamentos na UBS Jardim..."></textarea>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary">💾 Salvar Dados do Paciente</button>
+                    </form>
+                </div>
+            </section>
+        </main>
+
+        <!-- NAVEGAÇÃO INFERIOR -->
+        <nav class="bottom-nav">
+            <button type="button" class="nav-item active" id="navAgenda" onclick="switchTab('agenda')">
+                <span class="nav-icon">⏰</span>
+                <span>Agenda</span>
+            </button>
+            <button type="button" class="nav-item" id="navRemedios" onclick="switchTab('remedios')">
+                <span class="nav-icon">💊</span>
+                <span>Remédios</span>
+            </button>
+            <button type="button" class="nav-item" id="navReceitas" onclick="switchTab('receitas')">
+                <span class="nav-icon">📄</span>
+                <span>Receitas</span>
+            </button>
+            <button type="button" class="nav-item" id="navPaciente" onclick="switchTab('paciente')">
+                <span class="nav-icon">🩺</span>
+                <span>Paciente</span>
+            </button>
+        </nav>
+    </div>
+</div>
+
+<!-- ==================== MODAL: NOVO / EDITAR REMÉDIO ==================== -->
+<div id="medModal" class="modal-backdrop">
+    <div class="modal-box">
+        <div class="modal-header">
+            <h3 id="medModalTitle">Cadastrar Remédio</h3>
+            <button type="button" class="close-btn" onclick="closeModal('medModal')">✕</button>
+        </div>
+        <form onsubmit="saveMedication(event)">
+            <input type="hidden" id="medId">
+            <div class="form-group">
+                <label for="medName">Nome do Remédio e Dosagem *</label>
+                <input type="text" id="medName" required placeholder="Ex: Losartana 50mg">
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="medStock">Quantidade Atual *</label>
+                    <input type="number" id="medStock" step="0.5" min="0" required placeholder="Ex: 30">
+                </div>
+                <div class="form-group">
+                    <label for="medUnit">Unidade *</label>
+                    <select id="medUnit">
+                        <option value="comprimido(s)">Comprimido(s)</option>
+                        <option value="cápsula(s)">Cápsula(s)</option>
+                        <option value="gota(s)">Gota(s)</option>
+                        <option value="ml">ml (Xarope/Solução)</option>
+                        <option value="aplicação(ões)">Aplicação / Dose</option>
+                    </select>
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="medExpiry">Data de Validade *</label>
+                    <input type="date" id="medExpiry" required>
+                </div>
+                <div class="form-group">
+                    <label for="medMinAlert">Avisar estoque abaixo de</label>
+                    <input type="number" id="medMinAlert" min="1" value="5">
+                </div>
+            </div>
+            <div class="form-group">
+                <label for="medNotes">Instruções (Opcional)</label>
+                <input type="text" id="medNotes" placeholder="Ex: Tomar em jejum / Após o almoço">
+            </div>
+            <button type="submit" class="btn btn-primary">💾 Salvar Remédio</button>
+        </form>
+    </div>
+</div>
+
+<!-- ==================== MODAL: NOVO HORÁRIO NA AGENDA ==================== -->
+<div id="scheduleModal" class="modal-backdrop">
+    <div class="modal-box">
+        <div class="modal-header">
+            <h3>Agendar Horário de Remédio</h3>
+            <button type="button" class="close-btn" onclick="closeModal('scheduleModal')">✕</button>
+        </div>
+        <form onsubmit="saveSchedule(event)">
+            <div class="form-group">
+                <label for="schedMedId">Escolha o Remédio *</label>
+                <select id="schedMedId" required></select>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="schedTime">Horário *</label>
+                    <input type="time" id="schedTime" required>
+                </div>
+                <div class="form-group">
+                    <label for="schedDose">Quantidade por vez *</label>
+                    <input type="number" id="schedDose" step="0.5" min="0.5" value="1" required>
+                </div>
+            </div>
+            <div class="form-group">
+                <label for="schedFreq">Frequência *</label>
+                <select id="schedFreq" onchange="toggleSchedSingleDate()">
+                    <option value="daily">Todos os dias</option>
+                    <option value="single">Apenas na data selecionada na agenda</option>
+                </select>
+            </div>
+            <div class="form-group" id="schedStartDateGroup">
+                <label for="schedStartDate">A partir de qual data? *</label>
+                <input type="date" id="schedStartDate" required>
+            </div>
+            <div class="form-group">
+                <label for="schedObs">Observação do horário (Opcional)</label>
+                <input type="text" id="schedObs" placeholder="Ex: Com bastante água">
+            </div>
+            <button type="submit" class="btn btn-primary">⏰ Salvar na Agenda</button>
+        </form>
+    </div>
+</div>
+
+<!-- ==================== MODAL: NOVA / EDITAR RECEITA ==================== -->
+<div id="recipeModal" class="modal-backdrop">
+    <div class="modal-box">
+        <div class="modal-header">
+            <h3 id="recipeModalTitle">Cadastrar Receita do Posto</h3>
+            <button type="button" class="close-btn" onclick="closeModal('recipeModal')">✕</button>
+        </div>
+        <form onsubmit="saveRecipe(event)">
+            <input type="hidden" id="recipeId">
+            <div class="form-group">
+                <label for="recipeTitle">Remédios da Receita *</label>
+                <input type="text" id="recipeTitle" required placeholder="Ex: Receita Uso Contínuo (Losartana + Metformina)">
+            </div>
+            <div class="form-group">
+                <label for="recipeIssueDate">Data em que a receita foi feita *</label>
+                <input type="date" id="recipeIssueDate" required>
+            </div>
+            <div class="form-group">
+                <label for="recipeExpiryDate">Data de Vencimento / Renovação *</label>
+                <input type="date" id="recipeExpiryDate" required>
+                <div class="shortcut-row">
+                    <button type="button" class="shortcut-btn" onclick="addRecipeDays(30)">+30 dias</button>
+                    <button type="button" class="shortcut-btn" onclick="addRecipeDays(60)">+60 dias</button>
+                    <button type="button" class="shortcut-btn" onclick="addRecipeDays(90)">+3 meses</button>
+                    <button type="button" class="shortcut-btn" onclick="addRecipeDays(180)">+6 meses</button>
+                </div>
+            </div>
+            <div class="form-group">
+                <label for="recipePlace">Local de Retirada / Posto de Saúde</label>
+                <input type="text" id="recipePlace" placeholder="Ex: UBS / Farmácia Popular">
+            </div>
+            <button type="submit" class="btn btn-primary">💾 Salvar Receita</button>
+        </form>
+    </div>
+</div>
+
+<!-- Firebase SDKs (Compat v10) -->
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+
+<script>
+    // =========================================================================
+    // ⬇️ COLE AQUI AS CHAVES DO SEU PROJETO FIREBASE ⬇️
+    // =========================================================================
+    const MEU_FIREBASE = {
+        apiKey: "COLE_SUA_API_KEY_AQUI",
+        authDomain: "SEU_PROJETO.firebaseapp.com",
+        projectId: "SEU_PROJETO",
+        storageBucket: "SEU_PROJETO.appspot.com",
+        messagingSenderId: "000000000000",
+        appId: "1:000000000000:web:000000000000"
+    };
+    // =========================================================================
+
+    let auth = null;
+    let db = null;
+    let firebaseReady = false;
+    let currentUser = null;
+    let authMode = 'login';
+    let unsubscribers = [];
+
+    // Estado em memória sincronizado com a pasta exclusiva do usuário: usuarios/{uid}
+    let appState = {
+        paciente: {
+            nome: 'Paciente',
+            nascimento: '',
+            sus: '',
+            emergencia: '',
+            alergias: '',
+            observacoes: ''
+        },
+        remedios: [],
+        agendamentos: [],
+        tomados: {}, // chave: "YYYY-MM-DD_scheduleId" -> true
+        receitas: []
+    };
+
+    let selectedDate = getTodayStr();
+
+    // Inicialização do Firebase
+    function initFirebase() {
+        const isConfigured = MEU_FIREBASE.apiKey && !MEU_FIREBASE.apiKey.includes("COLE_SUA_API_KEY");
+        if (!isConfigured) {
+            document.getElementById('firebaseWarning').classList.remove('hidden');
+            return;
         }
+        try {
+            firebase.initializeApp(MEU_FIREBASE);
+            auth = firebase.auth();
+            db = firebase.firestore();
+            firebaseReady = true;
 
-        // Atualiza selo visual na tela inicial
-        const loginConnBadge = document.getElementById("login-connection-badge");
-        if (firestoreDb) {
-            loginConnBadge.className = "inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-extrabold bg-emerald-100 text-emerald-900 border border-emerald-300";
-            loginConnBadge.innerHTML = `<span class="w-2.5 h-2.5 rounded-full bg-emerald-600 animate-pulse"></span><span>Nuvem Sincronizada (Firebase Ativo)</span>`;
+            auth.onAuthStateChanged((user) => {
+                if (user) {
+                    currentUser = user;
+                    enterApp();
+                } else {
+                    currentUser = null;
+                    cleanupListeners();
+                    showAuthScreen();
+                }
+            });
+        } catch (err) {
+            showAuthError("Erro ao iniciar o Firebase: " + err.message);
+        }
+    }
+
+    // ==================== AUTENTICAÇÃO (E-MAIL E SENHA) ====================
+    function switchAuthMode(mode) {
+        authMode = mode;
+        document.getElementById('authErrorBox').classList.add('hidden');
+        document.getElementById('tabLoginBtn').classList.toggle('active', mode === 'login');
+        document.getElementById('tabRegisterBtn').classList.toggle('active', mode === 'register');
+
+        const patientGroup = document.getElementById('patientNameGroup');
+        const patientInput = document.getElementById('regPatientName');
+        const submitBtn = document.getElementById('authSubmitBtn');
+
+        if (mode === 'register') {
+            patientGroup.classList.remove('hidden');
+            patientInput.required = true;
+            submitBtn.textContent = 'Criar Cadastro e Pasta Exclusiva';
         } else {
-            loginConnBadge.className = "inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-extrabold bg-amber-100 text-amber-950 border border-amber-300";
-            loginConnBadge.innerHTML = `<span class="w-2.5 h-2.5 rounded-full bg-amber-600"></span><span>Modo Local (Aparelho)</span>`;
+            patientGroup.classList.add('hidden');
+            patientInput.required = false;
+            submitBtn.textContent = 'Entrar na Conta';
+        }
+    }
+
+    async function handleAuthSubmit(e) {
+        e.preventDefault();
+        if (!firebaseReady) {
+            showAuthError("Configure primeiro as chaves do Firebase no código antes de entrar.");
+            return;
         }
 
-        const STORAGE_SESSION_KEY = "meus_remedios_sessao_v2";
-        const STORAGE_FOLDER_PREFIX = "meus_remedios_pasta_v2_";
+        const email = document.getElementById('authEmail').value.trim();
+        const password = document.getElementById('authPassword').value;
+        const patientName = document.getElementById('regPatientName').value.trim();
+        const submitBtn = document.getElementById('authSubmitBtn');
 
-        let activeSession = null; // { folderId, elderName, pin }
-        let folderState = {
-            elderName: "",
-            pin: "",
-            medications: [],
-            schedules: [],
-            takenLogs: {}, // { "YYYY-MM-DD": { "scheduleId": true } }
-            prescriptions: []
-        };
+        document.getElementById('authErrorBox').classList.add('hidden');
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Aguarde...';
 
-        let currentAgendaDate = getTodayISO();
-        let lastSelectedRxDays = 30;
-        let toastTimer = null;
-
-        /* ======================================================================
-           FUNÇÕES AUXILIARES DE DATA, TEXTO E NOTIFICAÇÃO
-           ====================================================================== */
-        function getTodayISO() {
-            const now = new Date();
-            const year = now.getFullYear();
-            const month = String(now.getMonth() + 1).padStart(2, "0");
-            const day = String(now.getDate()).padStart(2, "0");
-            return `${year}-${month}-${day}`;
-        }
-
-        function addDaysISO(baseISO, daysToAdd) {
-            const [y, m, d] = baseISO.split("-").map(Number);
-            const dateObj = new Date(y, m - 1, d);
-            dateObj.setDate(dateObj.getDate() + daysToAdd);
-            const ny = dateObj.getFullYear();
-            const nm = String(dateObj.getMonth() + 1).padStart(2, "0");
-            const nd = String(dateObj.getDate()).padStart(2, "0");
-            return `${ny}-${nm}-${nd}`;
-        }
-
-        function formatDateBR(isoStr) {
-            if (!isoStr) return "Sem validade";
-            const [y, m, d] = isoStr.split("-");
-            return `${d}/${m}/${y}`;
-        }
-
-        function calculateDaysDiffFromToday(targetISO) {
-            if (!targetISO) return null;
-            const todayStr = getTodayISO();
-            const [ty, tm, td] = todayStr.split("-").map(Number);
-            const [ey, em, ed] = targetISO.split("-").map(Number);
-            const todayMidnight = new Date(ty, tm - 1, td);
-            const targetMidnight = new Date(ey, em - 1, ed);
-            return Math.round((targetMidnight.getTime() - todayMidnight.getTime()) / (1000 * 60 * 60 * 24));
-        }
-
-        function createUniqueId(prefix) {
-            return `${prefix}_${Date.now()}_${Math.random().toString(36).substring(2, 7)}`;
-        }
-
-        function escapeText(value) {
-            return String(value || "")
-                .replace(/&/g, "&amp;")
-                .replace(/</g, "&lt;")
-                .replace(/>/g, "&gt;")
-                .replace(/"/g, "&quot;");
-        }
-
-        function notifyUser(message, emoji = "✅") {
-            const container = document.getElementById("toast-notification");
-            document.getElementById("toast-message").textContent = message;
-            document.getElementById("toast-emoji").textContent = emoji;
-            container.classList.remove("opacity-0", "-translate-y-4");
-            container.classList.add("opacity-100", "translate-y-0");
-            clearTimeout(toastTimer);
-            toastTimer = setTimeout(() => {
-                container.classList.remove("opacity-100", "translate-y-0");
-                container.classList.add("opacity-0", "-translate-y-4");
-            }, 2800);
-        }
-
-        /* ======================================================================
-           LOGIN SIMPLIFICADO E CRIAÇÃO AUTOMÁTICA DA PASTA INDIVIDUAL
-           ====================================================================== */
-        function generateFolderSlug(elderName, pin) {
-            const slug = elderName
-                .normalize("NFD")
-                .replace(/[\u0300-\u036f]/g, "")
-                .toLowerCase()
-                .trim()
-                .replace(/[^a-z0-9]+/g, "_")
-                .replace(/^_+|_+$/g, "");
-            return `${slug || "idoso"}_${pin}`;
-        }
-
-        window.togglePinVisibility = function() {
-            const pinField = document.getElementById("login-elder-pin");
-            const isHidden = pinField.style.webkitTextSecurity === "disc";
-            pinField.style.webkitTextSecurity = isHidden ? "none" : "disc";
-        };
-
-        window.handleUserLogin = async function(event) {
-            event.preventDefault();
-            const rawName = document.getElementById("login-elder-name").value.trim();
-            const rawPin = document.getElementById("login-elder-pin").value.replace(/\D/g, "");
-            const alertBox = document.getElementById("login-alert");
-            const alertText = document.getElementById("login-alert-text");
-            const submitBtn = document.getElementById("btn-submit-login");
-            const submitText = document.getElementById("btn-submit-login-text");
-
-            alertBox.classList.add("hidden");
-
-            if (rawName.length < 2) {
-                alertText.textContent = "Por favor, digite o nome do idoso(a).";
-                alertBox.classList.remove("hidden");
-                return;
-            }
-
-            if (rawPin.length !== 4) {
-                alertText.textContent = "A senha deve ter exatamente 4 números.";
-                alertBox.classList.remove("hidden");
-                return;
-            }
-
-            const folderId = generateFolderSlug(rawName, rawPin);
-
-            submitBtn.disabled = true;
-            submitBtn.classList.add("opacity-75");
-            submitText.textContent = "Abrindo pasta...";
-
-            try {
-                if (firestoreDb) {
-                    const docRef = doc(firestoreDb, "usuarios", folderId);
-                    const snapshot = await getDoc(docRef);
-
-                    if (!snapshot.exists()) {
-                        const initialFolderData = {
-                            elderName: rawName,
-                            pin: rawPin,
-                            medications: [],
-                            schedules: [],
-                            takenLogs: {},
-                            prescriptions: [],
-                            createdAt: new Date().toISOString()
-                        };
-                        await setDoc(docRef, initialFolderData);
-                        folderState = initialFolderData;
-                        notifyUser(`Pasta de ${rawName} criada na nuvem!`, "🎉");
-                    } else {
-                        const remote = snapshot.data();
-                        folderState = {
-                            elderName: remote.elderName || rawName,
-                            pin: rawPin,
-                            medications: Array.isArray(remote.medications) ? remote.medications : [],
-                            schedules: Array.isArray(remote.schedules) ? remote.schedules : [],
-                            takenLogs: remote.takenLogs || {},
-                            prescriptions: Array.isArray(remote.prescriptions) ? remote.prescriptions : []
-                        };
-                        notifyUser(`Pasta de ${folderState.elderName} conectada!`, "☁️");
+        try {
+            if (authMode === 'register') {
+                const cred = await auth.createUserWithEmailAndPassword(email, password);
+                const uid = cred.user.uid;
+                // Cria automaticamente a pasta exclusiva do usuário no Firestore: usuarios/{uid}
+                await db.collection('usuarios').doc(uid).set({
+                    email: email,
+                    criadoEm: firebase.firestore.FieldValue.serverTimestamp(),
+                    paciente: {
+                        nome: patientName || 'Paciente',
+                        nascimento: '',
+                        sus: '',
+                        emergencia: '',
+                        alergias: '',
+                        observacoes: ''
                     }
-                } else {
-                    const localKey = STORAGE_FOLDER_PREFIX + folderId;
-                    const existingLocal = localStorage.getItem(localKey);
-                    if (!existingLocal) {
-                        folderState = {
-                            elderName: rawName,
-                            pin: rawPin,
-                            medications: [],
-                            schedules: [],
-                            takenLogs: {},
-                            prescriptions: []
-                        };
-                        localStorage.setItem(localKey, JSON.stringify(folderState));
-                        notifyUser(`Pasta de ${rawName} criada neste aparelho!`, "🎉");
-                    } else {
-                        const parsed = JSON.parse(existingLocal);
-                        folderState = {
-                            elderName: parsed.elderName || rawName,
-                            pin: rawPin,
-                            medications: Array.isArray(parsed.medications) ? parsed.medications : [],
-                            schedules: Array.isArray(parsed.schedules) ? parsed.schedules : [],
-                            takenLogs: parsed.takenLogs || {},
-                            prescriptions: Array.isArray(parsed.prescriptions) ? parsed.prescriptions : []
-                        };
-                        notifyUser(`Bem-vindo(a), ${folderState.elderName}!`, "👋");
-                    }
-                }
-
-                activeSession = { folderId, elderName: folderState.elderName, pin: rawPin };
-                localStorage.setItem(STORAGE_SESSION_KEY, JSON.stringify(activeSession));
-                enterAuthenticatedView();
-            } catch (err) {
-                console.error("Erro no login:", err);
-                alertText.textContent = "Não foi possível conectar ao Firebase. Verifique a internet ou as regras do Firestore.";
-                alertBox.classList.remove("hidden");
-            } finally {
-                submitBtn.disabled = false;
-                submitBtn.classList.remove("opacity-75");
-                submitText.textContent = "Entrar nos Meus Remédios ➜";
-            }
-        };
-
-        function enterAuthenticatedView() {
-            document.getElementById("screen-login").classList.add("hidden");
-            document.getElementById("screen-main").classList.remove("hidden");
-            document.getElementById("header-elder-title").textContent = activeSession.elderName;
-
-            const syncBadge = document.getElementById("header-sync-badge");
-            const syncDot = document.getElementById("header-sync-dot");
-            const syncText = document.getElementById("header-sync-text");
-
-            if (firestoreDb) {
-                syncBadge.className = "inline-flex items-center gap-1.5 text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-emerald-500/25 border border-emerald-300/40 text-emerald-50";
-                syncDot.className = "w-2 h-2 rounded-full bg-emerald-300 animate-pulse";
-                syncText.textContent = "Nuvem Sincronizada";
-                listenRealtimeFolder(activeSession.folderId);
+                }, { merge: true });
             } else {
-                syncBadge.className = "inline-flex items-center gap-1.5 text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-amber-400/25 border border-amber-200/40 text-amber-50";
-                syncDot.className = "w-2 h-2 rounded-full bg-amber-300";
-                syncText.textContent = "Modo Local";
+                await auth.signInWithEmailAndPassword(email, password);
             }
-
-            currentAgendaDate = getTodayISO();
-            document.getElementById("agenda-date-input").value = currentAgendaDate;
-            switchMainTab("agenda");
-            renderEverything();
+        } catch (err) {
+            showAuthError(translateFirebaseError(err.code));
+        } finally {
+            submitBtn.disabled = false;
+            submitBtn.textContent = authMode === 'register' ? 'Criar Cadastro e Pasta Exclusiva' : 'Entrar na Conta';
         }
+    }
 
-        function listenRealtimeFolder(folderId) {
-            if (!firestoreDb) return;
-            if (realtimeUnsubscribe) {
-                realtimeUnsubscribe();
-            }
-            const docRef = doc(firestoreDb, "usuarios", folderId);
-            realtimeUnsubscribe = onSnapshot(docRef, (snapshot) => {
-                if (snapshot.exists()) {
-                    const remote = snapshot.data();
-                    folderState = {
-                        elderName: remote.elderName || activeSession.elderName,
-                        pin: remote.pin || activeSession.pin,
-                        medications: Array.isArray(remote.medications) ? remote.medications : [],
-                        schedules: Array.isArray(remote.schedules) ? remote.schedules : [],
-                        takenLogs: remote.takenLogs || {},
-                        prescriptions: Array.isArray(remote.prescriptions) ? remote.prescriptions : []
-                    };
-                    localStorage.setItem(STORAGE_FOLDER_PREFIX + folderId, JSON.stringify(folderState));
-                    renderEverything();
-                }
-            }, (error) => {
-                console.error("Erro na escuta em tempo real:", error);
-            });
-        }
-
-        async function saveFolderChanges() {
-            if (!activeSession) return;
-            localStorage.setItem(STORAGE_FOLDER_PREFIX + activeSession.folderId, JSON.stringify(folderState));
-
-            if (firestoreDb) {
-                try {
-                    const docRef = doc(firestoreDb, "usuarios", activeSession.folderId);
-                    await setDoc(docRef, {
-                        elderName: folderState.elderName,
-                        pin: folderState.pin,
-                        medications: folderState.medications,
-                        schedules: folderState.schedules,
-                        takenLogs: folderState.takenLogs,
-                        prescriptions: folderState.prescriptions,
-                        updatedAt: new Date().toISOString()
-                    }, { merge: true });
-                } catch (error) {
-                    console.error("Erro ao sincronizar com Firestore:", error);
-                    notifyUser("Salvo no celular, mas sem conexão com a nuvem.", "⚠️");
-                }
-            }
-        }
-
-        window.handleUserLogout = function() {
-            if (realtimeUnsubscribe) {
-                realtimeUnsubscribe();
-                realtimeUnsubscribe = null;
-            }
-            localStorage.removeItem(STORAGE_SESSION_KEY);
-            activeSession = null;
-            folderState = { elderName: "", pin: "", medications: [], schedules: [], takenLogs: {}, prescriptions: [] };
-            document.getElementById("login-elder-name").value = "";
-            document.getElementById("login-elder-pin").value = "";
-            document.getElementById("screen-main").classList.add("hidden");
-            document.getElementById("screen-login").classList.remove("hidden");
-            notifyUser("Você saiu da pasta.", "👋");
+    function translateFirebaseError(code) {
+        const map = {
+            'auth/invalid-email': 'O e-mail digitado não é válido.',
+            'auth/user-not-found': 'Nenhuma conta encontrada com este e-mail. Clique em "Criar Cadastro".',
+            'auth/wrong-password': 'Senha incorreta. Tente novamente.',
+            'auth/invalid-credential': 'E-mail ou senha incorretos.',
+            'auth/email-already-in-use': 'Este e-mail já possui cadastro. Clique na aba "Entrar".',
+            'auth/weak-password': 'A senha deve ter pelo menos 6 caracteres.',
+            'auth/too-many-requests': 'Muitas tentativas. Aguarde alguns instantes e tente de novo.'
         };
+        return map[code] || 'Erro ao acessar (' + code + '). Verifique seus dados.';
+    }
 
-        /* ======================================================================
-           NAVEGAÇÃO ENTRE AS 3 ABAS INFERIORES
-           ====================================================================== */
-        window.switchMainTab = function(tabName) {
-            const tabNames = ["agenda", "remedios", "receitas"];
-            tabNames.forEach((name) => {
-                const viewEl = document.getElementById(`view-${name}`);
-                const btnEl = document.getElementById(`tab-btn-${name}`);
-                if (name === tabName) {
-                    viewEl.classList.remove("hidden");
-                    btnEl.className = "relative flex flex-col items-center justify-center py-2.5 px-1 rounded-2xl bg-teal-700 text-white font-black shadow-xs transition";
-                } else {
-                    viewEl.classList.add("hidden");
-                    btnEl.className = "relative flex flex-col items-center justify-center py-2.5 px-1 rounded-2xl text-slate-700 hover:bg-slate-100 font-black transition";
-                }
-            });
-            renderEverything();
-        };
+    function showAuthError(msg) {
+        const box = document.getElementById('authErrorBox');
+        box.textContent = msg;
+        box.classList.remove('hidden');
+    }
 
-        /* ======================================================================
-           MODAIS E DIÁLOGO DE EXCLUSÃO
-           ====================================================================== */
-        window.closeModal = function(id) {
-            document.getElementById(id).classList.add("hidden");
-        };
+    function logoutUser() {
+        if (auth) auth.signOut();
+    }
 
-        function askDeleteConfirmation(title, description, onConfirmAction) {
-            document.getElementById("confirm-delete-title").textContent = title;
-            document.getElementById("confirm-delete-desc").textContent = description;
-            const confirmBtn = document.getElementById("btn-confirm-delete-yes");
-            confirmBtn.onclick = () => {
-                closeModal("modal-confirm-delete");
-                onConfirmAction();
-            };
-            document.getElementById("modal-confirm-delete").classList.remove("hidden");
-        }
+    function showAuthScreen() {
+        document.getElementById('authScreen').classList.remove('hidden');
+        document.getElementById('mainApp').classList.add('hidden');
+    }
 
-        /* ======================================================================
-           ABA 1: AGENDA DE DOSES
-           ====================================================================== */
-        window.changeAgendaDateBy = function(offsetDays) {
-            currentAgendaDate = addDaysISO(currentAgendaDate, offsetDays);
-            document.getElementById("agenda-date-input").value = currentAgendaDate;
-            renderAgendaView();
-        };
+    // ==================== SINCRONIZAÇÃO COM FIRESTORE ====================
+    function userFolderRef() {
+        // Pasta exclusiva por conta criada: usuarios/{uid}
+        return db.collection('usuarios').doc(currentUser.uid);
+    }
 
-        window.resetAgendaToToday = function() {
-            currentAgendaDate = getTodayISO();
-            document.getElementById("agenda-date-input").value = currentAgendaDate;
-            renderAgendaView();
-        };
+    function cleanupListeners() {
+        unsubscribers.forEach(unsub => unsub());
+        unsubscribers = [];
+    }
 
-        window.selectAgendaDate = function(dateValue) {
-            if (!dateValue) return;
-            currentAgendaDate = dateValue;
-            renderAgendaView();
-        };
+    function enterApp() {
+        document.getElementById('authScreen').classList.add('hidden');
+        document.getElementById('mainApp').classList.remove('hidden');
+        document.getElementById('userEmailDisplay').textContent = currentUser.email;
+        document.getElementById('agendaDateInput').value = selectedDate;
 
-        window.openScheduleModal = function() {
-            if (folderState.medications.length === 0) {
-                notifyUser("Cadastre primeiro um remédio na aba Remédios!", "💊");
-                switchMainTab("remedios");
-                openMedicationModal();
-                return;
-            }
+        cleanupListeners();
 
-            const medSelect = document.getElementById("sched-med-select");
-            medSelect.innerHTML = folderState.medications
-                .map((med) => `<option value="${med.id}">${escapeText(med.name)} (Estoque: ${med.stock} ${escapeText(med.unit)})</option>`)
-                .join("");
-
-            document.getElementById("form-schedule").reset();
-            document.getElementById("sched-time-input").value = "08:00";
-            document.getElementById("sched-freq-select").value = "daily";
-            document.getElementById("sched-specific-date-input").value = currentAgendaDate;
-            document.getElementById("sched-specific-date-box").classList.add("hidden");
-            document.getElementById("sched-dosage-input").value = "1 comprimido";
-            document.getElementById("modal-schedule").classList.remove("hidden");
-        };
-
-        window.toggleSpecificDateField = function() {
-            const freq = document.getElementById("sched-freq-select").value;
-            const dateBox = document.getElementById("sched-specific-date-box");
-            if (freq === "specific") {
-                dateBox.classList.remove("hidden");
+        // 1. Escuta o perfil do paciente na pasta exclusiva
+        const unsubProfile = userFolderRef().onSnapshot((doc) => {
+            if (doc.exists && doc.data().paciente) {
+                appState.paciente = { ...appState.paciente, ...doc.data().paciente };
             } else {
-                dateBox.classList.add("hidden");
+                // Garante criação da pasta caso ainda não exista
+                userFolderRef().set({
+                    email: currentUser.email,
+                    paciente: appState.paciente
+                }, { merge: true });
             }
-        };
+            renderPatientHeader();
+            fillPatientForm();
+        });
 
-        window.saveScheduleItem = async function(event) {
-            event.preventDefault();
-            const medId = document.getElementById("sched-med-select").value;
-            const time = document.getElementById("sched-time-input").value;
-            const freqType = document.getElementById("sched-freq-select").value;
-            const specificDate = document.getElementById("sched-specific-date-input").value || currentAgendaDate;
-            const dosage = document.getElementById("sched-dosage-input").value.trim() || "1 dose";
+        // 2. Escuta Remédios
+        const unsubMeds = userFolderRef().collection('remedios').onSnapshot((snap) => {
+            appState.remedios = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+            appState.remedios.sort((a, b) => a.nome.localeCompare(b.nome));
+            renderMeds();
+            renderAgenda();
+        });
 
-            folderState.schedules.push({
-                id: createUniqueId("sched"),
-                medId,
-                time,
-                freqType,
-                specificDate: freqType === "specific" ? specificDate : null,
-                dosage
+        // 3. Escuta Agendamentos
+        const unsubScheds = userFolderRef().collection('agendamentos').onSnapshot((snap) => {
+            appState.agendamentos = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+            renderAgenda();
+        });
+
+        // 4. Escuta Doses Tomadas
+        const unsubTaken = userFolderRef().collection('tomados').onSnapshot((snap) => {
+            const map = {};
+            snap.docs.forEach(d => {
+                if (d.data().tomado) map[d.id] = true;
             });
+            appState.tomados = map;
+            renderAgenda();
+        });
 
-            closeModal("modal-schedule");
-            renderEverything();
-            await saveFolderChanges();
-            notifyUser("Horário agendado com sucesso!", "⏰");
+        // 5. Escuta Receitas
+        const unsubRecipes = userFolderRef().collection('receitas').onSnapshot((snap) => {
+            appState.receitas = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+            appState.receitas.sort((a, b) => a.validade.localeCompare(b.validade));
+            renderRecipes();
+        });
+
+        unsubscribers.push(unsubProfile, unsubMeds, unsubScheds, unsubTaken, unsubRecipes);
+    }
+
+    // ==================== NAVEGAÇÃO ENTRE ABAS ====================
+    function switchTab(tab) {
+        const views = {
+            agenda: 'viewAgenda',
+            remedios: 'viewRemedios',
+            receitas: 'viewReceitas',
+            paciente: 'viewPaciente'
+        };
+        const navs = {
+            agenda: 'navAgenda',
+            remedios: 'navRemedios',
+            receitas: 'navReceitas',
+            paciente: 'navPaciente'
         };
 
-        window.toggleDoseTaken = async function(scheduleId) {
-            const scheduleObj = folderState.schedules.find((s) => s.id === scheduleId);
-            if (!scheduleObj) return;
+        Object.keys(views).forEach(key => {
+            document.getElementById(views[key]).classList.toggle('hidden', key !== tab);
+            document.getElementById(navs[key]).classList.toggle('active', key === tab);
+        });
+    }
 
-            if (!folderState.takenLogs[currentAgendaDate]) {
-                folderState.takenLogs[currentAgendaDate] = {};
-            }
+    // ==================== PERFIL DO PACIENTE ====================
+    function renderPatientHeader() {
+        const nome = appState.paciente.nome || 'Paciente';
+        document.getElementById('headerPatientName').textContent = nome;
+        document.getElementById('headerAvatar').textContent = nome.charAt(0).toUpperCase();
 
-            const isAlreadyTaken = Boolean(folderState.takenLogs[currentAgendaDate][scheduleId]);
-            const medObj = folderState.medications.find((m) => m.id === scheduleObj.medId);
+        const allergyBanner = document.getElementById('patientAllergyBanner');
+        if (appState.paciente.alergias && appState.paciente.alergias.trim() !== '') {
+            allergyBanner.innerHTML = `⚠️ <strong>Atenção / Alergias:</strong> ${escapeHtml(appState.paciente.alergias)}`;
+            allergyBanner.classList.remove('hidden');
+        } else {
+            allergyBanner.classList.add('hidden');
+        }
+    }
 
-            if (!isAlreadyTaken) {
-                folderState.takenLogs[currentAgendaDate][scheduleId] = true;
-                if (medObj && Number(medObj.stock) > 0) {
-                    medObj.stock = Math.max(0, Number(medObj.stock) - 1);
-                }
-                notifyUser("Dose tomada! 1 unidade descontada do estoque.", "✅");
-            } else {
-                delete folderState.takenLogs[currentAgendaDate][scheduleId];
-                if (medObj) {
-                    medObj.stock = Number(medObj.stock) + 1;
-                }
-                notifyUser("Dose desmarcada. 1 unidade devolvida ao estoque.", "↩️");
-            }
+    function fillPatientForm() {
+        document.getElementById('patName').value = appState.paciente.nome || '';
+        document.getElementById('patBirth').value = appState.paciente.nascimento || '';
+        document.getElementById('patSus').value = appState.paciente.sus || '';
+        document.getElementById('patEmergency').value = appState.paciente.emergencia || '';
+        document.getElementById('patAllergies').value = appState.paciente.alergias || '';
+        document.getElementById('patNotes').value = appState.paciente.observacoes || '';
+    }
 
-            renderEverything();
-            await saveFolderChanges();
+    async function savePatientProfile(e) {
+        e.preventDefault();
+        const pacienteData = {
+            nome: document.getElementById('patName').value.trim(),
+            nascimento: document.getElementById('patBirth').value,
+            sus: document.getElementById('patSus').value.trim(),
+            emergencia: document.getElementById('patEmergency').value.trim(),
+            alergias: document.getElementById('patAllergies').value.trim(),
+            observacoes: document.getElementById('patNotes').value.trim()
         };
 
-        window.removeScheduleItem = function(scheduleId) {
-            askDeleteConfirmation(
-                "Excluir este agendamento?",
-                "Este horário será removido da agenda.",
-                async () => {
-                    folderState.schedules = folderState.schedules.filter((s) => s.id !== scheduleId);
-                    renderEverything();
-                    await saveFolderChanges();
-                    notifyUser("Agendamento excluído.", "🗑️");
-                }
-            );
-        };
+        await userFolderRef().set({ paciente: pacienteData }, { merge: true });
+        alert('Dados do paciente salvos com sucesso!');
+        switchTab('agenda');
+    }
 
-        function renderAgendaView() {
-            const todayISO = getTodayISO();
-            const yesterdayISO = addDaysISO(todayISO, -1);
-            const tomorrowISO = addDaysISO(todayISO, 1);
+    // ==================== AGENDA DE HORÁRIOS ====================
+    function changeAgendaDate(delta) {
+        const parts = selectedDate.split('-').map(Number);
+        const dt = new Date(parts[0], parts[1] - 1, parts[2]);
+        dt.setDate(dt.getDate() + delta);
+        selectedDate = formatDateObj(dt);
+        document.getElementById('agendaDateInput').value = selectedDate;
+        renderAgenda();
+    }
 
-            let friendlyDay = "";
-            if (currentAgendaDate === todayISO) {
-                friendlyDay = "Hoje";
-            } else if (currentAgendaDate === yesterdayISO) {
-                friendlyDay = "Ontem";
-            } else if (currentAgendaDate === tomorrowISO) {
-                friendlyDay = "Amanhã";
-            } else {
-                const [y, m, d] = currentAgendaDate.split("-").map(Number);
-                friendlyDay = new Date(y, m - 1, d).toLocaleDateString("pt-BR", { weekday: "long" });
-            }
+    function onAgendaDateChange() {
+        const val = document.getElementById('agendaDateInput').value;
+        if (val) {
+            selectedDate = val;
+            renderAgenda();
+        }
+    }
 
-            document.getElementById("agenda-day-label").textContent = friendlyDay;
-            document.getElementById("agenda-date-br").textContent = formatDateBR(currentAgendaDate);
+    function getDateFriendlyLabel(dateStr) {
+        const today = getTodayStr();
+        if (dateStr === today) return 'Hoje';
+        const diff = diffDays(today, dateStr);
+        if (diff === 1) return 'Amanhã';
+        if (diff === -1) return 'Ontem';
+        const parts = dateStr.split('-').map(Number);
+        const dt = new Date(parts[0], parts[1] - 1, parts[2]);
+        return dt.toLocaleDateString('pt-BR', { weekday: 'long' });
+    }
 
-            // Filtra doses "Todos os dias" ou da "Data específica" selecionada
-            const dosesForSelectedDay = folderState.schedules
-                .filter((item) => item.freqType === "daily" || (item.freqType === "specific" && item.specificDate === currentAgendaDate))
-                .sort((a, b) => a.time.localeCompare(b.time));
+    function renderAgenda() {
+        document.getElementById('agendaDateLabel').textContent = getDateFriendlyLabel(selectedDate);
+        const container = document.getElementById('agendaList');
 
-            const logsForDate = folderState.takenLogs[currentAgendaDate] || {};
-            const totalDoses = dosesForSelectedDay.length;
-            const takenDoses = dosesForSelectedDay.filter((item) => logsForDate[item.id]).length;
-            const pct = totalDoses > 0 ? Math.round((takenDoses / totalDoses) * 100) : 0;
+        // Filtra agendamentos ativos na data selecionada
+        const daySchedules = appState.agendamentos
+            .filter(s => {
+                if (s.frequencia === 'single') return s.dataInicio === selectedDate;
+                return selectedDate >= (s.dataInicio || '2000-01-01');
+            })
+            .sort((a, b) => a.horario.localeCompare(b.horario));
 
-            document.getElementById("agenda-progress-text").textContent = `${takenDoses} de ${totalDoses} tomados`;
-            document.getElementById("agenda-progress-fill").style.width = `${pct}%`;
-
-            const listContainer = document.getElementById("agenda-items-container");
-
-            if (dosesForSelectedDay.length === 0) {
-                listContainer.innerHTML = `
-                    <div class="bg-white rounded-3xl p-8 text-center border-2 border-dashed border-slate-300">
-                        <span class="text-4xl block mb-2">⏰</span>
-                        <h3 class="text-base font-black text-slate-800">Nenhuma dose agendada para esta data</h3>
-                        <p class="text-xs text-slate-600 font-medium mt-1 leading-relaxed">
-                            Toque no botão <strong>"+ Agendar Horário"</strong> acima para adicionar um remédio na agenda.
-                        </p>
-                    </div>
-                `;
-                return;
-            }
-
-            listContainer.innerHTML = dosesForSelectedDay.map((sched) => {
-                const med = folderState.medications.find((m) => m.id === sched.medId);
-                const medTitle = med ? med.name : "Remédio não encontrado";
-                const stockLabel = med ? `Estoque: ${med.stock} ${med.unit}` : "Sem estoque";
-                const lowStock = med && Number(med.stock) <= 5;
-                const isTaken = Boolean(logsForDate[sched.id]);
-                const freqLabel = sched.freqType === "daily" ? "Todos os dias" : `Data: ${formatDateBR(sched.specificDate)}`;
-
-                return `
-                    <div class="rounded-3xl p-4 border-2 transition ${isTaken ? "bg-emerald-50 border-emerald-300" : "bg-white border-slate-200 shadow-xs"}">
-                        <div class="flex items-start justify-between gap-2">
-                            <div class="flex items-center gap-3">
-                                <div class="px-3.5 py-2.5 rounded-2xl font-black text-xl tracking-tight shrink-0 ${isTaken ? "bg-emerald-600 text-white" : "bg-teal-100 text-teal-950"}">
-                                    ${escapeText(sched.time)}
-                                </div>
-                                <div>
-                                    <h3 class="text-lg font-black leading-snug ${isTaken ? "text-emerald-950 line-through opacity-80" : "text-slate-900"}">
-                                        ${escapeText(medTitle)}
-                                    </h3>
-                                    <p class="text-sm font-bold text-slate-700 mt-0.5">
-                                        ${escapeText(sched.dosage)}
-                                    </p>
-                                </div>
-                            </div>
-
-                            <button
-                                type="button"
-                                onclick="removeScheduleItem('${sched.id}')"
-                                title="Excluir agendamento"
-                                class="p-2.5 rounded-xl bg-slate-100 hover:bg-rose-100 text-slate-500 hover:text-rose-600 transition shrink-0"
-                            >
-                                🗑️
-                            </button>
-                        </div>
-
-                        <div class="mt-3 flex flex-wrap items-center gap-2 text-xs font-extrabold">
-                            <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700">🔁 ${escapeText(freqLabel)}</span>
-                            <span class="px-2.5 py-1 rounded-lg ${lowStock ? "bg-rose-100 text-rose-900" : "bg-slate-100 text-slate-700"}">
-                                📦 ${escapeText(stockLabel)}
-                            </span>
-                        </div>
-
-                        <button
-                            type="button"
-                            onclick="toggleDoseTaken('${sched.id}')"
-                            class="mt-3.5 w-full py-4 px-4 rounded-2xl font-black text-base transition active:scale-[0.98] flex items-center justify-center gap-2 ${
-                                isTaken
-                                    ? "bg-emerald-600 hover:bg-emerald-700 text-white shadow-xs"
-                                    : "bg-slate-900 hover:bg-teal-700 text-white shadow-md"
-                            }"
-                        >
-                            <span class="text-xl">${isTaken ? "✅" : "💊"}</span>
-                            <span>${isTaken ? "Tomado (Desfazer)" : "Tomar Dose"}</span>
-                        </button>
-                    </div>
-                `;
-            }).join("");
+        if (daySchedules.length === 0) {
+            document.getElementById('progressText').textContent = '0 de 0 tomados';
+            document.getElementById('progressBar').style.width = '0%';
+            container.innerHTML = `
+                <div class="empty-state">
+                    <span class="empty-icon">⏰</span>
+                    <p style="font-size: 1.05rem; font-weight: 700; margin-bottom: 6px;">Nenhum remédio agendado para esta data</p>
+                    <p style="font-size: 0.92rem;">Cadastre primeiro os remédios na aba <strong>Remédios</strong> e depois toque em <strong>+ Horário</strong>.</p>
+                </div>
+            `;
+            return;
         }
 
-        /* ======================================================================
-           ABA 2: REMÉDIOS E ESTOQUE
-           ====================================================================== */
-        window.openMedicationModal = function() {
-            document.getElementById("form-medication").reset();
-            document.getElementById("med-stock-input").value = 30;
-            document.getElementById("modal-medication").classList.remove("hidden");
-        };
+        let takenCount = 0;
+        let html = '';
 
-        window.saveMedicationItem = async function(event) {
-            event.preventDefault();
-            const name = document.getElementById("med-name-input").value.trim();
-            const stock = Math.max(0, Number(document.getElementById("med-stock-input").value) || 0);
-            const unit = document.getElementById("med-unit-select").value;
-            const expiry = document.getElementById("med-expiry-input").value;
+        daySchedules.forEach(sched => {
+            const med = appState.remedios.find(m => m.id === sched.remedioId);
+            const medName = med ? med.nome : '(Remédio removido)';
+            const medUnit = med ? med.unidade : 'unidade(s)';
+            const stockInfo = med ? `Estoque: ${med.estoque} ${medUnit}` : '';
+            const takenKey = `${selectedDate}_${sched.id}`;
+            const isTaken = !!appState.tomados[takenKey];
+            if (isTaken) takenCount++;
 
-            if (!name) return;
-
-            folderState.medications.push({
-                id: createUniqueId("med"),
-                name,
-                stock,
-                unit,
-                expiry
-            });
-
-            closeModal("modal-medication");
-            renderEverything();
-            await saveFolderChanges();
-            notifyUser("Remédio cadastrado no estoque!", "💊");
-        };
-
-        window.updateMedicationStock = async function(medId, delta) {
-            const med = folderState.medications.find((m) => m.id === medId);
-            if (!med) return;
-            med.stock = Math.max(0, Number(med.stock) + delta);
-            renderEverything();
-            await saveFolderChanges();
-            if (delta > 0) {
-                notifyUser(`+${delta} adicionado ao estoque de ${med.name}.`, "📦");
-            } else {
-                notifyUser(`Estoque de ${med.name}: ${med.stock} ${med.unit}.`, "💊");
-            }
-        };
-
-        window.removeMedicationItem = function(medId) {
-            askDeleteConfirmation(
-                "Excluir este remédio?",
-                "O remédio e os horários ligados a ele na agenda serão apagados.",
-                async () => {
-                    folderState.medications = folderState.medications.filter((m) => m.id !== medId);
-                    folderState.schedules = folderState.schedules.filter((s) => s.medId !== medId);
-                    renderEverything();
-                    await saveFolderChanges();
-                    notifyUser("Remédio excluído.", "🗑️");
-                }
-            );
-        };
-
-        function renderMedicationsView() {
-            const container = document.getElementById("medications-items-container");
-            const pill = document.getElementById("meds-total-pill");
-            const count = folderState.medications.length;
-            pill.textContent = `${count} ${count === 1 ? "item" : "itens"}`;
-
-            if (count === 0) {
-                container.innerHTML = `
-                    <div class="bg-white rounded-3xl p-8 text-center border-2 border-dashed border-slate-300">
-                        <span class="text-4xl block mb-2">💊</span>
-                        <h3 class="text-base font-black text-slate-800">Nenhum remédio cadastrado</h3>
-                        <p class="text-xs text-slate-600 font-medium mt-1 leading-relaxed">
-                            Toque em <strong>"+ Cadastrar Novo Remédio"</strong> para controlar a quantidade e validade.
-                        </p>
+            html += `
+                <div class="card ${isTaken ? 'taken' : ''}">
+                    <div class="dose-header">
+                        <span class="time-pill">🕒 ${escapeHtml(sched.horario)}</span>
+                        <button type="button" class="btn btn-danger btn-sm" onclick="deleteSchedule('${sched.id}')">Excluir</button>
                     </div>
-                `;
-                return;
-            }
-
-            container.innerHTML = folderState.medications.map((med) => {
-                const stockQty = Number(med.stock);
-                const isLowStock = stockQty <= 5;
-                const expiryDays = calculateDaysDiffFromToday(med.expiry);
-                const isExpired = expiryDays !== null && expiryDays < 0;
-                const isExpiringSoon = expiryDays !== null && expiryDays >= 0 && expiryDays <= 30;
-
-                let expiryBadgeHTML = "";
-                if (isExpired) {
-                    expiryBadgeHTML = `
-                        <div class="mt-2.5 p-3 rounded-2xl bg-rose-100 border border-rose-300 text-rose-950 text-xs font-black flex items-center gap-2">
-                            <span>🚨</span>
-                            <span>VALIDADE VENCIDA em ${formatDateBR(med.expiry)}! Não utilizar.</span>
-                        </div>
-                    `;
-                } else if (isExpiringSoon) {
-                    expiryBadgeHTML = `
-                        <div class="mt-2.5 p-3 rounded-2xl bg-amber-100 border border-amber-300 text-amber-950 text-xs font-black flex items-center gap-2">
-                            <span>⚠️</span>
-                            <span>Validade próxima: vence em ${expiryDays} dia(s) (${formatDateBR(med.expiry)}).</span>
-                        </div>
-                    `;
-                }
-
-                const lowStockBadgeHTML = isLowStock
-                    ? `
-                        <div class="mt-2.5 p-3 rounded-2xl bg-rose-50 border border-rose-300 text-rose-900 text-xs font-black flex items-center gap-2">
-                            <span>📉</span>
-                            <span>ESTOQUE BAIXO! Restam apenas ${stockQty} ${escapeText(med.unit)}.</span>
-                        </div>
-                    `
-                    : "";
-
-                const cardBorderClass = isLowStock || isExpired ? "border-rose-300" : isExpiringSoon ? "border-amber-300" : "border-slate-200";
-
-                return `
-                    <div class="bg-white rounded-3xl p-4 shadow-xs border-2 ${cardBorderClass}">
-                        <div class="flex items-start justify-between gap-2">
-                            <div>
-                                <h3 class="text-lg font-black text-slate-900 leading-snug">${escapeText(med.name)}</h3>
-                                <p class="text-xs font-bold text-slate-600 mt-0.5">
-                                    Validade: <strong class="text-slate-900">${formatDateBR(med.expiry)}</strong>
-                                </p>
-                            </div>
-                            <button
-                                type="button"
-                                onclick="removeMedicationItem('${med.id}')"
-                                title="Excluir remédio"
-                                class="p-2.5 rounded-xl bg-slate-100 hover:bg-rose-100 text-slate-500 hover:text-rose-600 transition shrink-0"
-                            >
-                                🗑️
-                            </button>
-                        </div>
-
-                        <div class="mt-3 flex items-center justify-between bg-slate-50 px-4 py-3 rounded-2xl border border-slate-200">
-                            <span class="text-xs font-extrabold text-slate-600">Quantidade atual:</span>
-                            <span class="text-base font-black ${isLowStock ? "text-rose-700" : "text-teal-800"}">
-                                ${stockQty} ${escapeText(med.unit)}
-                            </span>
-                        </div>
-
-                        ${lowStockBadgeHTML}
-                        ${expiryBadgeHTML}
-
-                        <!-- Botões Rápidos de Estoque -->
-                        <div class="mt-3 grid grid-cols-3 gap-2">
-                            <button
-                                type="button"
-                                onclick="updateMedicationStock('${med.id}', -1)"
-                                class="py-3 rounded-2xl bg-slate-100 hover:bg-slate-200 active:scale-95 text-slate-900 font-black text-sm border-2 border-slate-300 transition"
-                            >
-                                -1
-                            </button>
-                            <button
-                                type="button"
-                                onclick="updateMedicationStock('${med.id}', 1)"
-                                class="py-3 rounded-2xl bg-teal-50 hover:bg-teal-100 active:scale-95 text-teal-900 font-black text-sm border-2 border-teal-300 transition"
-                            >
-                                +1
-                            </button>
-                            <button
-                                type="button"
-                                onclick="updateMedicationStock('${med.id}', 10)"
-                                class="py-3 rounded-2xl bg-teal-700 hover:bg-teal-800 active:scale-95 text-white font-black text-sm shadow-xs transition"
-                            >
-                                +10 Caixa
-                            </button>
-                        </div>
+                    <div class="med-title">${escapeHtml(medName)}</div>
+                    <div class="med-sub">
+                        <strong>Dose:</strong> ${sched.dose} ${escapeHtml(medUnit)}
+                        ${sched.obs ? `<br><strong>Obs:</strong> ${escapeHtml(sched.obs)}` : ''}
+                        ${stockInfo ? `<br><span style="color: var(--primary-dark); font-weight: 700;">${escapeHtml(stockInfo)}</span>` : ''}
                     </div>
-                `;
-            }).join("");
+                    <button type="button" class="dose-btn ${isTaken ? 'done' : 'pending'}" onclick="toggleDoseTaken('${sched.id}')">
+                        ${isTaken ? '✅ Tomado (Toque para desfazer)' : '💊 Marcar como Tomado'}
+                    </button>
+                </div>
+            `;
+        });
+
+        const pct = Math.round((takenCount / daySchedules.length) * 100);
+        document.getElementById('progressText').textContent = `${takenCount} de ${daySchedules.length} tomados`;
+        document.getElementById('progressBar').style.width = `${pct}%`;
+        container.innerHTML = html;
+    }
+
+    async function toggleDoseTaken(schedId) {
+        const sched = appState.agendamentos.find(s => s.id === schedId);
+        if (!sched) return;
+
+        const takenKey = `${selectedDate}_${schedId}`;
+        const currentlyTaken = !!appState.tomados[takenKey];
+        const newStatus = !currentlyTaken;
+
+        const batch = db.batch();
+        const takenRef = userFolderRef().collection('tomados').doc(takenKey);
+        batch.set(takenRef, {
+            tomado: newStatus,
+            data: selectedDate,
+            horarioId: schedId,
+            atualizadoEm: firebase.firestore.FieldValue.serverTimestamp()
+        });
+
+        // Desconta ou devolve automaticamente no estoque do remédio
+        const med = appState.remedios.find(m => m.id === sched.remedioId);
+        if (med) {
+            const delta = newStatus ? -Number(sched.dose) : Number(sched.dose);
+            const novoEstoque = Math.max(0, Number(med.estoque) + delta);
+            const medRef = userFolderRef().collection('remedios').doc(med.id);
+            batch.update(medRef, { estoque: novoEstoque });
         }
 
-        /* ======================================================================
-           ABA 3: RECEITAS DO POSTO DE SAÚDE
-           ====================================================================== */
-        window.openPrescriptionModal = function() {
-            const today = getTodayISO();
-            document.getElementById("form-prescription").reset();
-            document.getElementById("rx-issue-input").value = today;
-            lastSelectedRxDays = 30;
-            document.getElementById("rx-expiry-input").value = addDaysISO(today, 30);
-            document.getElementById("modal-prescription").classList.remove("hidden");
-        };
+        await batch.commit();
+    }
 
-        window.setRxValidityDays = function(days) {
-            lastSelectedRxDays = days;
-            const issueVal = document.getElementById("rx-issue-input").value || getTodayISO();
-            document.getElementById("rx-expiry-input").value = addDaysISO(issueVal, days);
-            notifyUser(`Validade definida para ${days} dias.`, "📅");
-        };
-
-        window.onRxIssueDateChange = function() {
-            const issueVal = document.getElementById("rx-issue-input").value;
-            if (issueVal && lastSelectedRxDays) {
-                document.getElementById("rx-expiry-input").value = addDaysISO(issueVal, lastSelectedRxDays);
-            }
-        };
-
-        window.savePrescriptionItem = async function(event) {
-            event.preventDefault();
-            const name = document.getElementById("rx-name-input").value.trim();
-            const issueDate = document.getElementById("rx-issue-input").value;
-            const expiryDate = document.getElementById("rx-expiry-input").value;
-            const notes = document.getElementById("rx-notes-input").value.trim();
-
-            if (!name || !issueDate || !expiryDate) return;
-
-            folderState.prescriptions.push({
-                id: createUniqueId("rx"),
-                name,
-                issueDate,
-                expiryDate,
-                notes
-            });
-
-            closeModal("modal-prescription");
-            renderEverything();
-            await saveFolderChanges();
-            notifyUser("Receita cadastrada com sucesso!", "📋");
-        };
-
-        window.renewPrescriptionNow = async function(rxId) {
-            const rx = folderState.prescriptions.find((r) => r.id === rxId);
-            if (!rx) return;
-
-            const today = getTodayISO();
-            const [iy, im, id] = rx.issueDate.split("-").map(Number);
-            const [ey, em, ed] = rx.expiryDate.split("-").map(Number);
-            const originalSpanDays = Math.max(
-                30,
-                Math.round((new Date(ey, em - 1, ed) - new Date(iy, im - 1, id)) / (1000 * 60 * 60 * 24))
-            );
-
-            rx.issueDate = today;
-            rx.expiryDate = addDaysISO(today, originalSpanDays);
-
-            renderEverything();
-            await saveFolderChanges();
-            notifyUser(`Receita renovada hoje! Próximo vencimento: ${formatDateBR(rx.expiryDate)}.`, "🔄");
-        };
-
-        window.removePrescriptionItem = function(rxId) {
-            askDeleteConfirmation(
-                "Excluir esta receita?",
-                "Ela será removida da lista de receitas do posto.",
-                async () => {
-                    folderState.prescriptions = folderState.prescriptions.filter((r) => r.id !== rxId);
-                    renderEverything();
-                    await saveFolderChanges();
-                    notifyUser("Receita excluída.", "🗑️");
-                }
-            );
-        };
-
-        function renderPrescriptionsView() {
-            const container = document.getElementById("prescriptions-items-container");
-            const pill = document.getElementById("rx-total-pill");
-            const count = folderState.prescriptions.length;
-            pill.textContent = `${count} ${count === 1 ? "receita" : "receitas"}`;
-
-            if (count === 0) {
-                container.innerHTML = `
-                    <div class="bg-white rounded-3xl p-8 text-center border-2 border-dashed border-slate-300">
-                        <span class="text-4xl block mb-2">📋</span>
-                        <h3 class="text-base font-black text-slate-800">Nenhuma receita cadastrada</h3>
-                        <p class="text-xs text-slate-600 font-medium mt-1 leading-relaxed">
-                            Toque em <strong>"+ Nova Receita do Posto"</strong> para acompanhar o dia de renovar no posto de saúde.
-                        </p>
-                    </div>
-                `;
-                return;
-            }
-
-            const sortedList = [...folderState.prescriptions].sort((a, b) => a.expiryDate.localeCompare(b.expiryDate));
-
-            container.innerHTML = sortedList.map((rx) => {
-                const daysRemaining = calculateDaysDiffFromToday(rx.expiryDate);
-                let statusBadgeHTML = "";
-                let borderClass = "border-slate-200";
-
-                if (daysRemaining < 0) {
-                    borderClass = "border-rose-400";
-                    statusBadgeHTML = `
-                        <div class="mt-3 p-3.5 rounded-2xl bg-rose-100 border border-rose-300 text-rose-950">
-                            <span class="inline-block px-2.5 py-0.5 rounded-full bg-rose-600 text-white text-[11px] font-black uppercase mb-1">
-                                Vencida
-                            </span>
-                            <p class="text-sm font-black">🚨 Venceu há ${Math.abs(daysRemaining)} dia(s)!</p>
-                            <p class="text-xs font-bold mt-0.5">Renove no posto de saúde para retirar os remédios.</p>
-                        </div>
-                    `;
-                } else if (daysRemaining === 0) {
-                    borderClass = "border-rose-400";
-                    statusBadgeHTML = `
-                        <div class="mt-3 p-3.5 rounded-2xl bg-rose-100 border border-rose-300 text-rose-950">
-                            <span class="inline-block px-2.5 py-0.5 rounded-full bg-rose-600 text-white text-[11px] font-black uppercase mb-1">
-                                Vence Hoje
-                            </span>
-                            <p class="text-sm font-black">🚨 Último dia de validade!</p>
-                            <p class="text-xs font-bold mt-0.5">Passe no posto de saúde hoje para renovar.</p>
-                        </div>
-                    `;
-                } else if (daysRemaining <= 15) {
-                    borderClass = "border-amber-400";
-                    statusBadgeHTML = `
-                        <div class="mt-3 p-3.5 rounded-2xl bg-amber-100 border border-amber-300 text-amber-950">
-                            <span class="inline-block px-2.5 py-0.5 rounded-full bg-amber-500 text-white text-[11px] font-black uppercase mb-1">
-                                Atenção
-                            </span>
-                            <p class="text-sm font-black">⚠️ Faltam ${daysRemaining} dia(s) para vencer!</p>
-                            <p class="text-xs font-bold mt-0.5">Agende a ida ao posto de saúde para renovar.</p>
-                        </div>
-                    `;
-                } else {
-                    borderClass = "border-emerald-200";
-                    statusBadgeHTML = `
-                        <div class="mt-3 p-3.5 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-950">
-                            <span class="inline-block px-2.5 py-0.5 rounded-full bg-emerald-600 text-white text-[11px] font-black uppercase mb-1">
-                                Válida
-                            </span>
-                            <p class="text-sm font-black">✅ Faltam ${daysRemaining} dias para vencer.</p>
-                        </div>
-                    `;
-                }
-
-                return `
-                    <div class="bg-white rounded-3xl p-4 shadow-xs border-2 ${borderClass}">
-                        <div class="flex items-start justify-between gap-2">
-                            <div>
-                                <h3 class="text-lg font-black text-slate-900 leading-snug">${escapeText(rx.name)}</h3>
-                                <p class="text-xs font-bold text-slate-600 mt-1">
-                                    Data: <strong class="text-slate-800">${formatDateBR(rx.issueDate)}</strong> •
-                                    Vencimento: <strong class="text-slate-950">${formatDateBR(rx.expiryDate)}</strong>
-                                </p>
-                            </div>
-                            <button
-                                type="button"
-                                onclick="removePrescriptionItem('${rx.id}')"
-                                title="Excluir receita"
-                                class="p-2.5 rounded-xl bg-slate-100 hover:bg-rose-100 text-slate-500 hover:text-rose-600 transition shrink-0"
-                            >
-                                🗑️
-                            </button>
-                        </div>
-
-                        ${rx.notes ? `<p class="mt-2.5 text-xs font-bold text-slate-700 bg-slate-100 px-3 py-2 rounded-xl">🏥 ${escapeText(rx.notes)}</p>` : ""}
-
-                        ${statusBadgeHTML}
-
-                        <button
-                            type="button"
-                            onclick="renewPrescriptionNow('${rx.id}')"
-                            class="mt-3 w-full py-3.5 px-4 rounded-2xl bg-teal-50 hover:bg-teal-100 active:scale-[0.99] text-teal-900 border-2 border-teal-300 font-black text-sm transition"
-                        >
-                            🔄 Renovar Hoje
-                        </button>
-                    </div>
-                `;
-            }).join("");
+    function openScheduleModal() {
+        if (appState.remedios.length === 0) {
+            alert('Cadastre pelo menos um remédio na aba "Remédios" antes de agendar um horário.');
+            switchTab('remedios');
+            openMedModal();
+            return;
         }
 
-        /* ======================================================================
-           RENDERIZAÇÃO GERAL E ALERTAS NAS ABAS INFERIORES
-           ====================================================================== */
-        function renderEverything() {
-            renderAgendaView();
-            renderMedicationsView();
-            renderPrescriptionsView();
+        const select = document.getElementById('schedMedId');
+        select.innerHTML = appState.remedios.map(m =>
+            `<option value="${m.id}">${escapeHtml(m.nome)} (Estoque: ${m.estoque})</option>`
+        ).join('');
 
-            const hasLowOrExpiredMed = folderState.medications.some((med) => {
-                const low = Number(med.stock) <= 5;
-                const expDays = calculateDaysDiffFromToday(med.expiry);
-                return low || (expDays !== null && expDays <= 30);
-            });
-            document.getElementById("badge-alert-remedios").classList.toggle("hidden", !hasLowOrExpiredMed);
+        document.getElementById('schedTime').value = '08:00';
+        document.getElementById('schedDose').value = '1';
+        document.getElementById('schedFreq').value = 'daily';
+        document.getElementById('schedStartDate').value = selectedDate;
+        document.getElementById('schedObs').value = '';
+        toggleSchedSingleDate();
+        openModal('scheduleModal');
+    }
 
-            const hasExpiringRx = folderState.prescriptions.some((rx) => {
-                const days = calculateDaysDiffFromToday(rx.expiryDate);
-                return days !== null && days <= 15;
-            });
-            document.getElementById("badge-alert-receitas").classList.toggle("hidden", !hasExpiringRx);
+    function toggleSchedSingleDate() {
+        const freq = document.getElementById('schedFreq').value;
+        const label = document.querySelector('#schedStartDateGroup label');
+        label.textContent = freq === 'single' ? 'Data da dose única *' : 'A partir de qual data? *';
+    }
+
+    async function saveSchedule(e) {
+        e.preventDefault();
+        const data = {
+            remedioId: document.getElementById('schedMedId').value,
+            horario: document.getElementById('schedTime').value,
+            dose: Number(document.getElementById('schedDose').value),
+            frequencia: document.getElementById('schedFreq').value,
+            dataInicio: document.getElementById('schedStartDate').value,
+            obs: document.getElementById('schedObs').value.trim()
+        };
+
+        await userFolderRef().collection('agendamentos').add(data);
+        closeModal('scheduleModal');
+    }
+
+    async function deleteSchedule(id) {
+        if (!confirm('Remover este horário da agenda?')) return;
+        await userFolderRef().collection('agendamentos').doc(id).delete();
+    }
+
+    // ==================== REMÉDIOS E ESTOQUE ====================
+    function renderMeds() {
+        const container = document.getElementById('medsList');
+        if (appState.remedios.length === 0) {
+            container.innerHTML = `
+                <div class="empty-state">
+                    <span class="empty-icon">💊</span>
+                    <p style="font-size: 1.05rem; font-weight: 700; margin-bottom: 6px;">Nenhum remédio cadastrado</p>
+                    <p style="font-size: 0.92rem;">Toque em <strong>+ Remédio</strong> para registrar o nome, estoque e data de validade.</p>
+                </div>
+            `;
+            return;
         }
 
-        /* ======================================================================
-           INICIALIZAÇÃO AUTOMÁTICA DA SESSÃO SALVA
-           ====================================================================== */
-        (async function initAppSession() {
-            const savedSessionStr = localStorage.getItem(STORAGE_SESSION_KEY);
-            if (!savedSessionStr) return;
+        const today = getTodayStr();
+        container.innerHTML = appState.remedios.map(med => {
+            const minAlert = Number(med.alertaMinimo || 5);
+            const lowStock = Number(med.estoque) <= minAlert;
+            const daysToExpire = diffDays(today, med.validade);
 
-            try {
-                const parsedSession = JSON.parse(savedSessionStr);
-                if (!parsedSession || !parsedSession.folderId) return;
-
-                activeSession = parsedSession;
-
-                const cachedFolderStr = localStorage.getItem(STORAGE_FOLDER_PREFIX + activeSession.folderId);
-                if (cachedFolderStr) {
-                    const cachedObj = JSON.parse(cachedFolderStr);
-                    folderState = {
-                        elderName: cachedObj.elderName || activeSession.elderName,
-                        pin: cachedObj.pin || activeSession.pin,
-                        medications: Array.isArray(cachedObj.medications) ? cachedObj.medications : [],
-                        schedules: Array.isArray(cachedObj.schedules) ? cachedObj.schedules : [],
-                        takenLogs: cachedObj.takenLogs || {},
-                        prescriptions: Array.isArray(cachedObj.prescriptions) ? cachedObj.prescriptions : []
-                    };
-                }
-
-                if (firestoreDb) {
-                    const docRef = doc(firestoreDb, "usuarios", activeSession.folderId);
-                    const snapshot = await getDoc(docRef);
-                    if (snapshot.exists()) {
-                        const remote = snapshot.data();
-                        folderState = {
-                            elderName: remote.elderName || activeSession.elderName,
-                            pin: remote.pin || activeSession.pin,
-                            medications: Array.isArray(remote.medications) ? remote.medications : [],
-                            schedules: Array.isArray(remote.schedules) ? remote.schedules : [],
-                            takenLogs: remote.takenLogs || {},
-                            prescriptions: Array.isArray(remote.prescriptions) ? remote.prescriptions : []
-                        };
-                    }
-                }
-
-                enterAuthenticatedView();
-            } catch (error) {
-                console.error("Falha ao restaurar sessão:", error);
-                localStorage.removeItem(STORAGE_SESSION_KEY);
+            let expBadge = `<span class="badge badge-ok">Validade: ${formatBrDate(med.validade)}</span>`;
+            if (daysToExpire < 0) {
+                expBadge = `<span class="badge badge-danger">⚠️ VENCIDO (${formatBrDate(med.validade)})</span>`;
+            } else if (daysToExpire <= 30) {
+                expBadge = `<span class="badge badge-warn">⏳ Vence em ${daysToExpire} dia(s)</span>`;
             }
-        })();
-    </script>
+
+            const stockBadge = lowStock
+                ? `<span class="badge badge-danger">📦 Estoque baixo: ${med.estoque} ${escapeHtml(med.unidade)}</span>`
+                : `<span class="badge badge-ok">📦 Estoque: ${med.estoque} ${escapeHtml(med.unidade)}</span>`;
+
+            return `
+                <div class="card">
+                    <div class="dose-header">
+                        <div class="med-title" style="margin:0;">${escapeHtml(med.nome)}</div>
+                        <div style="display:flex; gap:6px;">
+                            <button type="button" class="btn btn-secondary btn-sm" onclick="openMedModal('${med.id}')">Editar</button>
+                            <button type="button" class="btn btn-danger btn-sm" onclick="deleteMed('${med.id}')">Excluir</button>
+                        </div>
+                    </div>
+                    ${med.instrucoes ? `<div class="med-sub" style="margin-bottom:6px;">${escapeHtml(med.instrucoes)}</div>` : ''}
+                    <div class="badge-row">
+                        ${stockBadge}
+                        ${expBadge}
+                    </div>
+                    <div class="stock-actions">
+                        <button type="button" class="stock-btn" onclick="adjustStock('${med.id}', -1)">-1</button>
+                        <button type="button" class="stock-btn" onclick="adjustStock('${med.id}', 1)">+1</button>
+                        <button type="button" class="stock-btn" onclick="adjustStock('${med.id}', 10)">+10</button>
+                        <button type="button" class="stock-btn" onclick="adjustStock('${med.id}', 30)">+30 Caixa</button>
+                    </div>
+                </div>
+            `;
+        }).join('');
+    }
+
+    function openMedModal(id = '') {
+        document.getElementById('medId').value = id;
+        if (id) {
+            const med = appState.remedios.find(m => m.id === id);
+            document.getElementById('medModalTitle').textContent = 'Editar Remédio';
+            document.getElementById('medName').value = med.nome;
+            document.getElementById('medStock').value = med.estoque;
+            document.getElementById('medUnit').value = med.unidade;
+            document.getElementById('medExpiry').value = med.validade;
+            document.getElementById('medMinAlert').value = med.alertaMinimo || 5;
+            document.getElementById('medNotes').value = med.instrucoes || '';
+        } else {
+            document.getElementById('medModalTitle').textContent = 'Cadastrar Remédio';
+            document.getElementById('medName').value = '';
+            document.getElementById('medStock').value = '30';
+            document.getElementById('medUnit').value = 'comprimido(s)';
+            document.getElementById('medExpiry').value = '';
+            document.getElementById('medMinAlert').value = '5';
+            document.getElementById('medNotes').value = '';
+        }
+        openModal('medModal');
+    }
+
+    async function saveMedication(e) {
+        e.preventDefault();
+        const id = document.getElementById('medId').value;
+        const data = {
+            nome: document.getElementById('medName').value.trim(),
+            estoque: Number(document.getElementById('medStock').value),
+            unidade: document.getElementById('medUnit').value,
+            validade: document.getElementById('medExpiry').value,
+            alertaMinimo: Number(document.getElementById('medMinAlert').value || 5),
+            instrucoes: document.getElementById('medNotes').value.trim()
+        };
+
+        if (id) {
+            await userFolderRef().collection('remedios').doc(id).update(data);
+        } else {
+            await userFolderRef().collection('remedios').add(data);
+        }
+        closeModal('medModal');
+    }
+
+    async function adjustStock(id, delta) {
+        const med = appState.remedios.find(m => m.id === id);
+        if (!med) return;
+        const novo = Math.max(0, Number(med.estoque) + delta);
+        await userFolderRef().collection('remedios').doc(id).update({ estoque: novo });
+    }
+
+    async function deleteMed(id) {
+        if (!confirm('Deseja excluir este remédio do cadastro?')) return;
+        await userFolderRef().collection('remedios').doc(id).delete();
+    }
+
+    // ==================== RECEITAS DO POSTO DE SAÚDE ====================
+    function renderRecipes() {
+        const container = document.getElementById('recipesList');
+        if (appState.receitas.length === 0) {
+            container.innerHTML = `
+                <div class="empty-state">
+                    <span class="empty-icon">📄</span>
+                    <p style="font-size: 1.05rem; font-weight: 700; margin-bottom: 6px;">Nenhuma receita cadastrada</p>
+                    <p style="font-size: 0.92rem;">Cadastre suas receitas do posto de saúde para saber o dia exato de renovar.</p>
+                </div>
+            `;
+            return;
+        }
+
+        const today = getTodayStr();
+        container.innerHTML = appState.receitas.map(rec => {
+            const daysLeft = diffDays(today, rec.validade);
+            let statusBadge = `<span class="badge badge-ok">✅ Válida (faltam ${daysLeft} dias)</span>`;
+            if (daysLeft < 0) {
+                statusBadge = `<span class="badge badge-danger">🚨 VENCIDA há ${Math.abs(daysLeft)} dia(s) - Renovar!</span>`;
+            } else if (daysLeft === 0) {
+                statusBadge = `<span class="badge badge-danger">🚨 VENCE HOJE!</span>`;
+            } else if (daysLeft <= 15) {
+                statusBadge = `<span class="badge badge-warn">⚠️ Renovar em breve (faltam ${daysLeft} dias)</span>`;
+            }
+
+            return `
+                <div class="card">
+                    <div class="dose-header">
+                        <div class="med-title" style="margin:0;">${escapeHtml(rec.titulo)}</div>
+                        <div style="display:flex; gap:6px;">
+                            <button type="button" class="btn btn-secondary btn-sm" onclick="openRecipeModal('${rec.id}')">Editar</button>
+                            <button type="button" class="btn btn-danger btn-sm" onclick="deleteRecipe('${rec.id}')">Excluir</button>
+                        </div>
+                    </div>
+                    <div class="med-sub" style="margin-bottom:8px;">
+                        <strong>Emitida em:</strong> ${formatBrDate(rec.emissao)}<br>
+                        <strong>Vence em:</strong> ${formatBrDate(rec.validade)}
+                        ${rec.local ? `<br><strong>Local:</strong> ${escapeHtml(rec.local)}` : ''}
+                    </div>
+                    <div class="badge-row" style="margin-bottom:0;">
+                        ${statusBadge}
+                    </div>
+                </div>
+            `;
+        }).join('');
+    }
+
+    function openRecipeModal(id = '') {
+        document.getElementById('recipeId').value = id;
+        if (id) {
+            const rec = appState.receitas.find(r => r.id === id);
+            document.getElementById('recipeModalTitle').textContent = 'Editar Receita';
+            document.getElementById('recipeTitle').value = rec.titulo;
+            document.getElementById('recipeIssueDate').value = rec.emissao;
+            document.getElementById('recipeExpiryDate').value = rec.validade;
+            document.getElementById('recipePlace').value = rec.local || '';
+        } else {
+            document.getElementById('recipeModalTitle').textContent = 'Cadastrar Receita do Posto';
+            document.getElementById('recipeTitle').value = '';
+            document.getElementById('recipeIssueDate').value = getTodayStr();
+            document.getElementById('recipeExpiryDate').value = '';
+            document.getElementById('recipePlace').value = '';
+        }
+        openModal('recipeModal');
+    }
+
+    function addRecipeDays(days) {
+        const baseStr = document.getElementById('recipeIssueDate').value || getTodayStr();
+        const parts = baseStr.split('-').map(Number);
+        const dt = new Date(parts[0], parts[1] - 1, parts[2]);
+        dt.setDate(dt.getDate() + days);
+        document.getElementById('recipeExpiryDate').value = formatDateObj(dt);
+    }
+
+    async function saveRecipe(e) {
+        e.preventDefault();
+        const id = document.getElementById('recipeId').value;
+        const data = {
+            titulo: document.getElementById('recipeTitle').value.trim(),
+            emissao: document.getElementById('recipeIssueDate').value,
+            validade: document.getElementById('recipeExpiryDate').value,
+            local: document.getElementById('recipePlace').value.trim()
+        };
+
+        if (id) {
+            await userFolderRef().collection('receitas').doc(id).update(data);
+        } else {
+            await userFolderRef().collection('receitas').add(data);
+        }
+        closeModal('recipeModal');
+    }
+
+    async function deleteRecipe(id) {
+        if (!confirm('Excluir esta receita?')) return;
+        await userFolderRef().collection('receitas').doc(id).delete();
+    }
+
+    // ==================== UTILITÁRIOS ====================
+    function openModal(id) {
+        document.getElementById(id).classList.add('open');
+    }
+
+    function closeModal(id) {
+        document.getElementById(id).classList.remove('open');
+    }
+
+    function getTodayStr() {
+        return formatDateObj(new Date());
+    }
+
+    function formatDateObj(dt) {
+        const y = dt.getFullYear();
+        const m = String(dt.getMonth() + 1).padStart(2, '0');
+        const d = String(dt.getDate()).padStart(2, '0');
+        return `${y}-${m}-${d}`;
+    }
+
+    function formatBrDate(isoStr) {
+        if (!isoStr) return '-';
+        const [y, m, d] = isoStr.split('-');
+        return `${d}/${m}/${y}`;
+    }
+
+    function diffDays(startIso, endIso) {
+        const [y1, m1, d1] = startIso.split('-').map(Number);
+        const [y2, m2, d2] = endIso.split('-').map(Number);
+        const t1 = Date.UTC(y1, m1 - 1, d1);
+        const t2 = Date.UTC(y2, m2 - 1, d2);
+        return Math.round((t2 - t1) / 86400000);
+    }
+
+    function escapeHtml(str) {
+        if (!str) return '';
+        return String(str)
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;');
+    }
+
+    // Inicia o aplicativo
+    initFirebase();
+</script>
 </body>
 </html>
