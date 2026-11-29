@@ -218,18 +218,6 @@
             border: 1px solid #fca5a5;
         }
 
-        .alert-info {
-            background: #e0f2fe;
-            color: #0369a1;
-            border: 1px solid #7dd3fc;
-        }
-
-        .alert-warning {
-            background: var(--warning-bg);
-            color: var(--warning);
-            border: 1px solid #fcd34d;
-        }
-
         /* Cabeçalho Principal do App */
         .app-header {
             background: var(--primary);
@@ -511,7 +499,6 @@
         .badge-ok { background: var(--success-bg); color: var(--success); }
         .badge-warn { background: var(--warning-bg); color: var(--warning); }
         .badge-danger { background: var(--danger-bg); color: var(--danger); }
-        .badge-neutral { background: #f1f5f9; color: var(--text-muted); }
 
         .stock-actions {
             display: flex;
@@ -686,10 +673,6 @@
         </div>
 
         <div class="auth-card">
-            <div id="firebaseWarning" class="alert-box alert-warning hidden">
-                ⚠️ <strong>Aviso:</strong> Cole as chaves do seu Firebase no início do código (<code>MEU_FIREBASE</code>) para sincronizar na nuvem.
-            </div>
-
             <div class="auth-tabs">
                 <button type="button" id="tabLoginBtn" class="auth-tab active" onclick="switchAuthMode('login')">Entrar</button>
                 <button type="button" id="tabRegisterBtn" class="auth-tab" onclick="switchAuthMode('register')">Criar Cadastro</button>
@@ -698,7 +681,6 @@
             <div id="authErrorBox" class="alert-box alert-error hidden"></div>
 
             <form id="authForm" onsubmit="handleAuthSubmit(event)">
-                <!-- Campo extra exibido apenas ao Criar Cadastro -->
                 <div id="patientNameGroup" class="form-group hidden">
                     <label for="regPatientName">Nome Completo do Paciente *</label>
                     <input type="text" id="regPatientName" placeholder="Ex: Maria Aparecida da Silva">
@@ -720,7 +702,7 @@
             </form>
 
             <p style="margin-top: 16px; font-size: 0.88rem; color: var(--text-muted); text-align: center; line-height: 1.4;">
-                Cada conta cria uma <strong>pasta exclusiva</strong> no banco de dados. Compartilhe o mesmo e-mail e senha com familiares e cuidadores para manter tudo sincronizado.
+                Use o mesmo e-mail e senha nos celulares dos familiares e cuidadores para manter a agenda do paciente sincronizada.
             </p>
         </div>
     </div>
@@ -747,7 +729,6 @@
         </header>
 
         <main class="app-content">
-            <!-- Alerta de Alergias / Observações Críticas do Paciente -->
             <div id="patientAllergyBanner" class="alert-box alert-error hidden"></div>
 
             <!-- ABA 1: AGENDA DIÁRIA -->
@@ -997,7 +978,7 @@
 
 <script>
     // =========================================================================
-    // ⬇️ COLE AQUI AS CHAVES DO SEU PROJETO FIREBASE ⬇️
+    // ⬇️ VOCÊ (ADMINISTRADOR) COLA AS CHAVES DO SEU FIREBASE AQUI UMA ÚNICA VEZ ⬇️
     // =========================================================================
     const MEU_FIREBASE = {
         apiKey: "COLE_SUA_API_KEY_AQUI",
@@ -1028,17 +1009,15 @@
         },
         remedios: [],
         agendamentos: [],
-        tomados: {}, // chave: "YYYY-MM-DD_scheduleId" -> true
+        tomados: {},
         receitas: []
     };
 
     let selectedDate = getTodayStr();
 
-    // Inicialização do Firebase
     function initFirebase() {
         const isConfigured = MEU_FIREBASE.apiKey && !MEU_FIREBASE.apiKey.includes("COLE_SUA_API_KEY");
         if (!isConfigured) {
-            document.getElementById('firebaseWarning').classList.remove('hidden');
             return;
         }
         try {
@@ -1058,7 +1037,7 @@
                 }
             });
         } catch (err) {
-            showAuthError("Erro ao iniciar o Firebase: " + err.message);
+            showAuthError("Erro ao conectar ao servidor: " + err.message);
         }
     }
 
@@ -1076,7 +1055,7 @@
         if (mode === 'register') {
             patientGroup.classList.remove('hidden');
             patientInput.required = true;
-            submitBtn.textContent = 'Criar Cadastro e Pasta Exclusiva';
+            submitBtn.textContent = 'Criar Cadastro';
         } else {
             patientGroup.classList.add('hidden');
             patientInput.required = false;
@@ -1087,7 +1066,7 @@
     async function handleAuthSubmit(e) {
         e.preventDefault();
         if (!firebaseReady) {
-            showAuthError("Configure primeiro as chaves do Firebase no código antes de entrar.");
+            showAuthError("Servidor ainda não configurado pelo administrador.");
             return;
         }
 
@@ -1104,7 +1083,6 @@
             if (authMode === 'register') {
                 const cred = await auth.createUserWithEmailAndPassword(email, password);
                 const uid = cred.user.uid;
-                // Cria automaticamente a pasta exclusiva do usuário no Firestore: usuarios/{uid}
                 await db.collection('usuarios').doc(uid).set({
                     email: email,
                     criadoEm: firebase.firestore.FieldValue.serverTimestamp(),
@@ -1124,7 +1102,7 @@
             showAuthError(translateFirebaseError(err.code));
         } finally {
             submitBtn.disabled = false;
-            submitBtn.textContent = authMode === 'register' ? 'Criar Cadastro e Pasta Exclusiva' : 'Entrar na Conta';
+            submitBtn.textContent = authMode === 'register' ? 'Criar Cadastro' : 'Entrar na Conta';
         }
     }
 
@@ -1138,7 +1116,7 @@
             'auth/weak-password': 'A senha deve ter pelo menos 6 caracteres.',
             'auth/too-many-requests': 'Muitas tentativas. Aguarde alguns instantes e tente de novo.'
         };
-        return map[code] || 'Erro ao acessar (' + code + '). Verifique seus dados.';
+        return map[code] || 'Não foi possível entrar (' + code + '). Verifique seus dados.';
     }
 
     function showAuthError(msg) {
@@ -1158,7 +1136,6 @@
 
     // ==================== SINCRONIZAÇÃO COM FIRESTORE ====================
     function userFolderRef() {
-        // Pasta exclusiva por conta criada: usuarios/{uid}
         return db.collection('usuarios').doc(currentUser.uid);
     }
 
@@ -1175,12 +1152,10 @@
 
         cleanupListeners();
 
-        // 1. Escuta o perfil do paciente na pasta exclusiva
         const unsubProfile = userFolderRef().onSnapshot((doc) => {
             if (doc.exists && doc.data().paciente) {
                 appState.paciente = { ...appState.paciente, ...doc.data().paciente };
             } else {
-                // Garante criação da pasta caso ainda não exista
                 userFolderRef().set({
                     email: currentUser.email,
                     paciente: appState.paciente
@@ -1190,7 +1165,6 @@
             fillPatientForm();
         });
 
-        // 2. Escuta Remédios
         const unsubMeds = userFolderRef().collection('remedios').onSnapshot((snap) => {
             appState.remedios = snap.docs.map(d => ({ id: d.id, ...d.data() }));
             appState.remedios.sort((a, b) => a.nome.localeCompare(b.nome));
@@ -1198,13 +1172,11 @@
             renderAgenda();
         });
 
-        // 3. Escuta Agendamentos
         const unsubScheds = userFolderRef().collection('agendamentos').onSnapshot((snap) => {
             appState.agendamentos = snap.docs.map(d => ({ id: d.id, ...d.data() }));
             renderAgenda();
         });
 
-        // 4. Escuta Doses Tomadas
         const unsubTaken = userFolderRef().collection('tomados').onSnapshot((snap) => {
             const map = {};
             snap.docs.forEach(d => {
@@ -1214,7 +1186,6 @@
             renderAgenda();
         });
 
-        // 5. Escuta Receitas
         const unsubRecipes = userFolderRef().collection('receitas').onSnapshot((snap) => {
             appState.receitas = snap.docs.map(d => ({ id: d.id, ...d.data() }));
             appState.receitas.sort((a, b) => a.validade.localeCompare(b.validade));
@@ -1318,7 +1289,6 @@
         document.getElementById('agendaDateLabel').textContent = getDateFriendlyLabel(selectedDate);
         const container = document.getElementById('agendaList');
 
-        // Filtra agendamentos ativos na data selecionada
         const daySchedules = appState.agendamentos
             .filter(s => {
                 if (s.frequencia === 'single') return s.dataInicio === selectedDate;
@@ -1393,7 +1363,6 @@
             atualizadoEm: firebase.firestore.FieldValue.serverTimestamp()
         });
 
-        // Desconta ou devolve automaticamente no estoque do remédio
         const med = appState.remedios.find(m => m.id === sched.remedioId);
         if (med) {
             const delta = newStatus ? -Number(sched.dose) : Number(sched.dose);
