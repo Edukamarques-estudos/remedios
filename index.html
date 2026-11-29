@@ -84,7 +84,28 @@
                         <!-- Alerta de Erro de Autenticação -->
                         <div id="auth-error-box" class="hidden mb-4 p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-semibold flex items-start gap-2">
                             <span class="shrink-0">⚠️</span>
-                            <span id="auth-error-text">Erro ao autenticar.</span>
+                            <div class="flex-1">
+                                <span id="auth-error-text">Erro ao autenticar.</span>
+                                <button type="button" id="auth-error-config-btn" onclick="openFirebaseConfigModal()" class="hidden mt-2 block text-[11px] font-extrabold underline text-rose-900">
+                                    ⚙️ Clique aqui para configurar suas chaves do Firebase
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Banner de Aviso quando não há chaves do Firebase configuradas -->
+                        <div id="firebase-missing-banner" class="hidden mb-4 p-3.5 rounded-2xl bg-amber-50 border border-amber-300 text-amber-950">
+                            <div class="flex items-start gap-2.5">
+                                <span class="text-lg leading-none">🔑</span>
+                                <div class="flex-1">
+                                    <p class="text-xs font-extrabold">Conexão Nuvem não configurada</p>
+                                    <p class="text-[11px] text-amber-800 mt-0.5 leading-relaxed">
+                                        Para sincronizar entre celular e PC, cole as chaves gratuitas do seu Firebase ou entre direto no modo local.
+                                    </p>
+                                    <button type="button" onclick="openFirebaseConfigModal()" class="mt-2.5 w-full py-2 px-3 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold shadow-xs transition">
+                                        ⚙️ Configurar Meu Firebase (Grátis)
+                                    </button>
+                                </div>
+                            </div>
                         </div>
 
                         <form id="auth-form" onsubmit="handleAuthSubmit(event)" class="space-y-4">
@@ -115,6 +136,18 @@
                                 <span id="auth-submit-text">Entrar na Minha Conta</span>
                             </button>
                         </form>
+
+                        <!-- Separador e Opções Alternativas -->
+                        <div class="mt-5 pt-4 border-t border-slate-100 space-y-2.5">
+                            <button type="button" onclick="enterOfflineMode()" class="w-full py-2.5 px-3 rounded-xl font-bold text-xs bg-slate-100 hover:bg-slate-200 text-slate-700 transition flex items-center justify-center gap-1.5">
+                                <span>📱</span>
+                                <span>Usar Agora no Modo Local (Sem Login)</span>
+                            </button>
+
+                            <button type="button" onclick="openFirebaseConfigModal()" class="w-full py-1.5 text-[11px] font-semibold text-teal-700 hover:text-teal-900 transition flex items-center justify-center gap-1">
+                                <span>⚙️ Configurar / Alterar Chaves do Firebase</span>
+                            </button>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -148,10 +181,10 @@
                         <div class="min-w-0">
                             <div class="flex items-center gap-1.5">
                                 <h1 class="text-base font-bold leading-tight tracking-tight truncate" id="header-title">Agenda de Doses</h1>
-                                <!-- Indicador de Nuvem Sincronizada -->
-                                <span id="sync-indicator" title="Sincronizado em tempo real na nuvem" class="inline-flex items-center gap-1 bg-emerald-500/25 border border-emerald-300/40 text-emerald-100 text-[10px] font-bold px-1.5 py-0.5 rounded-full shrink-0">
-                                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-300 animate-pulse"></span>
-                                    Nuvem
+                                <!-- Indicador de Nuvem Sincronizada / Modo Local -->
+                                <span id="sync-indicator" title="Status de sincronização" class="inline-flex items-center gap-1 bg-emerald-500/25 border border-emerald-300/40 text-emerald-100 text-[10px] font-bold px-1.5 py-0.5 rounded-full shrink-0">
+                                    <span id="sync-dot" class="w-1.5 h-1.5 rounded-full bg-emerald-300 animate-pulse"></span>
+                                    <span id="sync-label">Nuvem</span>
                                 </span>
                             </div>
                             <p class="text-[11px] text-teal-100 font-medium truncate" id="user-email-display">carregando...</p>
@@ -160,6 +193,12 @@
 
                     <!-- Botões de Conta / Backup / Sair -->
                     <div class="flex items-center gap-1.5 shrink-0">
+                        <button onclick="openFirebaseConfigModal()" title="Configurar Firebase" class="p-2 rounded-xl bg-teal-800/60 hover:bg-teal-800 active:scale-95 transition text-white">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/>
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                            </svg>
+                        </button>
                         <button onclick="openBackupModal()" title="Backup e Conta" class="p-2 rounded-xl bg-teal-800/60 hover:bg-teal-800 active:scale-95 transition text-white">
                             <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/>
@@ -575,6 +614,52 @@
             </div>
         </div>
 
+        <!-- ==================== MODAL 5: CONFIGURAR MEU FIREBASE ==================== -->
+        <div id="modal-firebase-config" class="hidden fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-xs flex items-end sm:items-center justify-center">
+            <div class="bg-white w-full max-w-[480px] rounded-t-3xl sm:rounded-3xl p-6 shadow-2xl animate-slide-up max-h-[92vh] overflow-y-auto">
+                <div class="flex justify-between items-center mb-3">
+                    <h3 class="text-lg font-bold text-slate-800">Configurar Meu Firebase</h3>
+                    <button onclick="closeModal('modal-firebase-config')" class="p-2 rounded-full bg-slate-100 text-slate-500 hover:bg-slate-200">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+                    </button>
+                </div>
+
+                <!-- Passo a passo rápido -->
+                <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3.5 mb-4 space-y-1.5 text-xs text-slate-700">
+                    <p class="font-extrabold text-teal-800">Como pegar suas chaves gratuitas em 1 minuto:</p>
+                    <p><strong>1.</strong> Acesse <span class="font-mono text-[11px] bg-white px-1.5 py-0.5 rounded border">console.firebase.google.com</span> e crie um projeto.</p>
+                    <p><strong>2.</strong> No menu lateral, ative <strong>Authentication</strong> (provedor <em>E-mail/Senha</em>) e <strong>Firestore Database</strong>.</p>
+                    <p><strong>3.</strong> Em <em>Configurações do Projeto</em>, adicione um app Web (<code class="font-mono">&lt;/&gt;</code>) e cole abaixo o bloco <code class="font-mono">firebaseConfig</code>:</p>
+                </div>
+
+                <div id="fb-config-error" class="hidden mb-3 p-2.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-semibold"></div>
+
+                <form onsubmit="saveCustomFirebaseConfig(event)" class="space-y-3">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-600 uppercase mb-1">Cole aqui o código firebaseConfig *</label>
+                        <textarea id="fb-config-raw" rows="6" required placeholder='const firebaseConfig = {
+  apiKey: "AIzaSy...",
+  authDomain: "meu-app.firebaseapp.com",
+  projectId: "meu-app",
+  appId: "1:123456:web:abcdef"
+};' class="w-full p-3 bg-slate-900 text-emerald-300 font-mono text-xs rounded-xl border border-slate-700 focus:outline-none focus:border-teal-500"></textarea>
+                    </div>
+
+                    <div class="flex gap-2 pt-1">
+                        <button type="button" id="btn-clear-fb-config" onclick="clearCustomFirebaseConfig()" class="hidden py-3 px-3 rounded-xl font-bold text-xs bg-rose-50 text-rose-700 hover:bg-rose-100 border border-rose-200 transition">
+                            Limpar
+                        </button>
+                        <button type="button" onclick="closeModal('modal-firebase-config')" class="flex-1 py-3 rounded-xl font-bold text-sm bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+                            Cancelar
+                        </button>
+                        <button type="submit" class="flex-1 py-3 rounded-xl font-bold text-sm bg-teal-700 text-white hover:bg-teal-800 shadow-md transition">
+                            Salvar e Conectar
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
         <!-- ==================== MODAL DE CONFIRMAÇÃO ==================== -->
         <div id="modal-confirm" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
             <div class="bg-white w-full max-w-[340px] rounded-2xl p-5 shadow-2xl animate-fade-in">
@@ -611,29 +696,63 @@
         } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
         /* ==========================================================================
-           INICIALIZAÇÃO DO FIREBASE (AUTH + FIRESTORE)
+           DETECÇÃO INTELIGENTE E INICIALIZAÇÃO DO FIREBASE (AMBIENTE + LOCALSTORAGE)
            ========================================================================== */
         const appId = typeof __app_id !== 'undefined' ? __app_id : 'minha-saude-controle';
-        const firebaseConfig = typeof __firebase_config !== 'undefined'
-            ? JSON.parse(__firebase_config)
-            : {
-                // Caso rode fora do ambiente injetado, insira suas chaves do Console Firebase aqui:
-                apiKey: "SUA_API_KEY",
-                authDomain: "SEU_PROJETO.firebaseapp.com",
-                projectId: "SEU_PROJETO",
-                storageBucket: "SEU_PROJETO.appspot.com",
-                messagingSenderId: "000000000000",
-                appId: "1:000000000000:web:000000000000"
-            };
+        const CUSTOM_FB_KEY = 'minha_saude_firebase_config_v1';
+        const OFFLINE_DATA_KEY = 'minha_saude_offline_data_v1';
+        const OFFLINE_MODE_FLAG = 'minha_saude_offline_active';
 
-        const app = initializeApp(firebaseConfig);
-        const auth = getAuth(app);
-        const db = getFirestore(app);
+        function resolveFirebaseConfig() {
+            // 1. Tenta ler a configuração injetada pelo ambiente
+            if (typeof __firebase_config !== 'undefined' && __firebase_config) {
+                try {
+                    const parsed = typeof __firebase_config === 'string'
+                        ? JSON.parse(__firebase_config)
+                        : __firebase_config;
+                    if (parsed && parsed.apiKey && !String(parsed.apiKey).includes('SUA_API_KEY')) {
+                        return { config: parsed, isValid: true, source: 'env' };
+                    }
+                } catch (e) {}
+            }
+
+            // 2. Tenta ler a configuração personalizada salva pelo usuário no navegador
+            try {
+                const saved = localStorage.getItem(CUSTOM_FB_KEY);
+                if (saved) {
+                    const parsed = JSON.parse(saved);
+                    if (parsed && parsed.apiKey && parsed.projectId) {
+                        return { config: parsed, isValid: true, source: 'custom' };
+                    }
+                }
+            } catch (e) {}
+
+            // 3. Nenhuma chave válida configurada ainda
+            return { config: null, isValid: false, source: 'none' };
+        }
+
+        const fbSetup = resolveFirebaseConfig();
+        let isFirebaseConfigured = fbSetup.isValid;
+        let app = null;
+        let auth = null;
+        let db = null;
+
+        if (isFirebaseConfigured) {
+            try {
+                app = initializeApp(fbSetup.config);
+                auth = getAuth(app);
+                db = getFirestore(app);
+            } catch (err) {
+                console.error('Erro ao inicializar Firebase:', err);
+                isFirebaseConfigured = false;
+            }
+        }
 
         /* ==========================================================================
-           ESTADO GLOBAL EM TEMPO REAL
+           ESTADO GLOBAL EM TEMPO REAL (NUVEM OU MODO LOCAL)
            ========================================================================== */
         let currentUser = null;
+        let isOfflineMode = false;
         let authMode = 'login'; // 'login' ou 'register'
         let unsubscribers = []; // Listeners ativos do Firestore
 
@@ -646,6 +765,103 @@
 
         let currentTab = 'agenda';
         let selectedDate = getLocalISODate(new Date());
+
+        function generateLocalId() {
+            return 'loc_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 7);
+        }
+
+        function persistOfflineState() {
+            if (!isOfflineMode) return;
+            try {
+                localStorage.setItem(OFFLINE_DATA_KEY, JSON.stringify(state));
+            } catch (e) {}
+        }
+
+        function loadOfflineState() {
+            try {
+                const raw = localStorage.getItem(OFFLINE_DATA_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    state = {
+                        medications: Array.isArray(parsed.medications) ? parsed.medications : [],
+                        schedules: Array.isArray(parsed.schedules) ? parsed.schedules : [],
+                        takenLogs: parsed.takenLogs && typeof parsed.takenLogs === 'object' ? parsed.takenLogs : {},
+                        prescriptions: Array.isArray(parsed.prescriptions) ? parsed.prescriptions : []
+                    };
+                }
+            } catch (e) {}
+        }
+
+        /* ==========================================================================
+           PARSER E SALVAMENTO DO FIREBASE CONFIG PERSONALIZADO
+           ========================================================================== */
+        window.openFirebaseConfigModal = function() {
+            document.getElementById('fb-config-error').classList.add('hidden');
+            const textarea = document.getElementById('fb-config-raw');
+            const clearBtn = document.getElementById('btn-clear-fb-config');
+
+            const saved = localStorage.getItem(CUSTOM_FB_KEY);
+            if (saved) {
+                try {
+                    textarea.value = 'const firebaseConfig = ' + JSON.stringify(JSON.parse(saved), null, 2) + ';';
+                    clearBtn.classList.remove('hidden');
+                } catch (e) {}
+            } else {
+                textarea.value = '';
+                clearBtn.classList.add('hidden');
+            }
+
+            document.getElementById('modal-firebase-config').classList.remove('hidden');
+        };
+
+        function parseFirebaseConfigInput(rawText) {
+            // Tenta JSON puro primeiro
+            try {
+                const direct = JSON.parse(rawText);
+                if (direct && direct.apiKey) return direct;
+            } catch (e) {}
+
+            // Extrai pares chave: "valor" mesmo se colado como código JS (const firebaseConfig = { ... })
+            const keys = ['apiKey', 'authDomain', 'projectId', 'storageBucket', 'messagingSenderId', 'appId', 'measurementId'];
+            const extracted = {};
+            keys.forEach(k => {
+                const regex = new RegExp(`["']?${k}["']?\\s*:\\s*["']([^"']+)["']`);
+                const match = rawText.match(regex);
+                if (match && match[1]) {
+                    extracted[k] = match[1].trim();
+                }
+            });
+
+            if (extracted.apiKey && extracted.projectId) {
+                return extracted;
+            }
+            return null;
+        }
+
+        window.saveCustomFirebaseConfig = function(e) {
+            e.preventDefault();
+            const raw = document.getElementById('fb-config-raw').value.trim();
+            const errBox = document.getElementById('fb-config-error');
+            errBox.classList.add('hidden');
+
+            const parsed = parseFirebaseConfigInput(raw);
+            if (!parsed || !parsed.apiKey || !parsed.projectId) {
+                errBox.textContent = 'Não foi possível identificar "apiKey" e "projectId". Copie o bloco completo firebaseConfig gerado pelo Console do Firebase.';
+                errBox.classList.remove('hidden');
+                return;
+            }
+
+            localStorage.setItem(CUSTOM_FB_KEY, JSON.stringify(parsed));
+            localStorage.removeItem(OFFLINE_MODE_FLAG);
+            showToast('Chaves salvas! Reconectando...', '🔄');
+            setTimeout(() => window.location.reload(), 500);
+        };
+
+        window.clearCustomFirebaseConfig = function() {
+            localStorage.removeItem(CUSTOM_FB_KEY);
+            showToast('Configuração personalizada removida.', '🗑️');
+            setTimeout(() => window.location.reload(), 400);
+        };
 
         /* ==========================================================================
            UTILITÁRIOS DE DATA
@@ -717,6 +933,9 @@
 
         function translateAuthError(code) {
             const map = {
+                'auth/api-key-not-valid.-please-pass-a-valid-api-key.': 'A chave API do Firebase não está configurada ou é inválida.',
+                'auth/api-key-not-valid': 'A chave API do Firebase não está configurada ou é inválida.',
+                'auth/configuration-not-found': 'Ative o login por "E-mail/Senha" dentro de Authentication no Console do Firebase.',
                 'auth/invalid-email': 'O formato do e-mail digitado é inválido.',
                 'auth/user-disabled': 'Esta conta foi desativada.',
                 'auth/user-not-found': 'Nenhuma conta encontrada com este e-mail. Clique em "Criar Conta".',
@@ -737,9 +956,18 @@
             const confirmPwd = document.getElementById('auth-password-confirm').value;
             const errorBox = document.getElementById('auth-error-box');
             const errorText = document.getElementById('auth-error-text');
+            const errorConfigBtn = document.getElementById('auth-error-config-btn');
             const submitBtn = document.getElementById('auth-submit-btn');
 
             errorBox.classList.add('hidden');
+            errorConfigBtn.classList.add('hidden');
+
+            if (!isFirebaseConfigured || !auth) {
+                errorText.textContent = 'Configure suas chaves do Firebase primeiro ou clique em "Usar Agora no Modo Local" logo abaixo.';
+                errorConfigBtn.classList.remove('hidden');
+                errorBox.classList.remove('hidden');
+                return;
+            }
 
             if (authMode === 'register' && password !== confirmPwd) {
                 errorText.textContent = 'As senhas digitadas não são iguais.';
@@ -764,7 +992,10 @@
                     showToast('Pasta criada na nuvem com sucesso!', '🎉');
                 }
             } catch (err) {
-                errorText.textContent = translateAuthError(err.code);
+                errorText.textContent = translateAuthError(err.code || err.message);
+                if (String(err.code || '').includes('api-key') || String(err.code || '').includes('configuration-not-found')) {
+                    errorConfigBtn.classList.remove('hidden');
+                }
                 errorBox.classList.remove('hidden');
             } finally {
                 submitBtn.disabled = false;
@@ -772,48 +1003,106 @@
             }
         };
 
+        window.enterOfflineMode = function() {
+            isOfflineMode = true;
+            localStorage.setItem(OFFLINE_MODE_FLAG, '1');
+            currentUser = { uid: 'local-device', email: 'Modo Local (Salvo neste aparelho)' };
+            loadOfflineState();
+
+            document.getElementById('loading-screen').classList.add('hidden');
+            document.getElementById('auth-screen').classList.add('hidden');
+            document.getElementById('authenticated-app').classList.remove('hidden');
+
+            document.getElementById('user-email-display').textContent = currentUser.email;
+            document.getElementById('modal-account-email').textContent = currentUser.email;
+            document.getElementById('modal-account-uid').textContent = 'Armazenamento Local do Navegador';
+
+            const syncBadge = document.getElementById('sync-indicator');
+            const syncDot = document.getElementById('sync-dot');
+            const syncLabel = document.getElementById('sync-label');
+            syncBadge.className = 'inline-flex items-center gap-1 bg-amber-500/25 border border-amber-300/40 text-amber-100 text-[10px] font-bold px-1.5 py-0.5 rounded-full shrink-0';
+            syncDot.className = 'w-1.5 h-1.5 rounded-full bg-amber-300';
+            syncLabel.textContent = 'Local';
+
+            renderAll();
+            showToast('Modo Local ativado!', '📱');
+        };
+
         window.confirmLogout = function() {
             const modal = document.getElementById('modal-confirm');
-            document.getElementById('confirm-title').textContent = 'Sair da Conta?';
-            document.getElementById('confirm-desc').textContent = 'Seus dados continuam salvos na nuvem. Você precisará digitar seu e-mail e senha para entrar novamente.';
+            document.getElementById('confirm-title').textContent = isOfflineMode ? 'Sair do Modo Local?' : 'Sair da Conta?';
+            document.getElementById('confirm-desc').textContent = isOfflineMode
+                ? 'Você voltará para a tela inicial de login/configuração da nuvem.'
+                : 'Seus dados continuam salvos na nuvem. Você precisará digitar seu e-mail e senha para entrar novamente.';
             const btn = document.getElementById('confirm-action-btn');
             btn.textContent = 'Sair Agora';
             btn.onclick = async () => {
                 closeModal('modal-confirm');
                 clearFirestoreListeners();
-                await signOut(auth);
+                if (isOfflineMode) {
+                    isOfflineMode = false;
+                    localStorage.removeItem(OFFLINE_MODE_FLAG);
+                    currentUser = null;
+                    document.getElementById('authenticated-app').classList.add('hidden');
+                    document.getElementById('auth-screen').classList.remove('hidden');
+                } else if (auth) {
+                    await signOut(auth);
+                }
                 showToast('Você saiu da sua conta.', '👋');
             };
             modal.classList.remove('hidden');
         };
 
-        // Observa o estado de login automaticamente (persiste no celular e PC)
-        onAuthStateChanged(auth, (user) => {
-            const loadingEl = document.getElementById('loading-screen');
-            const authEl = document.getElementById('auth-screen');
-            const appEl = document.getElementById('authenticated-app');
+        // Inicialização do fluxo de entrada (Nuvem ou Modo Local)
+        if (!isFirebaseConfigured) {
+            document.getElementById('loading-screen').classList.add('hidden');
+            document.getElementById('firebase-missing-banner').classList.remove('hidden');
 
-            loadingEl.classList.add('hidden');
-
-            if (user) {
-                currentUser = user;
-                authEl.classList.add('hidden');
-                appEl.classList.remove('hidden');
-
-                const emailText = user.email || 'Usuário Conectado';
-                document.getElementById('user-email-display').textContent = emailText;
-                document.getElementById('modal-account-email').textContent = emailText;
-                document.getElementById('modal-account-uid').textContent = user.uid;
-
-                startUserRealtimeSync(user.uid);
+            if (localStorage.getItem(OFFLINE_MODE_FLAG) === '1') {
+                enterOfflineMode();
             } else {
-                currentUser = null;
-                clearFirestoreListeners();
-                state = { medications: [], schedules: [], takenLogs: {}, prescriptions: [] };
-                appEl.classList.add('hidden');
-                authEl.classList.remove('hidden');
+                document.getElementById('auth-screen').classList.remove('hidden');
             }
-        });
+        } else {
+            // Observa o estado de login automaticamente (persiste no celular e PC)
+            onAuthStateChanged(auth, (user) => {
+                const loadingEl = document.getElementById('loading-screen');
+                const authEl = document.getElementById('auth-screen');
+                const appEl = document.getElementById('authenticated-app');
+
+                loadingEl.classList.add('hidden');
+
+                if (user) {
+                    isOfflineMode = false;
+                    localStorage.removeItem(OFFLINE_MODE_FLAG);
+                    currentUser = user;
+                    authEl.classList.add('hidden');
+                    appEl.classList.remove('hidden');
+
+                    const syncBadge = document.getElementById('sync-indicator');
+                    const syncDot = document.getElementById('sync-dot');
+                    const syncLabel = document.getElementById('sync-label');
+                    syncBadge.className = 'inline-flex items-center gap-1 bg-emerald-500/25 border border-emerald-300/40 text-emerald-100 text-[10px] font-bold px-1.5 py-0.5 rounded-full shrink-0';
+                    syncDot.className = 'w-1.5 h-1.5 rounded-full bg-emerald-300 animate-pulse';
+                    syncLabel.textContent = 'Nuvem';
+
+                    const emailText = user.email || 'Usuário Conectado';
+                    document.getElementById('user-email-display').textContent = emailText;
+                    document.getElementById('modal-account-email').textContent = emailText;
+                    document.getElementById('modal-account-uid').textContent = user.uid;
+
+                    startUserRealtimeSync(user.uid);
+                } else if (localStorage.getItem(OFFLINE_MODE_FLAG) === '1') {
+                    enterOfflineMode();
+                } else {
+                    currentUser = null;
+                    clearFirestoreListeners();
+                    state = { medications: [], schedules: [], takenLogs: {}, prescriptions: [] };
+                    appEl.classList.add('hidden');
+                    authEl.classList.remove('hidden');
+                }
+            });
+        }
 
         /* ==========================================================================
            SINCRONIZAÇÃO EM TEMPO REAL NA PASTA EXCLUSIVA DO USUÁRIO (FIRESTORE)
@@ -1073,13 +1362,10 @@
                                         ? 'bg-emerald-600 text-white hover:bg-emerald-700'
                                         : 'bg-slate-900 text-white hover:bg-teal-700'
                                     }">
-                                        ${isTaken ? `
-                                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
-                                            Tomado
-                                        ` : `
-                                            <span class="w-3.5 h-3.5 rounded-full border-2 border-white/80 inline-block"></span>
-                                            Tomar Dose
-                                        `}
+                                        ${isTaken
+                                            ? `<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg> Tomado`
+                                            : `<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg> Tomar Dose`
+                                        }
                                     </button>
                                 </div>
                             </div>
@@ -1089,7 +1375,7 @@
             }).join('');
         }
 
-        // Marca ou desmarca dose e atualiza o estoque diretamente no Firestore (Batch atômico)
+        // Marca ou desmarca dose e atualiza o estoque (Nuvem ou Modo Local)
         window.toggleDoseTaken = async function(scheduleId) {
             if (!currentUser) return;
             const sch = state.schedules.find(s => s.id === scheduleId);
@@ -1098,6 +1384,23 @@
             const med = state.medications.find(m => m.id === sch.medId);
             const currentDayMap = { ...(state.takenLogs[selectedDate] || {}) };
             const wasTaken = Boolean(currentDayMap[scheduleId]);
+
+            if (isOfflineMode) {
+                if (!wasTaken) {
+                    currentDayMap[scheduleId] = true;
+                    state.takenLogs[selectedDate] = currentDayMap;
+                    if (med) med.stock = Math.max(0, Number((med.stock - sch.dose).toFixed(2)));
+                    showToast('Dose tomada!', '✅');
+                } else {
+                    delete currentDayMap[scheduleId];
+                    state.takenLogs[selectedDate] = currentDayMap;
+                    if (med) med.stock = Number((med.stock + sch.dose).toFixed(2));
+                    showToast('Dose desmarcada. Estoque devolvido.', '↩️');
+                }
+                persistOfflineState();
+                renderAll();
+                return;
+            }
 
             try {
                 const batch = writeBatch(db);
@@ -1261,6 +1564,15 @@
             const med = state.medications.find(m => m.id === medId);
             if (!med) return;
             const newStock = Math.max(0, Number((med.stock + delta).toFixed(2)));
+
+            if (isOfflineMode) {
+                med.stock = newStock;
+                persistOfflineState();
+                renderAll();
+                showToast(`Estoque de ${med.name}: ${newStock} ${med.unit}`, '💊');
+                return;
+            }
+
             try {
                 await updateDoc(userDoc('remedios', medId), { stock: newStock });
                 showToast(`Estoque de ${med.name}: ${newStock} ${med.unit}`, '💊');
@@ -1358,6 +1670,19 @@
             if (!currentUser) return;
             const todayISO = getLocalISODate(new Date());
             const newExpiry = addDaysToISO(todayISO, 180);
+
+            if (isOfflineMode) {
+                const rx = state.prescriptions.find(r => r.id === rxId);
+                if (rx) {
+                    rx.issueDate = todayISO;
+                    rx.expiryDate = newExpiry;
+                    persistOfflineState();
+                    renderAll();
+                    showToast('Receita renovada por +6 meses!', '🔄');
+                }
+                return;
+            }
+
             try {
                 await updateDoc(userDoc('receitas', rxId), {
                     issueDate: todayISO,
@@ -1416,6 +1741,23 @@
                 notes: document.getElementById('med-notes').value.trim(),
                 updatedAt: new Date().toISOString()
             };
+
+            if (isOfflineMode) {
+                if (id) {
+                    const idx = state.medications.findIndex(m => m.id === id);
+                    if (idx !== -1) state.medications[idx] = { ...state.medications[idx], ...medData };
+                    showToast('Remédio atualizado!', '✅');
+                } else {
+                    medData.id = generateLocalId();
+                    medData.createdAt = new Date().toISOString();
+                    state.medications.push(medData);
+                    showToast('Remédio cadastrado!', '✅');
+                }
+                persistOfflineState();
+                renderAll();
+                closeModal('modal-med');
+                return;
+            }
 
             try {
                 if (id) {
@@ -1513,6 +1855,22 @@
                 note: document.getElementById('sched-note').value.trim()
             };
 
+            if (isOfflineMode) {
+                if (id) {
+                    const idx = state.schedules.findIndex(s => s.id === id);
+                    if (idx !== -1) state.schedules[idx] = { ...state.schedules[idx], ...schedData };
+                    showToast('Horário atualizado!', '⏰');
+                } else {
+                    schedData.id = generateLocalId();
+                    state.schedules.push(schedData);
+                    showToast('Horário agendado!', '⏰');
+                }
+                persistOfflineState();
+                renderAll();
+                closeModal('modal-schedule');
+                return;
+            }
+
             try {
                 if (id) {
                     await updateDoc(userDoc('agendamentos', id), schedData);
@@ -1572,6 +1930,22 @@
                 notes: document.getElementById('rx-notes').value.trim()
             };
 
+            if (isOfflineMode) {
+                if (id) {
+                    const idx = state.prescriptions.findIndex(r => r.id === id);
+                    if (idx !== -1) state.prescriptions[idx] = { ...state.prescriptions[idx], ...rxData };
+                    showToast('Receita atualizada!', '📋');
+                } else {
+                    rxData.id = generateLocalId();
+                    state.prescriptions.push(rxData);
+                    showToast('Receita salva!', '📋');
+                }
+                persistOfflineState();
+                renderAll();
+                closeModal('modal-prescription');
+                return;
+            }
+
             try {
                 if (id) {
                     await updateDoc(userDoc('receitas', id), rxData);
@@ -1588,7 +1962,7 @@
         };
 
         /* ==========================================================================
-           EXCLUSÃO SEGURA NO FIRESTORE
+           EXCLUSÃO SEGURA (NUVEM OU LOCAL)
            ========================================================================== */
         window.confirmDelete = function(type, id) {
             const modal = document.getElementById('modal-confirm');
@@ -1610,6 +1984,21 @@
 
             btn.onclick = async () => {
                 closeModal('modal-confirm');
+                if (isOfflineMode) {
+                    if (type === 'med') {
+                        state.medications = state.medications.filter(m => m.id !== id);
+                        state.schedules = state.schedules.filter(s => s.medId !== id);
+                    } else if (type === 'schedule') {
+                        state.schedules = state.schedules.filter(s => s.id !== id);
+                    } else if (type === 'rx') {
+                        state.prescriptions = state.prescriptions.filter(r => r.id !== id);
+                    }
+                    persistOfflineState();
+                    renderAll();
+                    showToast('Item removido.', '🗑️');
+                    return;
+                }
+
                 try {
                     if (type === 'med') {
                         const batch = writeBatch(db);
@@ -1660,6 +2049,20 @@
                 try {
                     const imported = JSON.parse(e.target.result);
                     if (imported && Array.isArray(imported.medications)) {
+                        if (isOfflineMode) {
+                            (imported.medications || []).forEach(m => {
+                                state.medications.push({ ...m, id: m.id || generateLocalId() });
+                            });
+                            (imported.prescriptions || []).forEach(r => {
+                                state.prescriptions.push({ ...r, id: r.id || generateLocalId() });
+                            });
+                            persistOfflineState();
+                            renderAll();
+                            closeModal('modal-backup');
+                            showToast('Dados importados com sucesso!', '✅');
+                            return;
+                        }
+
                         const batch = writeBatch(db);
                         (imported.medications || []).forEach(m => {
                             const { id, ...rest } = m;
