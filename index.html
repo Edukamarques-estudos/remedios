@@ -977,18 +977,16 @@
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 
 <script>
-    // =========================================================================
-    // ⬇️ VOCÊ (ADMINISTRADOR) COLA AS CHAVES DO SEU FIREBASE AQUI UMA ÚNICA VEZ ⬇️
-    // =========================================================================
+    // Configuração do Projeto Firebase: remedios-15886
     const MEU_FIREBASE = {
-        apiKey: "COLE_SUA_API_KEY_AQUI",
-        authDomain: "SEU_PROJETO.firebaseapp.com",
-        projectId: "SEU_PROJETO",
-        storageBucket: "SEU_PROJETO.appspot.com",
-        messagingSenderId: "000000000000",
-        appId: "1:000000000000:web:000000000000"
+        apiKey: "AIzaSyAHLAOzcYwcc4hTWlzIMMeDreFQRe4S7Tw",
+        authDomain: "remedios-15886.firebaseapp.com",
+        projectId: "remedios-15886",
+        storageBucket: "remedios-15886.firebasestorage.app",
+        messagingSenderId: "929622934425",
+        appId: "1:929622934425:web:767403ac2f73acb6074908",
+        measurementId: "G-WH93X4ZQY5"
     };
-    // =========================================================================
 
     let auth = null;
     let db = null;
@@ -1016,10 +1014,6 @@
     let selectedDate = getTodayStr();
 
     function initFirebase() {
-        const isConfigured = MEU_FIREBASE.apiKey && !MEU_FIREBASE.apiKey.includes("COLE_SUA_API_KEY");
-        if (!isConfigured) {
-            return;
-        }
         try {
             firebase.initializeApp(MEU_FIREBASE);
             auth = firebase.auth();
@@ -1066,7 +1060,7 @@
     async function handleAuthSubmit(e) {
         e.preventDefault();
         if (!firebaseReady) {
-            showAuthError("Servidor ainda não configurado pelo administrador.");
+            showAuthError("Conectando ao servidor, tente novamente em instantes.");
             return;
         }
 
@@ -1114,6 +1108,7 @@
             'auth/invalid-credential': 'E-mail ou senha incorretos.',
             'auth/email-already-in-use': 'Este e-mail já possui cadastro. Clique na aba "Entrar".',
             'auth/weak-password': 'A senha deve ter pelo menos 6 caracteres.',
+            'auth/operation-not-allowed': 'Ative o login por E-mail/Senha no painel do Firebase (Authentication > Sign-in method).',
             'auth/too-many-requests': 'Muitas tentativas. Aguarde alguns instantes e tente de novo.'
         };
         return map[code] || 'Não foi possível entrar (' + code + '). Verifique seus dados.';
