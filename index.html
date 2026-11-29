@@ -23,7 +23,7 @@
             --danger-bg: #fee2e2;
             --skip: #4338ca;
             --skip-bg: #e0e7ff;
-            --radius: 16px;
+            --radius: 14px;
         }
 
         * {
@@ -203,19 +203,19 @@
         }
 
         .btn-sm {
-            padding: 8px 10px;
-            font-size: 0.86rem;
-            border-radius: 10px;
+            padding: 6px 9px;
+            font-size: 0.82rem;
+            border-radius: 9px;
             width: auto;
         }
 
         .alert-box {
-            padding: 12px 14px;
-            border-radius: 12px;
-            font-size: 0.95rem;
+            padding: 10px 12px;
+            border-radius: 10px;
+            font-size: 0.88rem;
             font-weight: 600;
-            margin-bottom: 14px;
-            line-height: 1.4;
+            margin-bottom: 10px;
+            line-height: 1.35;
         }
 
         .alert-error {
@@ -224,48 +224,48 @@
             border: 1px solid #fca5a5;
         }
 
-        /* Cabeçalho */
+        /* Cabeçalho Compacto e Recolhível */
         .app-header {
             background: var(--primary);
             color: #ffffff;
-            padding: 14px 16px;
+            padding: 8px 12px;
             position: sticky;
             top: 0;
             z-index: 20;
-            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
         }
 
         .header-top {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            gap: 8px;
+            gap: 6px;
         }
 
         .patient-badge {
             display: flex;
             align-items: center;
-            gap: 10px;
+            gap: 7px;
             cursor: pointer;
-            background: rgba(255, 255, 255, 0.14);
-            padding: 7px 10px;
-            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.12);
+            padding: 4px 8px;
+            border-radius: 10px;
             flex: 1;
             min-width: 0;
         }
 
         .patient-badge .avatar {
-            font-size: 1.35rem;
+            font-size: 0.95rem;
             background: #ffffff;
             color: var(--primary);
-            width: 36px;
-            height: 36px;
+            width: 24px;
+            height: 24px;
             border-radius: 50%;
             display: flex;
             align-items: center;
             justify-content: center;
             flex-shrink: 0;
-            font-weight: 800;
+            font-weight: 600;
         }
 
         .patient-info {
@@ -274,38 +274,40 @@
 
         .patient-info small {
             display: block;
-            font-size: 0.72rem;
-            opacity: 0.9;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
+            font-size: 0.65rem;
+            opacity: 0.85;
+            line-height: 1.1;
         }
 
-        .patient-info strong {
+        .patient-info span {
             display: block;
-            font-size: 1rem;
+            font-size: 0.88rem;
+            font-weight: 400;
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
+            line-height: 1.2;
         }
 
         .header-actions {
             display: flex;
-            gap: 6px;
+            align-items: center;
+            gap: 5px;
             flex-shrink: 0;
         }
 
         .icon-btn {
-            background: rgba(255, 255, 255, 0.18);
+            background: rgba(255, 255, 255, 0.16);
             border: none;
             color: #ffffff;
-            padding: 9px 10px;
-            border-radius: 12px;
-            font-size: 0.85rem;
-            font-weight: 700;
+            padding: 5px 8px;
+            border-radius: 9px;
+            font-size: 0.78rem;
+            font-weight: 600;
             cursor: pointer;
             display: flex;
             align-items: center;
-            gap: 4px;
+            gap: 3px;
         }
 
         .icon-btn.notif-on {
@@ -313,13 +315,33 @@
             color: #854d0e;
         }
 
+        .collapse-btn {
+            background: rgba(255, 255, 255, 0.16);
+            border: none;
+            color: #ffffff;
+            width: 26px;
+            height: 26px;
+            border-radius: 8px;
+            font-size: 0.75rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
         .sync-status {
-            margin-top: 8px;
-            font-size: 0.8rem;
+            margin-top: 5px;
+            padding-top: 4px;
+            border-top: 1px solid rgba(255, 255, 255, 0.15);
+            font-size: 0.72rem;
             display: flex;
             align-items: center;
             justify-content: space-between;
-            opacity: 0.95;
+            opacity: 0.9;
+        }
+
+        .app-header.collapsed .sync-status {
+            display: none;
         }
 
         /* Banner de Alarme Sonoro no App */
@@ -327,101 +349,139 @@
             background: #fef08a;
             border: 2px solid #eab308;
             color: #713f12;
-            padding: 14px;
-            border-radius: 14px;
-            margin-bottom: 14px;
+            padding: 10px 12px;
+            border-radius: 12px;
+            margin-bottom: 10px;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            gap: 10px;
-            box-shadow: 0 4px 12px rgba(234, 179, 8, 0.25);
+            gap: 8px;
         }
 
         /* Conteúdo Principal */
         .app-content {
             flex: 1;
-            padding: 16px 14px 96px 14px;
+            padding: 12px 12px 86px 12px;
         }
 
         .section-header {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 14px;
+            margin-bottom: 10px;
             gap: 8px;
         }
 
         .section-title {
-            font-size: 1.25rem;
-            font-weight: 800;
+            font-size: 1.12rem;
+            font-weight: 700;
             color: var(--text);
         }
 
-        /* Navegador de Data */
+        /* Barra Superior da Agenda: Data Centralizada + Botão + */
+        .agenda-top-bar {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+
         .date-bar {
+            flex: 1;
             background: var(--card);
-            border-radius: var(--radius);
-            padding: 12px;
+            border-radius: 12px;
+            padding: 6px 8px;
             display: flex;
             align-items: center;
             justify-content: space-between;
             border: 1px solid var(--border);
-            margin-bottom: 14px;
-            box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+            box-shadow: 0 1px 4px rgba(0,0,0,0.03);
         }
 
         .date-nav-btn {
             background: #f1f5f9;
             border: 1px solid var(--border);
-            border-radius: 12px;
-            width: 44px;
-            height: 44px;
-            font-size: 1.3rem;
-            font-weight: 800;
+            border-radius: 9px;
+            width: 34px;
+            height: 34px;
+            font-size: 0.95rem;
+            font-weight: 700;
             cursor: pointer;
             color: var(--text);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
         }
 
         .date-center {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
             text-align: center;
+            min-width: 0;
         }
 
         .date-center input[type="date"] {
             border: none;
-            font-size: 1.05rem;
-            font-weight: 800;
+            font-size: 0.95rem;
+            font-weight: 700;
             color: var(--primary);
             background: transparent;
             text-align: center;
+            width: 132px;
             cursor: pointer;
+            padding: 0;
         }
 
         .date-label {
-            font-size: 0.88rem;
+            font-size: 0.78rem;
             color: var(--text-muted);
             font-weight: 600;
-            margin-top: 2px;
+            text-align: center;
+            text-transform: capitalize;
+            line-height: 1.2;
         }
 
-        /* Barra de Progresso */
+        .add-sched-btn {
+            height: 48px;
+            padding: 0 14px;
+            border-radius: 12px;
+            border: none;
+            background: var(--primary);
+            color: #ffffff;
+            font-size: 1.3rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            box-shadow: 0 2px 8px rgba(15, 118, 110, 0.25);
+        }
+
+        /* Barra de Progresso Mais Fina */
         .progress-card {
             background: var(--card);
-            border-radius: var(--radius);
-            padding: 14px 16px;
+            border-radius: 10px;
+            padding: 7px 12px;
             border: 1px solid var(--border);
-            margin-bottom: 16px;
+            margin-bottom: 10px;
         }
 
         .progress-top {
             display: flex;
             justify-content: space-between;
-            font-weight: 700;
-            font-size: 0.96rem;
-            margin-bottom: 8px;
+            font-weight: 600;
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            margin-bottom: 4px;
         }
 
         .progress-track {
-            height: 12px;
+            height: 6px;
             background: #e2e8f0;
             border-radius: 99px;
             overflow: hidden;
@@ -434,14 +494,14 @@
             transition: width 0.3s ease;
         }
 
-        /* Cartões */
+        /* Cartões Compactos */
         .card {
             background: var(--card);
             border-radius: var(--radius);
-            padding: 15px;
-            margin-bottom: 14px;
-            border: 2px solid var(--border);
-            box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+            padding: 11px 12px;
+            margin-bottom: 10px;
+            border: 1.5px solid var(--border);
+            box-shadow: 0 1px 5px rgba(15, 23, 42, 0.04);
         }
 
         .card.status-tomado {
@@ -463,18 +523,17 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            flex-wrap: wrap;
             gap: 6px;
-            margin-bottom: 10px;
+            margin-bottom: 6px;
         }
 
         .time-pill {
             background: var(--primary-light);
             color: var(--primary-dark);
-            font-size: 1.18rem;
-            font-weight: 900;
-            padding: 6px 12px;
-            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 800;
+            padding: 4px 10px;
+            border-radius: 9px;
             font-variant-numeric: tabular-nums;
         }
 
@@ -495,92 +554,108 @@
 
         .card-tools {
             display: flex;
-            gap: 5px;
-            flex-wrap: wrap;
+            gap: 4px;
+            align-items: center;
+        }
+
+        .tool-icon-btn {
+            border: 1px solid var(--border);
+            background: #f8fafc;
+            color: var(--text);
+            width: 30px;
+            height: 30px;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .tool-icon-btn.danger {
+            background: var(--danger-bg);
+            border-color: #fecaca;
+            color: var(--danger);
         }
 
         .med-title {
-            font-size: 1.2rem;
-            font-weight: 800;
+            font-size: 1.05rem;
+            font-weight: 700;
             color: var(--text);
-            margin-bottom: 4px;
+            margin-bottom: 2px;
         }
 
         .med-sub {
-            font-size: 0.95rem;
+            font-size: 0.85rem;
             color: var(--text-muted);
-            margin-bottom: 12px;
-            line-height: 1.45;
-        }
-
-        /* 3 Botões de Status na Agenda */
-        .status-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 6px;
             margin-bottom: 8px;
+            line-height: 1.35;
         }
 
-        .status-btn {
-            padding: 11px 6px;
-            border-radius: 11px;
-            border: 2px solid var(--border);
+        /* Linha Compacta de Ações: 3 Status (só ícones) + Alarme Calendário (só ícone) */
+        .compact-actions-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr 44px;
+            gap: 6px;
+            align-items: center;
+        }
+
+        .status-icon-btn {
+            height: 38px;
+            border-radius: 10px;
+            border: 1.5px solid var(--border);
             background: #f8fafc;
-            color: var(--text);
-            font-size: 0.88rem;
-            font-weight: 800;
+            font-size: 1.15rem;
             cursor: pointer;
-            text-align: center;
-            line-height: 1.2;
+            display: flex;
+            align-items: center;
+            justify-content: center;
             transition: all 0.15s;
         }
 
-        .status-btn.active-tomado {
+        .status-icon-btn.active-tomado {
             background: var(--success);
             border-color: var(--success);
             color: #ffffff;
         }
 
-        .status-btn.active-falta {
+        .status-icon-btn.active-falta {
             background: var(--danger);
             border-color: var(--danger);
             color: #ffffff;
         }
 
-        .status-btn.active-recusado {
+        .status-icon-btn.active-recusado {
             background: var(--skip);
             border-color: var(--skip);
             color: #ffffff;
         }
 
-        .alarm-link-btn {
-            width: 100%;
-            padding: 9px;
+        .cal-icon-btn {
+            height: 38px;
             border-radius: 10px;
-            border: 1px dashed #0284c7;
+            border: 1.5px dashed #0284c7;
             background: #f0f9ff;
             color: #0369a1;
-            font-size: 0.86rem;
-            font-weight: 700;
+            font-size: 1.1rem;
             cursor: pointer;
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 6px;
         }
 
         /* Badges de Estoque / Validade */
         .badge-row {
             display: flex;
             flex-wrap: wrap;
-            gap: 8px;
-            margin: 10px 0 12px 0;
+            gap: 6px;
+            margin: 8px 0 10px 0;
         }
 
         .badge {
-            padding: 6px 10px;
-            border-radius: 8px;
-            font-size: 0.88rem;
+            padding: 4px 8px;
+            border-radius: 7px;
+            font-size: 0.8rem;
             font-weight: 700;
         }
 
@@ -590,21 +665,21 @@
 
         .stock-actions {
             display: flex;
-            gap: 8px;
+            gap: 6px;
             flex-wrap: wrap;
-            padding-top: 10px;
+            padding-top: 8px;
             border-top: 1px solid #e2e8f0;
         }
 
         .stock-btn {
             flex: 1;
-            min-width: 68px;
-            padding: 10px 6px;
-            border-radius: 10px;
+            min-width: 60px;
+            padding: 8px 4px;
+            border-radius: 8px;
             border: 1px solid var(--border);
             background: #f8fafc;
-            font-weight: 800;
-            font-size: 0.92rem;
+            font-weight: 700;
+            font-size: 0.85rem;
             cursor: pointer;
             color: var(--text);
         }
@@ -622,7 +697,7 @@
             border-radius: 8px;
             border: 1px solid var(--border);
             background: #f1f5f9;
-            font-size: 0.85rem;
+            font-size: 0.82rem;
             font-weight: 700;
             cursor: pointer;
             color: var(--primary-dark);
@@ -633,11 +708,11 @@
             width: 100%;
             min-height: 340px;
             background: #ffffff;
-            border: 2px solid var(--border);
+            border: 1.5px solid var(--border);
             border-radius: 12px;
-            padding: 14px;
+            padding: 12px;
             font-family: 'Courier New', Courier, monospace;
-            font-size: 1rem;
+            font-size: 0.98rem;
             line-height: 1.6;
             color: #0f172a;
             white-space: pre-wrap;
@@ -651,12 +726,12 @@
             width: 100%;
             max-width: 480px;
             background: #ffffff;
-            border-top: 2px solid var(--border);
+            border-top: 1.5px solid var(--border);
             display: grid;
             grid-template-columns: repeat(5, 1fr);
-            padding: 6px 2px 10px 2px;
+            padding: 5px 2px 8px 2px;
             z-index: 30;
-            box-shadow: 0 -4px 15px rgba(0, 0, 0, 0.06);
+            box-shadow: 0 -3px 12px rgba(0, 0, 0, 0.05);
         }
 
         .nav-item {
@@ -667,16 +742,16 @@
             align-items: center;
             justify-content: center;
             gap: 2px;
-            padding: 6px 2px;
+            padding: 5px 2px;
             color: var(--text-muted);
-            font-size: 0.74rem;
+            font-size: 0.72rem;
             font-weight: 700;
             cursor: pointer;
             border-radius: 10px;
         }
 
         .nav-item .nav-icon {
-            font-size: 1.35rem;
+            font-size: 1.25rem;
         }
 
         .nav-item.active {
@@ -706,7 +781,7 @@
             max-height: 92vh;
             overflow-y: auto;
             border-radius: 24px 24px 0 0;
-            padding: 22px 20px 30px 20px;
+            padding: 20px 18px 28px 18px;
             animation: slideUp 0.2s ease-out;
         }
 
@@ -719,39 +794,39 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 18px;
-            padding-bottom: 12px;
+            margin-bottom: 16px;
+            padding-bottom: 10px;
             border-bottom: 1px solid var(--border);
         }
 
         .modal-header h3 {
-            font-size: 1.25rem;
+            font-size: 1.15rem;
             font-weight: 800;
         }
 
         .close-btn {
             background: #f1f5f9;
             border: none;
-            width: 38px;
-            height: 38px;
+            width: 34px;
+            height: 34px;
             border-radius: 50%;
-            font-size: 1.2rem;
+            font-size: 1.1rem;
             font-weight: 800;
             cursor: pointer;
         }
 
         .empty-state {
             text-align: center;
-            padding: 36px 20px;
+            padding: 30px 16px;
             background: #ffffff;
             border-radius: var(--radius);
-            border: 2px dashed var(--border);
+            border: 1.5px dashed var(--border);
             color: var(--text-muted);
         }
 
         .empty-state .empty-icon {
-            font-size: 2.8rem;
-            margin-bottom: 10px;
+            font-size: 2.4rem;
+            margin-bottom: 8px;
             display: block;
         }
 
@@ -809,25 +884,26 @@
 
     <!-- ==================== APLICATIVO PRINCIPAL ==================== -->
     <div id="mainApp" class="hidden" style="display: flex; flex-direction: column; flex: 1;">
-        <header class="app-header">
+        <header id="appHeader" class="app-header">
             <div class="header-top">
                 <div class="patient-badge" onclick="switchTab('paciente')" title="Ver ou editar cadastro do paciente">
                     <div class="avatar" id="headerAvatar">P</div>
                     <div class="patient-info">
                         <small>Paciente</small>
-                        <strong id="headerPatientName">Carregando...</strong>
+                        <span id="headerPatientName">Carregando...</span>
                     </div>
                 </div>
                 <div class="header-actions">
-                    <button type="button" id="notifToggleBtn" class="icon-btn" onclick="toggleNotifications()" title="Ativar lembretes sonoros e notificações">
-                        🔔 Lembrar
+                    <button type="button" id="notifToggleBtn" class="icon-btn" onclick="toggleNotifications()" title="Ativar lembretes">
+                        🔔
                     </button>
                     <button type="button" class="icon-btn" onclick="logoutUser()">Sair</button>
+                    <button type="button" id="headerCollapseBtn" class="collapse-btn" onclick="toggleHeaderCollapse()" title="Recolher ou expandir topo">▲</button>
                 </div>
             </div>
             <div class="sync-status">
                 <span id="syncIndicator">🟢 Sincronizado na nuvem</span>
-                <span id="userEmailDisplay" style="font-size: 0.76rem; opacity: 0.85;"></span>
+                <span id="userEmailDisplay" style="font-size: 0.72rem; opacity: 0.85;"></span>
             </div>
         </header>
 
@@ -835,8 +911,8 @@
             <!-- Banner de Alarme Ativo na Hora do Remédio -->
             <div id="activeAlarmBanner" class="alarm-banner hidden">
                 <div>
-                    <strong style="font-size: 1.05rem;">⏰ Hora do Remédio!</strong>
-                    <div id="activeAlarmText" style="font-size: 0.92rem; margin-top: 2px;"></div>
+                    <strong style="font-size: 0.95rem;">⏰ Hora do Remédio!</strong>
+                    <div id="activeAlarmText" style="font-size: 0.85rem; margin-top: 2px;"></div>
                 </div>
                 <button type="button" class="btn btn-primary btn-sm" onclick="stopAlarmSound()">Silenciar</button>
             </div>
@@ -845,24 +921,22 @@
 
             <!-- ABA 1: AGENDA DIÁRIA -->
             <section id="viewAgenda">
-                <div class="section-header">
-                    <h2 class="section-title">📅 Horários (24h)</h2>
-                    <button type="button" class="btn btn-primary btn-sm" onclick="openScheduleModal()">+ Horário</button>
-                </div>
-
-                <div class="date-bar">
-                    <button type="button" class="date-nav-btn" onclick="changeAgendaDate(-1)">◀</button>
-                    <div class="date-center">
-                        <input type="date" id="agendaDateInput" onchange="onAgendaDateChange()">
-                        <div class="date-label" id="agendaDateLabel">Hoje</div>
+                <div class="agenda-top-bar">
+                    <div class="date-bar">
+                        <button type="button" class="date-nav-btn" onclick="changeAgendaDate(-1)">◀</button>
+                        <div class="date-center">
+                            <input type="date" id="agendaDateInput" onchange="onAgendaDateChange()">
+                            <div class="date-label" id="agendaDateLabel">Hoje</div>
+                        </div>
+                        <button type="button" class="date-nav-btn" onclick="changeAgendaDate(1)">▶</button>
                     </div>
-                    <button type="button" class="date-nav-btn" onclick="changeAgendaDate(1)">▶</button>
+                    <button type="button" class="add-sched-btn" onclick="openScheduleModal()" title="Adicionar horário">+</button>
                 </div>
 
                 <div class="progress-card">
                     <div class="progress-top">
                         <span>Progresso do dia</span>
-                        <span id="progressText">0 de 0 tomados</span>
+                        <span id="progressText">0 de 0</span>
                     </div>
                     <div class="progress-track">
                         <div class="progress-fill" id="progressBar"></div>
@@ -894,11 +968,8 @@
             <section id="viewResumo" class="hidden">
                 <div class="section-header">
                     <h2 class="section-title">📝 Resumo Simples</h2>
-                    <button type="button" class="btn btn-primary btn-sm" onclick="copyPlainReport()">📋 Copiar Texto</button>
+                    <button type="button" class="btn btn-primary btn-sm" onclick="copyPlainReport()">📋 Copiar</button>
                 </div>
-                <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 10px;">
-                    Histórico direto por data para conferir ou enviar no WhatsApp:
-                </p>
                 <textarea id="plainReportBox" class="plain-report" readonly></textarea>
             </section>
 
@@ -1025,7 +1096,7 @@
 <div id="scheduleModal" class="modal-backdrop">
     <div class="modal-box">
         <div class="modal-header">
-            <h3 id="scheduleModalTitle">Agendar Horário (24h)</h3>
+            <h3 id="scheduleModalTitle">Agendar Horário</h3>
             <button type="button" class="close-btn" onclick="closeModal('scheduleModal')">✕</button>
         </div>
         <form onsubmit="saveSchedule(event)">
@@ -1059,7 +1130,7 @@
                 <label for="schedObs">Observação do horário (Opcional)</label>
                 <input type="text" id="schedObs" placeholder="Ex: Com bastante água">
             </div>
-            <button type="submit" class="btn btn-primary">⏰ Salvar na Agenda</button>
+            <button type="submit" class="btn btn-primary" title="Salvar na Agenda">💾</button>
         </form>
     </div>
 </div>
@@ -1126,11 +1197,11 @@
 
     // Controle de Notificações e Alarme Sonoro
     let notificationsEnabled = localStorage.getItem('remedios_notif_on') === 'true';
-    let triggeredAlarms = {}; // Evita repetir o mesmo alarme no mesmo minuto
+    let triggeredAlarms = {};
     let alarmInterval = null;
     let audioCtx = null;
 
-    // Estado em memória sincronizado com a pasta exclusiva do usuário: usuarios/{uid}
+    // Estado em memória sincronizado com usuarios/{uid}
     let appState = {
         paciente: {
             nome: 'Paciente',
@@ -1142,7 +1213,7 @@
         },
         remedios: [],
         agendamentos: [],
-        registros: {}, // chave: "YYYY-MM-DD_scheduleId" -> { status: 'tomado' | 'falta' | 'recusado', data, horarioId, remedioNome, horario }
+        registros: {},
         receitas: []
     };
 
@@ -1264,6 +1335,15 @@
         document.getElementById('mainApp').classList.add('hidden');
     }
 
+    // ==================== RECOLHER / EXPANDIR CABEÇALHO ====================
+    function toggleHeaderCollapse() {
+        const header = document.getElementById('appHeader');
+        const btn = document.getElementById('headerCollapseBtn');
+        const isCollapsed = header.classList.toggle('collapsed');
+        btn.textContent = isCollapsed ? '▼' : '▲';
+        localStorage.setItem('remedios_header_collapsed', isCollapsed ? 'true' : 'false');
+    }
+
     // ==================== SINCRONIZAÇÃO COM FIRESTORE ====================
     function userFolderRef() {
         return db.collection('usuarios').doc(currentUser.uid);
@@ -1280,6 +1360,11 @@
         document.getElementById('userEmailDisplay').textContent = currentUser.email;
         document.getElementById('agendaDateInput').value = selectedDate;
         updateNotifButtonUI();
+
+        if (localStorage.getItem('remedios_header_collapsed') === 'true') {
+            document.getElementById('appHeader').classList.add('collapsed');
+            document.getElementById('headerCollapseBtn').textContent = '▼';
+        }
 
         cleanupListeners();
 
@@ -1310,7 +1395,6 @@
             renderPlainReport();
         });
 
-        // Escuta registros (compatível também com documentos antigos que tinham apenas { tomado: true })
         const unsubTaken = userFolderRef().collection('tomados').onSnapshot((snap) => {
             const map = {};
             snap.docs.forEach(d => {
@@ -1362,13 +1446,12 @@
         }
     }
 
-    // ==================== LEMBRETES E NOTIFICAÇÕES (24H) ====================
+    // ==================== LEMBRETES E NOTIFICAÇÕES ====================
     async function toggleNotifications() {
         if (!notificationsEnabled) {
             if ('Notification' in window && Notification.permission !== 'granted' && Notification.permission !== 'denied') {
                 await Notification.requestPermission();
             }
-            // Desbloqueia o áudio no clique do usuário
             initAudioContext();
             notificationsEnabled = true;
             localStorage.setItem('remedios_notif_on', 'true');
@@ -1385,10 +1468,10 @@
         const btn = document.getElementById('notifToggleBtn');
         if (notificationsEnabled) {
             btn.classList.add('notif-on');
-            btn.textContent = '🔔 Ativo';
+            btn.textContent = '🔔';
         } else {
             btn.classList.remove('notif-on');
-            btn.textContent = '🔕 Lembrar';
+            btn.textContent = '🔕';
         }
     }
 
@@ -1444,7 +1527,6 @@
         document.getElementById('activeAlarmBanner').classList.add('hidden');
     }
 
-    // Verifica a cada 15 segundos se chegou o horário 24h de algum remédio pendente hoje
     setInterval(() => {
         if (!currentUser || !notificationsEnabled) return;
         const now = new Date();
@@ -1461,8 +1543,8 @@
             if (!isTodayActive || sched.horario !== currentHHMM) return;
 
             const regKey = `${todayStr}_${sched.id}`;
-            if (appState.registros[regKey]) return; // Já marcado como tomado, falta ou recusado
-            if (triggeredAlarms[regKey]) return; // Já disparado neste minuto
+            if (appState.registros[regKey]) return;
+            if (triggeredAlarms[regKey]) return;
 
             triggeredAlarms[regKey] = true;
             const med = appState.remedios.find(m => m.id === sched.remedioId);
@@ -1472,7 +1554,6 @@
         });
     }, 15000);
 
-    // Gera link direto para salvar alarme/evento no Calendário nativo do Celular/PC
     function addToDeviceCalendar(schedId) {
         const sched = appState.agendamentos.find(s => s.id === schedId);
         if (!sched) return;
@@ -1502,7 +1583,7 @@
 
         const allergyBanner = document.getElementById('patientAllergyBanner');
         if (appState.paciente.alergias && appState.paciente.alergias.trim() !== '') {
-            allergyBanner.innerHTML = `⚠️ <strong>Atenção / Alergias:</strong> ${escapeHtml(appState.paciente.alergias)}`;
+            allergyBanner.innerHTML = `⚠️ <strong>Alergias:</strong> ${escapeHtml(appState.paciente.alergias)}`;
             allergyBanner.classList.remove('hidden');
         } else {
             allergyBanner.classList.add('hidden');
@@ -1534,7 +1615,7 @@
         switchTab('agenda');
     }
 
-    // ==================== AGENDA DE HORÁRIOS (24H) ====================
+    // ==================== AGENDA DE HORÁRIOS ====================
     function changeAgendaDate(delta) {
         const parts = selectedDate.split('-').map(Number);
         const dt = new Date(parts[0], parts[1] - 1, parts[2]);
@@ -1575,13 +1656,13 @@
             .sort((a, b) => a.horario.localeCompare(b.horario));
 
         if (daySchedules.length === 0) {
-            document.getElementById('progressText').textContent = '0 de 0 tomados';
+            document.getElementById('progressText').textContent = '0 de 0';
             document.getElementById('progressBar').style.width = '0%';
             container.innerHTML = `
                 <div class="empty-state">
                     <span class="empty-icon">⏰</span>
-                    <p style="font-size: 1.05rem; font-weight: 700; margin-bottom: 6px;">Nenhum remédio agendado para esta data</p>
-                    <p style="font-size: 0.92rem;">Cadastre primeiro os remédios na aba <strong>Remédios</strong> e depois toque em <strong>+ Horário</strong>.</p>
+                    <p style="font-size: 0.98rem; font-weight: 700; margin-bottom: 4px;">Nenhum remédio nesta data</p>
+                    <p style="font-size: 0.85rem;">Toque no botão <strong>+</strong> acima para agendar.</p>
                 </div>
             `;
             return;
@@ -1597,7 +1678,7 @@
             const stockInfo = med ? `Estoque: ${med.estoque} ${medUnit}` : '';
             const regKey = `${selectedDate}_${sched.id}`;
             const reg = appState.registros[regKey];
-            const currentStatus = reg ? reg.status : null; // 'tomado' | 'falta' | 'recusado' | null
+            const currentStatus = reg ? reg.status : null;
 
             if (currentStatus === 'tomado') takenCount++;
 
@@ -1608,51 +1689,55 @@
                     <div class="dose-header">
                         <span class="time-pill">🕒 ${escapeHtml(sched.horario)}</span>
                         <div class="card-tools">
-                            <button type="button" class="btn btn-secondary btn-sm" onclick="openScheduleModal('${sched.id}', false)" title="Editar horário">✏️ Editar</button>
-                            <button type="button" class="btn btn-info btn-sm" onclick="openScheduleModal('${sched.id}', true)" title="Copiar este horário">📋 Copiar</button>
-                            <button type="button" class="btn btn-danger btn-sm" onclick="deleteSchedule('${sched.id}')" title="Excluir horário">🗑️</button>
+                            <button type="button" class="tool-icon-btn" onclick="openScheduleModal('${sched.id}', false)" title="Editar">✏️</button>
+                            <button type="button" class="tool-icon-btn" onclick="openScheduleModal('${sched.id}', true)" title="Copiar">📋</button>
+                            <button type="button" class="tool-icon-btn danger" onclick="deleteSchedule('${sched.id}')" title="Excluir">🗑️</button>
                         </div>
                     </div>
 
                     <div class="med-title">${escapeHtml(medName)}</div>
                     <div class="med-sub">
-                        <strong>Dose:</strong> ${sched.dose} ${escapeHtml(medUnit)}
-                        ${sched.obs ? `<br><strong>Obs:</strong> ${escapeHtml(sched.obs)}` : ''}
-                        ${stockInfo ? `<br><span style="color: var(--primary-dark); font-weight: 700;">${escapeHtml(stockInfo)}</span>` : ''}
+                        Dose: ${sched.dose} ${escapeHtml(medUnit)}
+                        ${stockInfo ? ` • <span style="color: var(--primary-dark); font-weight: 600;">${escapeHtml(stockInfo)}</span>` : ''}
+                        ${sched.obs ? `<br>Obs: ${escapeHtml(sched.obs)}` : ''}
                     </div>
 
-                    <div class="status-grid">
+                    <div class="compact-actions-row">
                         <button type="button"
-                            class="status-btn ${currentStatus === 'tomado' ? 'active-tomado' : ''}"
-                            onclick="setScheduleStatus('${sched.id}', 'tomado')">
-                            ✅ Tomado
+                            class="status-icon-btn ${currentStatus === 'tomado' ? 'active-tomado' : ''}"
+                            onclick="setScheduleStatus('${sched.id}', 'tomado')"
+                            title="Tomado">
+                            ✅
                         </button>
                         <button type="button"
-                            class="status-btn ${currentStatus === 'falta' ? 'active-falta' : ''}"
-                            onclick="setScheduleStatus('${sched.id}', 'falta')">
-                            ⚠️ Em falta
+                            class="status-icon-btn ${currentStatus === 'falta' ? 'active-falta' : ''}"
+                            onclick="setScheduleStatus('${sched.id}', 'falta')"
+                            title="Em falta">
+                            ⚠️
                         </button>
                         <button type="button"
-                            class="status-btn ${currentStatus === 'recusado' ? 'active-recusado' : ''}"
-                            onclick="setScheduleStatus('${sched.id}', 'recusado')">
-                            🚫 Preferi não tomar
+                            class="status-icon-btn ${currentStatus === 'recusado' ? 'active-recusado' : ''}"
+                            onclick="setScheduleStatus('${sched.id}', 'recusado')"
+                            title="Preferi não tomar">
+                            🚫
+                        </button>
+                        <button type="button"
+                            class="cal-icon-btn"
+                            onclick="addToDeviceCalendar('${sched.id}')"
+                            title="Salvar alarme no calendário do celular">
+                            🔔
                         </button>
                     </div>
-
-                    <button type="button" class="alarm-link-btn" onclick="addToDeviceCalendar('${sched.id}')">
-                        🔔 Salvar alarme no calendário do celular
-                    </button>
                 </div>
             `;
         });
 
         const pct = Math.round((takenCount / daySchedules.length) * 100);
-        document.getElementById('progressText').textContent = `${takenCount} de ${daySchedules.length} tomados`;
+        document.getElementById('progressText').textContent = `${takenCount} de ${daySchedules.length}`;
         document.getElementById('progressBar').style.width = `${pct}%`;
         container.innerHTML = html;
     }
 
-    // Define ou alterna o status ('tomado' | 'falta' | 'recusado') e ajusta o estoque automaticamente
     async function setScheduleStatus(schedId, targetStatus) {
         stopAlarmSound();
         const sched = appState.agendamentos.find(s => s.id === schedId);
@@ -1664,7 +1749,6 @@
         const existingReg = appState.registros[regKey];
         const prevStatus = existingReg ? existingReg.status : null;
 
-        // Se clicar novamente no botão que já está ativo, desmarca (volta para pendente)
         const nextStatus = (prevStatus === targetStatus) ? null : targetStatus;
 
         const batch = db.batch();
@@ -1684,7 +1768,6 @@
             });
         }
 
-        // Ajuste automático do estoque: só desconta quando entra em 'tomado' e devolve quando sai de 'tomado'
         if (med) {
             let stockDelta = 0;
             if (prevStatus !== 'tomado' && nextStatus === 'tomado') {
@@ -1744,8 +1827,8 @@
             if (!sched) return;
             document.getElementById('schedId').value = isCopy ? '' : sched.id;
             document.getElementById('scheduleModalTitle').textContent = isCopy
-                ? 'Copiar Horário (24h)'
-                : 'Editar Horário (24h)';
+                ? 'Copiar Horário'
+                : 'Editar Horário';
             select.value = sched.remedioId;
             document.getElementById('schedTime').value = sched.horario;
             document.getElementById('schedDose').value = sched.dose;
@@ -1754,7 +1837,7 @@
             document.getElementById('schedObs').value = sched.obs || '';
         } else {
             document.getElementById('schedId').value = '';
-            document.getElementById('scheduleModalTitle').textContent = 'Agendar Horário (24h)';
+            document.getElementById('scheduleModalTitle').textContent = 'Agendar Horário';
             document.getElementById('schedTime').value = '08:00';
             document.getElementById('schedDose').value = '1';
             document.getElementById('schedFreq').value = 'daily';
@@ -1776,7 +1859,7 @@
         e.preventDefault();
         const timeVal = document.getElementById('schedTime').value.trim();
         if (!isValidTime24(timeVal)) {
-            alert('Digite um horário válido no formato 24 horas (entre 00:00 e 23:59).');
+            alert('Digite um horário válido (entre 00:00 e 23:59).');
             return;
         }
 
@@ -1803,12 +1886,11 @@
         await userFolderRef().collection('agendamentos').doc(id).delete();
     }
 
-    // ==================== ABA RESUMO SIMPLES (SEM FORMATAÇÃO) ====================
+    // ==================== ABA RESUMO SIMPLES ====================
     function renderPlainReport() {
         const box = document.getElementById('plainReportBox');
         if (!box) return;
 
-        // Coleta todas as datas que possuem registros salvos + a data selecionada hoje
         const datesSet = new Set();
         Object.values(appState.registros).forEach(r => {
             if (r.data) datesSet.add(r.data);
@@ -1829,7 +1911,6 @@
                 })
                 .sort((a, b) => a.horario.localeCompare(b.horario));
 
-            // Também verifica se houve registros avulsos nessa data cujos agendamentos foram apagados
             const dayRegs = Object.values(appState.registros).filter(r => r.data === dateIso);
 
             if (dayScheds.length === 0 && dayRegs.length === 0) {
@@ -1862,7 +1943,6 @@
                     });
                 }
             } else {
-                // Caso só existam registros históricos sem agendamento ativo
                 dayRegs.forEach(reg => {
                     const medName = (reg.remedioNome || 'remedio').toLowerCase();
                     if (reg.status === 'tomado') lines.push(`${shortDate} ok ${medName}`);
@@ -1894,8 +1974,8 @@
             container.innerHTML = `
                 <div class="empty-state">
                     <span class="empty-icon">💊</span>
-                    <p style="font-size: 1.05rem; font-weight: 700; margin-bottom: 6px;">Nenhum remédio cadastrado</p>
-                    <p style="font-size: 0.92rem;">Toque em <strong>+ Remédio</strong> para registrar o nome, estoque e data de validade.</p>
+                    <p style="font-size: 0.98rem; font-weight: 700; margin-bottom: 4px;">Nenhum remédio cadastrado</p>
+                    <p style="font-size: 0.85rem;">Toque em <strong>+ Remédio</strong> para registrar o nome, estoque e data de validade.</p>
                 </div>
             `;
             return;
@@ -1922,12 +2002,12 @@
                 <div class="card">
                     <div class="dose-header">
                         <div class="med-title" style="margin:0;">${escapeHtml(med.nome)}</div>
-                        <div style="display:flex; gap:6px;">
-                            <button type="button" class="btn btn-secondary btn-sm" onclick="openMedModal('${med.id}')">Editar</button>
-                            <button type="button" class="btn btn-danger btn-sm" onclick="deleteMed('${med.id}')">Excluir</button>
+                        <div class="card-tools">
+                            <button type="button" class="tool-icon-btn" onclick="openMedModal('${med.id}')" title="Editar">✏️</button>
+                            <button type="button" class="tool-icon-btn danger" onclick="deleteMed('${med.id}')" title="Excluir">🗑️</button>
                         </div>
                     </div>
-                    ${med.instrucoes ? `<div class="med-sub" style="margin-bottom:6px;">${escapeHtml(med.instrucoes)}</div>` : ''}
+                    ${med.instrucoes ? `<div class="med-sub" style="margin-bottom:4px;">${escapeHtml(med.instrucoes)}</div>` : ''}
                     <div class="badge-row">
                         ${stockBadge}
                         ${expBadge}
@@ -2005,8 +2085,8 @@
             container.innerHTML = `
                 <div class="empty-state">
                     <span class="empty-icon">📄</span>
-                    <p style="font-size: 1.05rem; font-weight: 700; margin-bottom: 6px;">Nenhuma receita cadastrada</p>
-                    <p style="font-size: 0.92rem;">Cadastre suas receitas do posto de saúde para saber o dia exato de renovar.</p>
+                    <p style="font-size: 0.98rem; font-weight: 700; margin-bottom: 4px;">Nenhuma receita cadastrada</p>
+                    <p style="font-size: 0.85rem;">Cadastre suas receitas do posto de saúde para saber o dia de renovar.</p>
                 </div>
             `;
             return;
@@ -2028,15 +2108,14 @@
                 <div class="card">
                     <div class="dose-header">
                         <div class="med-title" style="margin:0;">${escapeHtml(rec.titulo)}</div>
-                        <div style="display:flex; gap:6px;">
-                            <button type="button" class="btn btn-secondary btn-sm" onclick="openRecipeModal('${rec.id}')">Editar</button>
-                            <button type="button" class="btn btn-danger btn-sm" onclick="deleteRecipe('${rec.id}')">Excluir</button>
+                        <div class="card-tools">
+                            <button type="button" class="tool-icon-btn" onclick="openRecipeModal('${rec.id}')" title="Editar">✏️</button>
+                            <button type="button" class="tool-icon-btn danger" onclick="deleteRecipe('${rec.id}')" title="Excluir">🗑️</button>
                         </div>
                     </div>
-                    <div class="med-sub" style="margin-bottom:8px;">
-                        <strong>Emitida em:</strong> ${formatBrDate(rec.emissao)}<br>
-                        <strong>Vence em:</strong> ${formatBrDate(rec.validade)}
-                        ${rec.local ? `<br><strong>Local:</strong> ${escapeHtml(rec.local)}` : ''}
+                    <div class="med-sub" style="margin-bottom:6px;">
+                        Emitida: ${formatBrDate(rec.emissao)} • Vence: ${formatBrDate(rec.validade)}
+                        ${rec.local ? `<br>Local: ${escapeHtml(rec.local)}` : ''}
                     </div>
                     <div class="badge-row" style="margin-bottom:0;">
                         ${statusBadge}
