@@ -53,6 +53,12 @@
             position: relative;
         }
 
+        #mainApp:not(.hidden) {
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+        }
+
         /* Tela de Autenticação */
         .auth-screen {
             flex: 1;
@@ -181,6 +187,11 @@
             transform: scale(0.98);
         }
 
+        .btn:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+        }
+
         .btn-primary {
             background: var(--primary);
             color: #ffffff;
@@ -214,46 +225,14 @@
             border-radius: 10px;
             font-size: 0.88rem;
             font-weight: 600;
-            margin-bottom: 10px;
-            line-height: 1.35;
+            margin-bottom: 12px;
+            line-height: 1.4;
         }
 
         .alert-error {
             background: var(--danger-bg);
             color: var(--danger);
             border: 1px solid #fca5a5;
-        }
-
-        .toast-banner {
-            position: fixed;
-            top: 56px;
-            left: 50%;
-            transform: translateX(-50%);
-            background: #0f172a;
-            color: #ffffff;
-            padding: 10px 16px;
-            border-radius: 99px;
-            font-size: 0.85rem;
-            font-weight: 700;
-            z-index: 60;
-            box-shadow: 0 6px 20px rgba(0,0,0,0.25);
-            display: none;
-            align-items: center;
-            gap: 6px;
-            max-width: 90%;
-            text-align: center;
-        }
-
-        .toast-banner.show {
-            display: flex;
-            animation: fadeInOut 2.8s ease forwards;
-        }
-
-        @keyframes fadeInOut {
-            0% { opacity: 0; transform: translate(-50%, -8px); }
-            12% { opacity: 1; transform: translate(-50%, 0); }
-            85% { opacity: 1; transform: translate(-50%, 0); }
-            100% { opacity: 0; transform: translate(-50%, -8px); }
         }
 
         /* Cabeçalho Compacto e Recolhível */
@@ -297,7 +276,7 @@
             align-items: center;
             justify-content: center;
             flex-shrink: 0;
-            font-weight: 600;
+            font-weight: 700;
         }
 
         .patient-info {
@@ -314,7 +293,7 @@
         .patient-info span {
             display: block;
             font-size: 0.88rem;
-            font-weight: 400;
+            font-weight: 600;
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
@@ -393,20 +372,20 @@
         /* Conteúdo Principal */
         .app-content {
             flex: 1;
-            padding: 12px 12px 86px 12px;
+            padding: 12px 12px 88px 12px;
         }
 
         .section-header {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 10px;
+            margin-bottom: 12px;
             gap: 8px;
         }
 
         .section-title {
             font-size: 1.12rem;
-            font-weight: 700;
+            font-weight: 800;
             color: var(--text);
         }
 
@@ -620,48 +599,40 @@
         .med-sub {
             font-size: 0.85rem;
             color: var(--text-muted);
-            margin-bottom: 8px;
+            margin-bottom: 9px;
             line-height: 1.35;
         }
 
-        /* Linha Compacta de Ações: 3 Status (com texto bem pequeno) + Logo Google Agenda */
+        /* Linha Compacta de Ações: 3 Status (com texto pequeno) + Google Agenda */
         .compact-actions-row {
             display: grid;
-            grid-template-columns: 1fr 1fr 1.25fr 40px;
+            grid-template-columns: 0.9fr 0.85fr 1.35fr 40px;
             gap: 5px;
             align-items: center;
         }
 
         .status-icon-btn {
-            height: 38px;
-            padding: 2px 4px;
-            border-radius: 10px;
+            height: 36px;
+            padding: 0 5px;
+            border-radius: 9px;
             border: 1.5px solid var(--border);
             background: #f8fafc;
             color: var(--text);
-            font-size: 0.65rem;
+            font-size: 0.68rem;
             font-weight: 700;
             line-height: 1.1;
             cursor: pointer;
             display: flex;
-            flex-direction: column;
             align-items: center;
             justify-content: center;
-            gap: 1px;
+            gap: 3px;
             text-align: center;
             transition: all 0.15s;
-            overflow: hidden;
         }
 
-        .status-icon-btn .st-ico {
-            font-size: 0.92rem;
-            line-height: 1;
-        }
-
-        .status-icon-btn .st-txt {
-            font-size: 0.63rem;
-            letter-spacing: -0.2px;
-            white-space: nowrap;
+        .status-icon-btn span.ico {
+            font-size: 0.85rem;
+            flex-shrink: 0;
         }
 
         .status-icon-btn.active-tomado {
@@ -683,22 +654,25 @@
         }
 
         .cal-icon-btn {
-            height: 38px;
-            width: 40px;
-            border-radius: 10px;
+            height: 36px;
+            border-radius: 9px;
             border: 1.5px solid #cbd5e1;
             background: #ffffff;
             cursor: pointer;
             display: flex;
             align-items: center;
             justify-content: center;
-            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
-            transition: transform 0.1s, background 0.15s;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+            transition: transform 0.1s, border-color 0.2s;
         }
 
         .cal-icon-btn:active {
             transform: scale(0.95);
-            background: #f1f5f9;
+        }
+
+        .cal-icon-btn:hover {
+            border-color: #4285F4;
+            background: #f8fafc;
         }
 
         /* Badges de Estoque / Validade */
@@ -760,118 +734,113 @@
             color: var(--primary-dark);
         }
 
-        /* ==================== ABA RESUMO VISUAL MODERNO ==================== */
-        .summary-kpi-grid {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 6px;
+        /* ==================== ABA RESUMO MODERNIZADA ==================== */
+        .summary-hero {
+            background: linear-gradient(135deg, #0f766e 0%, #115e59 100%);
+            color: #ffffff;
+            border-radius: 16px;
+            padding: 14px 16px;
+            margin-bottom: 12px;
+            box-shadow: 0 4px 14px rgba(15, 118, 110, 0.22);
+        }
+
+        .summary-hero-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
             margin-bottom: 12px;
         }
 
-        .kpi-card {
-            background: var(--card);
-            border: 1.5px solid var(--border);
-            border-radius: 12px;
-            padding: 9px 6px;
-            text-align: center;
-            box-shadow: 0 1px 4px rgba(15, 23, 42, 0.04);
+        .summary-hero-title {
+            font-size: 0.85rem;
+            opacity: 0.9;
+            font-weight: 600;
         }
 
-        .kpi-card.kpi-adherence {
-            border-color: #99f6e4;
-            background: #f0fdfa;
-        }
-
-        .kpi-card.kpi-taken {
-            border-color: #bbf7d0;
-            background: #f0fdf4;
-        }
-
-        .kpi-card.kpi-missing {
-            border-color: #fecaca;
-            background: #fef2f2;
-        }
-
-        .kpi-card.kpi-skipped {
-            border-color: #c7d2fe;
-            background: #eef2ff;
-        }
-
-        .kpi-value {
-            font-size: 1.15rem;
+        .summary-hero-rate {
+            font-size: 1.65rem;
             font-weight: 800;
-            line-height: 1.15;
-            color: var(--text);
+            line-height: 1.1;
         }
 
-        .kpi-adherence .kpi-value { color: var(--primary-dark); }
-        .kpi-taken .kpi-value { color: var(--success); }
-        .kpi-missing .kpi-value { color: var(--danger); }
-        .kpi-skipped .kpi-value { color: var(--skip); }
+        .summary-stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+        }
 
-        .kpi-label {
-            font-size: 0.68rem;
-            font-weight: 700;
-            color: var(--text-muted);
-            margin-top: 3px;
-            line-height: 1.1;
+        .stat-pill {
+            background: rgba(255, 255, 255, 0.14);
+            border-radius: 10px;
+            padding: 8px 6px;
+            text-align: center;
+        }
+
+        .stat-pill strong {
+            display: block;
+            font-size: 1.1rem;
+            font-weight: 800;
+        }
+
+        .stat-pill span {
+            font-size: 0.7rem;
+            opacity: 0.92;
+            font-weight: 600;
         }
 
         .summary-day-card {
             background: var(--card);
+            border-radius: 14px;
             border: 1.5px solid var(--border);
-            border-radius: var(--radius);
             padding: 11px 12px;
             margin-bottom: 10px;
-            box-shadow: 0 1px 5px rgba(15, 23, 42, 0.04);
-        }
-
-        .summary-day-card.all-ok {
-            border-left: 5px solid var(--success);
-        }
-
-        .summary-day-card.has-issues {
-            border-left: 5px solid var(--warning);
+            box-shadow: 0 1px 4px rgba(15, 23, 42, 0.04);
         }
 
         .summary-day-header {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            gap: 8px;
+            padding-bottom: 7px;
+            margin-bottom: 8px;
+            border-bottom: 1px solid #e2e8f0;
         }
 
-        .summary-day-title {
-            font-size: 0.95rem;
+        .summary-day-date {
             font-weight: 800;
+            font-size: 0.92rem;
             color: var(--text);
             text-transform: capitalize;
         }
 
-        .summary-day-sub {
-            font-size: 0.75rem;
-            color: var(--text-muted);
-            font-weight: 600;
+        .summary-day-badge {
+            font-size: 0.72rem;
+            font-weight: 700;
+            padding: 3px 8px;
+            border-radius: 99px;
         }
 
-        .summary-item-list {
-            margin-top: 8px;
-            padding-top: 8px;
-            border-top: 1px dashed #e2e8f0;
-            display: flex;
-            flex-direction: column;
-            gap: 6px;
+        .summary-day-badge.all-ok {
+            background: var(--success-bg);
+            color: var(--success);
+        }
+
+        .summary-day-badge.partial {
+            background: var(--warning-bg);
+            color: var(--warning);
         }
 
         .summary-item-row {
             display: flex;
             justify-content: space-between;
             align-items: center;
+            padding: 5px 0;
+            font-size: 0.85rem;
             gap: 8px;
-            font-size: 0.84rem;
-            background: #f8fafc;
-            padding: 6px 8px;
-            border-radius: 8px;
+        }
+
+        .summary-item-row + .summary-item-row {
+            border-top: 1px dashed #f1f5f9;
         }
 
         .summary-item-left {
@@ -881,14 +850,14 @@
             min-width: 0;
         }
 
-        .summary-time {
-            font-weight: 800;
-            color: var(--primary-dark);
+        .summary-item-time {
+            font-weight: 700;
+            color: var(--text-muted);
+            font-size: 0.8rem;
             font-variant-numeric: tabular-nums;
-            flex-shrink: 0;
         }
 
-        .summary-med-name {
+        .summary-item-name {
             font-weight: 600;
             color: var(--text);
             white-space: nowrap;
@@ -896,19 +865,18 @@
             text-overflow: ellipsis;
         }
 
-        .status-chip {
-            padding: 3px 7px;
-            border-radius: 6px;
+        .summary-tag {
             font-size: 0.72rem;
             font-weight: 700;
-            white-space: nowrap;
+            padding: 2px 7px;
+            border-radius: 6px;
             flex-shrink: 0;
         }
 
-        .chip-tomado { background: var(--success-bg); color: var(--success); }
-        .chip-falta { background: var(--danger-bg); color: var(--danger); }
-        .chip-recusado { background: var(--skip-bg); color: var(--skip); }
-        .chip-pendente { background: var(--warning-bg); color: var(--warning); }
+        .summary-tag.ok { background: var(--success-bg); color: var(--success); }
+        .summary-tag.falta { background: var(--danger-bg); color: var(--danger); }
+        .summary-tag.recusado { background: var(--skip-bg); color: var(--skip); }
+        .summary-tag.pendente { background: #f1f5f9; color: var(--text-muted); }
 
         /* Navegação Inferior (5 abas) */
         .bottom-nav {
@@ -1025,19 +993,21 @@
             display: none !important;
         }
 
-        /* Estilos para Impressão / PDF do Resumo */
         @media print {
-            body { background: #ffffff; }
-            .app-shell { box-shadow: none; max-width: 100%; }
-            .app-header, .bottom-nav, .no-print { display: none !important; }
-            .app-content { padding: 0; }
-            #viewResumo { display: block !important; }
+            .app-header, .bottom-nav, .no-print {
+                display: none !important;
+            }
+            .app-shell {
+                box-shadow: none;
+                max-width: 100%;
+            }
+            .app-content {
+                padding: 0;
+            }
         }
     </style>
 </head>
 <body>
-
-<div id="toastBanner" class="toast-banner"></div>
 
 <div class="app-shell">
 
@@ -1085,7 +1055,7 @@
     </div>
 
     <!-- ==================== APLICATIVO PRINCIPAL ==================== -->
-    <div id="mainApp" class="hidden" style="display: flex; flex-direction: column; flex: 1;">
+    <div id="mainApp" class="hidden">
         <header id="appHeader" class="app-header">
             <div class="header-top">
                 <div class="patient-badge" onclick="switchTab('paciente')" title="Ver ou editar cadastro do paciente">
@@ -1166,7 +1136,7 @@
                 <div id="recipesList"></div>
             </section>
 
-            <!-- ABA 4: RESUMO VISUAL E HISTÓRICO -->
+            <!-- ABA 4: RESUMO VISUAL E COMPARTILHÁVEL -->
             <section id="viewResumo" class="hidden">
                 <div class="section-header no-print">
                     <h2 class="section-title">📊 Resumo de Adesão</h2>
@@ -1176,14 +1146,9 @@
                     </div>
                 </div>
 
-                <!-- Indicadores Rápidos -->
-                <div id="summaryKpiGrid" class="summary-kpi-grid"></div>
-
-                <!-- Cartões de Histórico Diário -->
-                <div id="summaryCardsList"></div>
-
-                <!-- Campo oculto usado para copiar o texto formatado para o WhatsApp -->
-                <textarea id="plainReportBox" style="position: fixed; left: -9999px; top: 0;" readonly></textarea>
+                <div id="summaryHeroContainer"></div>
+                <div id="summaryTimelineContainer"></div>
+                <textarea id="plainReportBox" class="hidden" readonly></textarea>
             </section>
 
             <!-- ABA 5: CADASTRO DO PACIENTE -->
@@ -1343,7 +1308,7 @@
                 <label for="schedObs">Observação do horário (Opcional)</label>
                 <input type="text" id="schedObs" placeholder="Ex: Com bastante água">
             </div>
-            <button type="submit" class="btn btn-primary">💾 Salvar na Agenda</button>
+            <button type="submit" class="btn btn-primary" title="Salvar na Agenda">💾 Salvar na Agenda</button>
         </form>
     </div>
 </div>
@@ -1384,21 +1349,6 @@
     </div>
 </div>
 
-<!-- ==================== MODAL DE CONFIRMAÇÃO PERSONALIZADO ==================== -->
-<div id="confirmModal" class="modal-backdrop">
-    <div class="modal-box" style="border-radius: 20px; margin: auto 16px; max-width: 420px;">
-        <div class="modal-header" style="margin-bottom: 10px;">
-            <h3 id="confirmModalTitle">Confirmar ação</h3>
-            <button type="button" class="close-btn" onclick="resolveConfirm(false)">✕</button>
-        </div>
-        <p id="confirmModalText" style="font-size: 0.96rem; color: var(--text-muted); margin-bottom: 18px; line-height: 1.45;"></p>
-        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
-            <button type="button" class="btn btn-secondary" onclick="resolveConfirm(false)">Cancelar</button>
-            <button type="button" class="btn btn-danger" onclick="resolveConfirm(true)">Confirmar</button>
-        </div>
-    </div>
-</div>
-
 <!-- Firebase SDKs (Compat v10) -->
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
@@ -1416,31 +1366,15 @@
         measurementId: "G-WH93X4ZQY5"
     };
 
-    // Logotipo oficial colorido do Google Agenda em SVG inline
-    const GOOGLE_CALENDAR_SVG = `
-        <svg width="22" height="22" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <rect x="6" y="6" width="36" height="36" rx="6" fill="#ffffff"/>
-            <path d="M6 12C6 8.686 8.686 6 12 6H36V15H6V12Z" fill="#4285F4"/>
-            <path d="M36 6C39.314 6 42 8.686 42 12V36H33V6H36Z" fill="#1967D2"/>
-            <path d="M6 15H15V42H12C8.686 42 6 39.314 6 36V15Z" fill="#4285F4"/>
-            <path d="M15 33H33V42H15V33Z" fill="#34A853"/>
-            <path d="M33 33H42V36L36 42H33V33Z" fill="#FBBC04"/>
-            <path d="M36 42L42 36H36V42Z" fill="#EA4335"/>
-            <rect x="13" y="13" width="22" height="22" rx="2" fill="#ffffff"/>
-            <text x="24" y="29" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="14" fill="#1A73E8">31</text>
-        </svg>
-    `;
-
     let auth = null;
     let db = null;
     let firebaseReady = false;
     let currentUser = null;
     let authMode = 'login';
     let unsubscribers = [];
-    let confirmResolver = null;
 
     // Controle de Notificações e Alarme Sonoro
-    let notificationsEnabled = false;
+    let notificationsEnabled = localStorage.getItem('remedios_notif_on') === 'true';
     let triggeredAlarms = {};
     let alarmInterval = null;
     let audioCtx = null;
@@ -1463,34 +1397,15 @@
 
     let selectedDate = getTodayStr();
 
-    function showToast(msg) {
-        const el = document.getElementById('toastBanner');
-        el.textContent = msg;
-        el.classList.remove('show');
-        void el.offsetWidth;
-        el.classList.add('show');
-    }
-
-    function customConfirm(message, title = 'Confirmar') {
-        document.getElementById('confirmModalTitle').textContent = title;
-        document.getElementById('confirmModalText').textContent = message;
-        openModal('confirmModal');
-        return new Promise((resolve) => {
-            confirmResolver = resolve;
-        });
-    }
-
-    function resolveConfirm(result) {
-        closeModal('confirmModal');
-        if (confirmResolver) {
-            confirmResolver(result);
-            confirmResolver = null;
-        }
-    }
-
     function initFirebase() {
         try {
-            firebase.initializeApp(MEU_FIREBASE);
+            if (typeof firebase === 'undefined') {
+                showAuthError("Falha ao carregar o servidor de autenticação. Verifique sua conexão com a internet.");
+                return;
+            }
+            if (!firebase.apps.length) {
+                firebase.initializeApp(MEU_FIREBASE);
+            }
             auth = firebase.auth();
             db = firebase.firestore();
             firebaseReady = true;
@@ -1534,8 +1449,8 @@
 
     async function handleAuthSubmit(e) {
         e.preventDefault();
-        if (!firebaseReady) {
-            showAuthError("Conectando ao servidor, tente novamente em instantes.");
+        if (!firebaseReady || !auth) {
+            showAuthError("Conectando ao servidor, aguarde um instante e clique novamente.");
             return;
         }
 
@@ -1568,14 +1483,14 @@
                 await auth.signInWithEmailAndPassword(email, password);
             }
         } catch (err) {
-            showAuthError(translateFirebaseError(err.code));
+            showAuthError(translateFirebaseError(err.code, err.message));
         } finally {
             submitBtn.disabled = false;
             submitBtn.textContent = authMode === 'register' ? 'Criar Cadastro' : 'Entrar na Conta';
         }
     }
 
-    function translateFirebaseError(code) {
+    function translateFirebaseError(code, rawMessage) {
         const map = {
             'auth/invalid-email': 'O e-mail digitado não é válido.',
             'auth/user-not-found': 'Nenhuma conta encontrada com este e-mail. Clique em "Criar Cadastro".',
@@ -1583,9 +1498,11 @@
             'auth/invalid-credential': 'E-mail ou senha incorretos.',
             'auth/email-already-in-use': 'Este e-mail já possui cadastro. Clique na aba "Entrar".',
             'auth/weak-password': 'A senha deve ter pelo menos 6 caracteres.',
-            'auth/too-many-requests': 'Muitas tentativas. Aguarde alguns instantes e tente de novo.'
+            'auth/too-many-requests': 'Muitas tentativas. Aguarde alguns instantes e tente de novo.',
+            'auth/network-request-failed': 'Sem conexão com a internet ou acesso bloqueado.',
+            'auth/unauthorized-domain': 'Este domínio não está autorizado no Firebase Authentication. Adicione o endereço do seu site nas configurações do Firebase.'
         };
-        return map[code] || 'Não foi possível entrar (' + code + '). Verifique seus dados.';
+        return map[code] || ('Não foi possível entrar (' + (code || 'erro') + '): ' + (rawMessage || 'Verifique seus dados.'));
     }
 
     function showAuthError(msg) {
@@ -1610,6 +1527,7 @@
         const btn = document.getElementById('headerCollapseBtn');
         const isCollapsed = header.classList.toggle('collapsed');
         btn.textContent = isCollapsed ? '▼' : '▲';
+        localStorage.setItem('remedios_header_collapsed', isCollapsed ? 'true' : 'false');
     }
 
     // ==================== SINCRONIZAÇÃO COM FIRESTORE ====================
@@ -1628,6 +1546,11 @@
         document.getElementById('userEmailDisplay').textContent = currentUser.email;
         document.getElementById('agendaDateInput').value = selectedDate;
         updateNotifButtonUI();
+
+        if (localStorage.getItem('remedios_header_collapsed') === 'true') {
+            document.getElementById('appHeader').classList.add('collapsed');
+            document.getElementById('headerCollapseBtn').textContent = '▼';
+        }
 
         cleanupListeners();
 
@@ -1649,13 +1572,13 @@
             appState.remedios.sort((a, b) => a.nome.localeCompare(b.nome));
             renderMeds();
             renderAgenda();
-            renderSummary();
+            renderPlainReport();
         });
 
         const unsubScheds = userFolderRef().collection('agendamentos').onSnapshot((snap) => {
             appState.agendamentos = snap.docs.map(d => ({ id: d.id, ...d.data() }));
             renderAgenda();
-            renderSummary();
+            renderPlainReport();
         });
 
         const unsubTaken = userFolderRef().collection('tomados').onSnapshot((snap) => {
@@ -1670,7 +1593,7 @@
             });
             appState.registros = map;
             renderAgenda();
-            renderSummary();
+            renderPlainReport();
         });
 
         const unsubRecipes = userFolderRef().collection('receitas').onSnapshot((snap) => {
@@ -1705,7 +1628,7 @@
         });
 
         if (tab === 'resumo') {
-            renderSummary();
+            renderPlainReport();
         }
     }
 
@@ -1717,11 +1640,12 @@
             }
             initAudioContext();
             notificationsEnabled = true;
-            showToast('🔔 Lembretes sonoros ativados!');
+            localStorage.setItem('remedios_notif_on', 'true');
+            alert('Lembretes ativados! Enquanto o aplicativo estiver aberto ou minimizado, você receberá alertas visuais e sonoros na hora dos remédios.');
         } else {
             notificationsEnabled = false;
+            localStorage.setItem('remedios_notif_on', 'false');
             stopAlarmSound();
-            showToast('🔕 Lembretes desativados');
         }
         updateNotifButtonUI();
     }
@@ -1873,7 +1797,7 @@
         };
 
         await userFolderRef().set({ paciente: pacienteData }, { merge: true });
-        showToast('✅ Dados do paciente salvos!');
+        alert('Dados do paciente salvos com sucesso!');
         switchTab('agenda');
     }
 
@@ -1904,6 +1828,20 @@
         const parts = dateStr.split('-').map(Number);
         const dt = new Date(parts[0], parts[1] - 1, parts[2]);
         return dt.toLocaleDateString('pt-BR', { weekday: 'long' });
+    }
+
+    function getGoogleCalendarSvg() {
+        return `
+            <svg width="20" height="20" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path fill="#4285F4" d="M18 4H6c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2z"/>
+                <path fill="#FFFFFF" d="M6 8h12v10H6z"/>
+                <path fill="#34A853" d="M18 20h-4v-2h4v-4h2v4c0 1.1-.9 2-2 2z"/>
+                <path fill="#FBBC05" d="M6 20h8v-2H6v2z"/>
+                <path fill="#EA4335" d="M20 14h-2V8h2v6z"/>
+                <path fill="#1967D2" d="M18 4H6c-1.1 0-2 .9-2 2v2h16V6c0-1.1-.9-2-2-2z"/>
+                <text x="12" y="15.5" text-anchor="middle" fill="#4285F4" font-family="Arial, sans-serif" font-weight="bold" font-size="7.5">31</text>
+            </svg>
+        `;
     }
 
     function renderAgenda() {
@@ -1969,28 +1907,25 @@
                             class="status-icon-btn ${currentStatus === 'tomado' ? 'active-tomado' : ''}"
                             onclick="setScheduleStatus('${sched.id}', 'tomado')"
                             title="Tomado">
-                            <span class="st-ico">✅</span>
-                            <span class="st-txt">Tomado</span>
+                            <span class="ico">✅</span><span>Tomado</span>
                         </button>
                         <button type="button"
                             class="status-icon-btn ${currentStatus === 'falta' ? 'active-falta' : ''}"
                             onclick="setScheduleStatus('${sched.id}', 'falta')"
-                            title="Em falta">
-                            <span class="st-ico">⚠️</span>
-                            <span class="st-txt">Faltou</span>
+                            title="Faltou">
+                            <span class="ico">⚠️</span><span>Faltou</span>
                         </button>
                         <button type="button"
                             class="status-icon-btn ${currentStatus === 'recusado' ? 'active-recusado' : ''}"
                             onclick="setScheduleStatus('${sched.id}', 'recusado')"
                             title="Preferi não tomar">
-                            <span class="st-ico">🚫</span>
-                            <span class="st-txt">Preferi não tomar</span>
+                            <span class="ico">🚫</span><span>Preferi não tomar</span>
                         </button>
                         <button type="button"
                             class="cal-icon-btn"
                             onclick="addToDeviceCalendar('${sched.id}')"
-                            title="Salvar alarme no Google Agenda">
-                            ${GOOGLE_CALENDAR_SVG}
+                            title="Adicionar lembrete no Google Agenda">
+                            ${getGoogleCalendarSvg()}
                         </button>
                     </div>
                 </div>
@@ -2076,7 +2011,7 @@
 
     function openScheduleModal(id = '', isCopy = false) {
         if (appState.remedios.length === 0) {
-            showToast('💊 Cadastre um remédio primeiro!');
+            alert('Cadastre pelo menos um remédio na aba "Remédios" antes de agendar um horário.');
             switchTab('remedios');
             openMedModal();
             return;
@@ -2124,7 +2059,7 @@
         e.preventDefault();
         const timeVal = document.getElementById('schedTime').value.trim();
         if (!isValidTime24(timeVal)) {
-            showToast('⚠️ Digite um horário válido (00:00 às 23:59)');
+            alert('Digite um horário válido (entre 00:00 e 23:59).');
             return;
         }
 
@@ -2144,22 +2079,19 @@
             await userFolderRef().collection('agendamentos').add(data);
         }
         closeModal('scheduleModal');
-        showToast('✅ Horário salvo na agenda!');
     }
 
     async function deleteSchedule(id) {
-        const ok = await customConfirm('Deseja remover este horário da agenda?', 'Excluir Horário');
-        if (!ok) return;
+        if (!confirm('Remover este horário da agenda?')) return;
         await userFolderRef().collection('agendamentos').doc(id).delete();
-        showToast('🗑️ Horário removido');
     }
 
-    // ==================== ABA RESUMO VISUAL MODERNO ====================
-    function renderSummary() {
-        const kpiGrid = document.getElementById('summaryKpiGrid');
-        const cardsList = document.getElementById('summaryCardsList');
-        const plainBox = document.getElementById('plainReportBox');
-        if (!kpiGrid || !cardsList || !plainBox) return;
+    // ==================== ABA RESUMO VISUAL + TEXTO ====================
+    function renderPlainReport() {
+        const heroBox = document.getElementById('summaryHeroContainer');
+        const timelineBox = document.getElementById('summaryTimelineContainer');
+        const textBox = document.getElementById('plainReportBox');
+        if (!heroBox || !timelineBox || !textBox) return;
 
         const datesSet = new Set();
         Object.values(appState.registros).forEach(r => {
@@ -2167,78 +2099,21 @@
         });
         datesSet.add(getTodayStr());
 
-        // Ordena do mais recente para o mais antigo para exibição visual
-        const sortedDatesDesc = Array.from(datesSet).sort((a, b) => b.localeCompare(a));
-        // Ordena cronologicamente para o texto copiado
-        const sortedDatesAsc = Array.from(datesSet).sort();
+        const sortedDates = Array.from(datesSet).sort();
+        const descDates = [...sortedDates].reverse();
 
         let totalTomado = 0;
         let totalFalta = 0;
         let totalRecusado = 0;
-        let totalPendente = 0;
+        let totalDosesConsideradas = 0;
 
-        const textLines = [
-            `📋 RESUMO DE MEDICAÇÃO - ${appState.paciente.nome.toUpperCase()}`,
-            `----------------------------------------`
-        ];
+        const plainLines = [`*RESUMO DE MEDICAÇÃO - ${appState.paciente.nome.toUpperCase()}*`, ''];
+        let timelineHtml = '';
 
-        // Calcula totais e monta texto plano cronológico
-        sortedDatesAsc.forEach(dateIso => {
+        descDates.forEach(dateIso => {
             const [y, m, d] = dateIso.split('-');
-            const shortDate = `${d}/${m}`;
-
-            const dayScheds = appState.agendamentos
-                .filter(s => {
-                    if (s.frequencia === 'single') return s.dataInicio === dateIso;
-                    return dateIso >= (s.dataInicio || '2000-01-01');
-                })
-                .sort((a, b) => a.horario.localeCompare(b.horario));
-
-            const dayRegs = Object.values(appState.registros).filter(r => r.data === dateIso);
-
-            if (dayScheds.length > 0) {
-                const allTaken = dayScheds.every(s => {
-                    const reg = appState.registros[`${dateIso}_${s.id}`];
-                    return reg && reg.status === 'tomado';
-                });
-
-                if (allTaken) {
-                    textLines.push(`✅ ${shortDate}: Tudo ok (${dayScheds.length} dose(s))`);
-                } else {
-                    dayScheds.forEach(s => {
-                        const reg = appState.registros[`${dateIso}_${s.id}`];
-                        const med = appState.remedios.find(item => item.id === s.remedioId);
-                        const medName = med ? med.nome : (reg && reg.remedioNome ? reg.remedioNome : 'Remédio');
-
-                        if (!reg) {
-                            textLines.push(`⏳ ${shortDate} (${s.horario}): Pendente - ${medName}`);
-                        } else if (reg.status === 'tomado') {
-                            textLines.push(`✅ ${shortDate} (${s.horario}): Tomado - ${medName}`);
-                        } else if (reg.status === 'falta') {
-                            textLines.push(`⚠️ ${shortDate} (${s.horario}): Em falta - ${medName}`);
-                        } else if (reg.status === 'recusado') {
-                            textLines.push(`🚫 ${shortDate} (${s.horario}): Preferi não tomar - ${medName}`);
-                        }
-                    });
-                }
-            } else if (dayRegs.length > 0) {
-                dayRegs.forEach(reg => {
-                    const medName = reg.remedioNome || 'Remédio';
-                    if (reg.status === 'tomado') textLines.push(`✅ ${shortDate}: Tomado - ${medName}`);
-                    else if (reg.status === 'falta') textLines.push(`⚠️ ${shortDate}: Em falta - ${medName}`);
-                    else if (reg.status === 'recusado') textLines.push(`🚫 ${shortDate}: Preferi não tomar - ${medName}`);
-                });
-            }
-        });
-
-        // Monta os cartões visuais (do dia mais recente para o mais antigo)
-        let cardsHtml = '';
-
-        sortedDatesDesc.forEach(dateIso => {
-            const [y, m, d] = dateIso.split('-');
-            const dtObj = new Date(Number(y), Number(m) - 1, Number(d));
-            const weekday = dtObj.toLocaleDateString('pt-BR', { weekday: 'long' });
-            const dateHeading = `${d}/${m}/${y} • ${weekday}`;
+            const brDate = `${d}/${m}/${y}`;
+            const friendlyDay = getDateFriendlyLabel(dateIso);
 
             const dayScheds = appState.agendamentos
                 .filter(s => {
@@ -2252,137 +2127,203 @@
             if (dayScheds.length === 0 && dayRegs.length === 0) return;
 
             let dayItemsHtml = '';
-            let dayTaken = 0;
-            let dayTotal = 0;
+            let dayTakenCount = 0;
+            let dayTotalCount = 0;
 
             if (dayScheds.length > 0) {
-                dayTotal = dayScheds.length;
+                dayTotalCount = dayScheds.length;
                 dayScheds.forEach(s => {
                     const reg = appState.registros[`${dateIso}_${s.id}`];
                     const med = appState.remedios.find(item => item.id === s.remedioId);
                     const medName = med ? med.nome : (reg && reg.remedioNome ? reg.remedioNome : 'Remédio');
 
-                    let chipClass = 'chip-pendente';
-                    let chipLabel = '⏳ Pendente';
+                    let tagClass = 'pendente';
+                    let tagLabel = '⏳ Pendente';
 
-                    if (!reg) {
-                        totalPendente++;
-                    } else if (reg.status === 'tomado') {
-                        totalTomado++;
-                        dayTaken++;
-                        chipClass = 'chip-tomado';
-                        chipLabel = '✅ Tomado';
-                    } else if (reg.status === 'falta') {
-                        totalFalta++;
-                        chipClass = 'chip-falta';
-                        chipLabel = '⚠️ Faltou';
-                    } else if (reg.status === 'recusado') {
-                        totalRecusado++;
-                        chipClass = 'chip-recusado';
-                        chipLabel = '🚫 Preferi não tomar';
+                    if (reg) {
+                        totalDosesConsideradas++;
+                        if (reg.status === 'tomado') {
+                            totalTomado++;
+                            dayTakenCount++;
+                            tagClass = 'ok';
+                            tagLabel = '✅ Tomado';
+                        } else if (reg.status === 'falta') {
+                            totalFalta++;
+                            tagClass = 'falta';
+                            tagLabel = '⚠️ Faltou';
+                        } else if (reg.status === 'recusado') {
+                            totalRecusado++;
+                            tagClass = 'recusado';
+                            tagLabel = '🚫 Não tomou';
+                        }
                     }
 
                     dayItemsHtml += `
                         <div class="summary-item-row">
                             <div class="summary-item-left">
-                                <span class="summary-time">${escapeHtml(s.horario)}</span>
-                                <span class="summary-med-name">${escapeHtml(medName)}</span>
+                                <span class="summary-item-time">${escapeHtml(s.horario)}</span>
+                                <span class="summary-item-name">${escapeHtml(medName)}</span>
                             </div>
-                            <span class="status-chip ${chipClass}">${chipLabel}</span>
+                            <span class="summary-tag ${tagClass}">${tagLabel}</span>
                         </div>
                     `;
                 });
             } else {
-                dayTotal = dayRegs.length;
+                dayTotalCount = dayRegs.length;
                 dayRegs.forEach(reg => {
                     const medName = reg.remedioNome || 'Remédio';
-                    let chipClass = 'chip-tomado';
-                    let chipLabel = '✅ Tomado';
+                    totalDosesConsideradas++;
+                    let tagClass = 'pendente';
+                    let tagLabel = 'Registrado';
 
                     if (reg.status === 'tomado') {
                         totalTomado++;
-                        dayTaken++;
+                        dayTakenCount++;
+                        tagClass = 'ok';
+                        tagLabel = '✅ Tomado';
                     } else if (reg.status === 'falta') {
                         totalFalta++;
-                        chipClass = 'chip-falta';
-                        chipLabel = '⚠️ Faltou';
+                        tagClass = 'falta';
+                        tagLabel = '⚠️ Faltou';
                     } else if (reg.status === 'recusado') {
                         totalRecusado++;
-                        chipClass = 'chip-recusado';
-                        chipLabel = '🚫 Preferi não tomar';
+                        tagClass = 'recusado';
+                        tagLabel = '🚫 Não tomou';
                     }
 
                     dayItemsHtml += `
                         <div class="summary-item-row">
                             <div class="summary-item-left">
-                                <span class="summary-time">${escapeHtml(reg.horario || '--:--')}</span>
-                                <span class="summary-med-name">${escapeHtml(medName)}</span>
+                                <span class="summary-item-time">${escapeHtml(reg.horario || '--:--')}</span>
+                                <span class="summary-item-name">${escapeHtml(medName)}</span>
                             </div>
-                            <span class="status-chip ${chipClass}">${chipLabel}</span>
+                            <span class="summary-tag ${tagClass}">${tagLabel}</span>
                         </div>
                     `;
                 });
             }
 
-            const isAllOk = dayTotal > 0 && dayTaken === dayTotal;
-            const dayBadge = isAllOk
-                ? `<span class="badge badge-ok">✅ Tudo ok (${dayTaken}/${dayTotal})</span>`
-                : `<span class="badge badge-warn">${dayTaken} de ${dayTotal} tomadas</span>`;
+            const allDone = dayTotalCount > 0 && dayTakenCount === dayTotalCount;
+            const badgeClass = allDone ? 'all-ok' : 'partial';
+            const badgeText = allDone ? '100% Concluído' : `${dayTakenCount}/${dayTotalCount} tomadas`;
 
-            cardsHtml += `
-                <div class="summary-day-card ${isAllOk ? 'all-ok' : 'has-issues'}">
+            timelineHtml += `
+                <div class="summary-day-card">
                     <div class="summary-day-header">
-                        <div>
-                            <div class="summary-day-title">${escapeHtml(dateHeading)}</div>
-                        </div>
-                        ${dayBadge}
+                        <span class="summary-day-date">📅 ${brDate} <span style="font-weight:500; color:var(--text-muted); font-size:0.8rem;">(${friendlyDay})</span></span>
+                        <span class="summary-day-badge ${badgeClass}">${badgeText}</span>
                     </div>
-                    <div class="summary-item-list">
-                        ${dayItemsHtml}
-                    </div>
+                    ${dayItemsHtml}
                 </div>
             `;
         });
 
-        const totalAvaliados = totalTomado + totalFalta + totalRecusado;
-        const adesaoPct = totalAvaliados > 0 ? Math.round((totalTomado / totalAvaliados) * 100) : 0;
+        // Montagem do texto puro em ordem cronológica crescente para cópia
+        sortedDates.forEach(dateIso => {
+            const [y, m, d] = dateIso.split('-');
+            const shortDate = `${d}/${m}`;
 
-        kpiGrid.innerHTML = `
-            <div class="kpi-card kpi-adherence">
-                <div class="kpi-value">${adesaoPct}%</div>
-                <div class="kpi-label">Adesão</div>
-            </div>
-            <div class="kpi-card kpi-taken">
-                <div class="kpi-value">${totalTomado}</div>
-                <div class="kpi-label">Tomadas</div>
-            </div>
-            <div class="kpi-card kpi-missing">
-                <div class="kpi-value">${totalFalta}</div>
-                <div class="kpi-label">Em falta</div>
-            </div>
-            <div class="kpi-card kpi-skipped">
-                <div class="kpi-value">${totalRecusado}</div>
-                <div class="kpi-label">Não tomadas</div>
+            const dayScheds = appState.agendamentos
+                .filter(s => {
+                    if (s.frequencia === 'single') return s.dataInicio === dateIso;
+                    return dateIso >= (s.dataInicio || '2000-01-01');
+                })
+                .sort((a, b) => a.horario.localeCompare(b.horario));
+
+            const dayRegs = Object.values(appState.registros).filter(r => r.data === dateIso);
+            if (dayScheds.length === 0 && dayRegs.length === 0) return;
+
+            if (dayScheds.length > 0) {
+                const allTaken = dayScheds.every(s => {
+                    const reg = appState.registros[`${dateIso}_${s.id}`];
+                    return reg && reg.status === 'tomado';
+                });
+
+                if (allTaken) {
+                    plainLines.push(`✅ ${shortDate}: Todas as doses tomadas`);
+                } else {
+                    dayScheds.forEach(s => {
+                        const reg = appState.registros[`${dateIso}_${s.id}`];
+                        const med = appState.remedios.find(item => item.id === s.remedioId);
+                        const medName = med ? med.nome : (reg && reg.remedioNome ? reg.remedioNome : 'Remédio');
+
+                        if (!reg) plainLines.push(`⏳ ${shortDate} (${s.horario}) - ${medName}: Pendente`);
+                        else if (reg.status === 'tomado') plainLines.push(`✅ ${shortDate} (${s.horario}) - ${medName}: Tomado`);
+                        else if (reg.status === 'falta') plainLines.push(`⚠️ ${shortDate} (${s.horario}) - ${medName}: Faltou`);
+                        else if (reg.status === 'recusado') plainLines.push(`🚫 ${shortDate} (${s.horario}) - ${medName}: Preferiu não tomar`);
+                    });
+                }
+            } else {
+                dayRegs.forEach(reg => {
+                    const medName = reg.remedioNome || 'Remédio';
+                    if (reg.status === 'tomado') plainLines.push(`✅ ${shortDate} - ${medName}: Tomado`);
+                    else if (reg.status === 'falta') plainLines.push(`⚠️ ${shortDate} - ${medName}: Faltou`);
+                    else if (reg.status === 'recusado') plainLines.push(`🚫 ${shortDate} - ${medName}: Preferiu não tomar`);
+                });
+            }
+        });
+
+        const adherencePct = totalDosesConsideradas > 0
+            ? Math.round((totalTomado / totalDosesConsideradas) * 100)
+            : 0;
+
+        heroBox.innerHTML = `
+            <div class="summary-hero">
+                <div class="summary-hero-top">
+                    <div>
+                        <div class="summary-hero-title">Taxa Geral de Adesão</div>
+                        <div class="summary-hero-rate">${adherencePct}%</div>
+                    </div>
+                    <div style="text-align: right; font-size: 0.78rem; opacity: 0.9;">
+                        <strong>${escapeHtml(appState.paciente.nome)}</strong><br>
+                        ${totalDosesConsideradas} dose(s) registrada(s)
+                    </div>
+                </div>
+                <div class="summary-stats-grid">
+                    <div class="stat-pill">
+                        <strong>${totalTomado}</strong>
+                        <span>✅ Tomadas</span>
+                    </div>
+                    <div class="stat-pill">
+                        <strong>${totalFalta}</strong>
+                        <span>⚠️ Em falta</span>
+                    </div>
+                    <div class="stat-pill">
+                        <strong>${totalRecusado}</strong>
+                        <span>🚫 Não tomadas</span>
+                    </div>
+                </div>
             </div>
         `;
 
-        cardsList.innerHTML = cardsHtml || `
-            <div class="empty-state">
-                <span class="empty-icon">📊</span>
-                <p style="font-size: 0.98rem; font-weight: 700; margin-bottom: 4px;">Sem registros no histórico</p>
-                <p style="font-size: 0.85rem;">Marque os remédios na Agenda para visualizar o relatório completo aqui.</p>
-            </div>
-        `;
+        if (timelineHtml === '') {
+            timelineBox.innerHTML = `
+                <div class="empty-state">
+                    <span class="empty-icon">📊</span>
+                    <p style="font-size: 0.98rem; font-weight: 700; margin-bottom: 4px;">Nenhum histórico registrado</p>
+                    <p style="font-size: 0.85rem;">Marque os remédios na aba Agenda para acompanhar o resumo aqui.</p>
+                </div>
+            `;
+        } else {
+            timelineBox.innerHTML = timelineHtml;
+        }
 
-        plainBox.value = textLines.length > 2 ? textLines.join('\n') : 'Nenhum registro encontrado ainda.';
+        textBox.value = plainLines.length > 2 ? plainLines.join('\n') : 'Nenhum registro encontrado ainda.';
     }
 
     function copyPlainReport() {
         const box = document.getElementById('plainReportBox');
-        box.select();
-        box.setSelectionRange(0, 99999);
-        document.execCommand('copy');
-        showToast('📋 Resumo copiado para colar no WhatsApp!');
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(box.value).then(() => {
+                alert('Resumo copiado! Pronto para colar no WhatsApp.');
+            });
+        } else {
+            box.classList.remove('hidden');
+            box.select();
+            document.execCommand('copy');
+            box.classList.add('hidden');
+            alert('Resumo copiado! Pronto para colar no WhatsApp.');
+        }
     }
 
     // ==================== REMÉDIOS E ESTOQUE ====================
@@ -2482,7 +2423,6 @@
             await userFolderRef().collection('remedios').add(data);
         }
         closeModal('medModal');
-        showToast('💊 Remédio salvo!');
     }
 
     async function adjustStock(id, delta) {
@@ -2493,10 +2433,8 @@
     }
 
     async function deleteMed(id) {
-        const ok = await customConfirm('Deseja excluir este remédio do cadastro?', 'Excluir Remédio');
-        if (!ok) return;
+        if (!confirm('Deseja excluir este remédio do cadastro?')) return;
         await userFolderRef().collection('remedios').doc(id).delete();
-        showToast('🗑️ Remédio excluído');
     }
 
     // ==================== RECEITAS DO POSTO DE SAÚDE ====================
@@ -2589,14 +2527,11 @@
             await userFolderRef().collection('receitas').add(data);
         }
         closeModal('recipeModal');
-        showToast('📄 Receita salva!');
     }
 
     async function deleteRecipe(id) {
-        const ok = await customConfirm('Deseja excluir esta receita?', 'Excluir Receita');
-        if (!ok) return;
+        if (!confirm('Excluir esta receita?')) return;
         await userFolderRef().collection('receitas').doc(id).delete();
-        showToast('🗑️ Receita excluída');
     }
 
     // ==================== UTILITÁRIOS ====================
