@@ -1120,7 +1120,7 @@
                 </div>
             </div>
             <div class="sync-status">
-                <span id="syncIndicator">🟢 Conectado ao Realtime Database</span>
+                <span id="syncIndicator">🟢 Sincronizado na nuvem</span>
                 <span id="userEmailDisplay" style="font-size: 0.72rem; opacity: 0.85;"></span>
             </div>
         </header>
@@ -1395,17 +1395,16 @@
     </div>
 </div>
 
-<!-- Firebase SDKs (Compat v10 - Auth + Realtime Database) -->
+<!-- Firebase SDKs (Compat v10 - Auth + Cloud Firestore) -->
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 
 <script>
-    // Configuração do Projeto Firebase: remedios-15886 (com Realtime Database)
+    // Configuração do Projeto Firebase: remedios-15886
     const MEU_FIREBASE = {
         apiKey: "AIzaSyAHLAOzcYwcc4hTWlzIMMeDreFQRe4S7Tw",
         authDomain: "remedios-15886.firebaseapp.com",
-        databaseURL: "https://remedios-15886-default-rtdb.firebaseio.com",
         projectId: "remedios-15886",
         storageBucket: "remedios-15886.firebasestorage.app",
         messagingSenderId: "929622934425",
@@ -1414,11 +1413,11 @@
     };
 
     let auth = null;
-    let rtdb = null;
+    let db = null;
     let firebaseReady = false;
     let currentUser = null;
     let authMode = 'login';
-    let userRootRef = null;
+    let unsubscribers = [];
 
     // Controle de Notificações e Alarme Sonoro
     let notificationsEnabled = localStorage.getItem('remedios_notif_on') === 'true';
@@ -1426,7 +1425,7 @@
     let alarmInterval = null;
     let audioCtx = null;
 
-    // Estado em memória sincronizado com usuarios/{uid} no Realtime Database
+    // Estado em memória sincronizado com usuarios/{uid} no Cloud Firestore
     let appState = {
         paciente: {
             nome: 'Paciente',
@@ -1454,7 +1453,7 @@
                 firebase.initializeApp(MEU_FIREBASE);
             }
             auth = firebase.auth();
-            rtdb = firebase.database();
+            db = firebase.firestore();
             firebaseReady = true;
 
             auth.onAuthStateChanged((user) => {
@@ -1548,9 +1547,9 @@
             if (authMode === 'register') {
                 const cred = await auth.createUserWithEmailAndPassword(email, password);
                 const uid = cred.user.uid;
-                await rtdb.ref('usuarios/' + uid).update({
+                await db.collection('usuarios').doc(uid).set({
                     email: email,
-                    criadoEm: firebase.database.ServerValue.TIMESTAMP,
+                    criadoEm: firebase.firestore.FieldValue.serverTimestamp(),
                     paciente: {
                         nome: patientName || 'Paciente',
                         nascimento: '',
@@ -1559,7 +1558,7 @@
                         alergias: '',
                         observacoes: ''
                     }
-                });
+                }, { merge: true });
             } else {
                 await auth.signInWithEmailAndPassword(email, password);
             }
@@ -1611,25 +1610,14 @@
         localStorage.setItem('remedios_header_collapsed', isCollapsed ? 'true' : 'false');
     }
 
-    // ==================== SINCRONIZAÇÃO COM REALTIME DATABASE ====================
-    function userNode(subpath) {
-        const base = 'usuarios/' + currentUser.uid;
-        return subpath ? rtdb.ref(base + '/' + subpath) : rtdb.ref(base);
+    // ==================== SINCRONIZAÇÃO COM FIRESTORE ====================
+    function userFolderRef() {
+        return db.collection('usuarios').doc(currentUser.uid);
     }
 
     function cleanupListeners() {
-        if (userRootRef) {
-            userRootRef.off();
-            userRootRef = null;
-        }
-    }
-
-    function objectToArray(obj) {
-        if (!obj || typeof obj !== 'object') return [];
-        return Object.keys(obj).map(key => ({
-            id: key,
-            ...obj[key]
-        }));
+        unsubscribers.forEach(unsub => unsub());
+        unsubscribers = [];
     }
 
     function enterApp() {
@@ -1646,46 +1634,57 @@
 
         cleanupListeners();
 
-        userRootRef = userNode();
-        userRootRef.on('value', (snapshot) => {
-            const val = snapshot.val() || {};
-
-            if (val.paciente) {
-                appState.paciente = { ...appState.paciente, ...val.paciente };
+        const unsubProfile = userFolderRef().onSnapshot((doc) => {
+            if (doc.exists && doc.data().paciente) {
+                appState.paciente = { ...appState.paciente, ...doc.data().paciente };
             } else {
-                userNode('paciente').set(appState.paciente);
+                userFolderRef().set({
+                    email: currentUser.email,
+                    paciente: appState.paciente
+                }, { merge: true });
             }
-
-            appState.remedios = objectToArray(val.remedios);
-            appState.remedios.sort((a, b) => (a.nome || '').localeCompare(b.nome || ''));
-
-            appState.agendamentos = objectToArray(val.agendamentos);
-
-            const rawTomados = val.tomados || {};
-            const regMap = {};
-            Object.keys(rawTomados).forEach(k => {
-                const item = rawTomados[k];
-                if (!item) return;
-                if (item.status) {
-                    regMap[k] = item;
-                } else if (item.tomado === true) {
-                    regMap[k] = { ...item, status: 'tomado' };
-                }
-            });
-            appState.registros = regMap;
-
-            appState.receitas = objectToArray(val.receitas);
-            appState.receitas.sort((a, b) => (a.validade || '').localeCompare(b.validade || ''));
-
             renderPatientHeader();
             fillPatientForm();
+        }, (err) => {
+            document.getElementById('syncIndicator').textContent = '🔴 Erro Firestore: ' + err.message;
+        });
+
+        const unsubMeds = userFolderRef().collection('remedios').onSnapshot((snap) => {
+            appState.remedios = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+            appState.remedios.sort((a, b) => (a.nome || '').localeCompare(b.nome || ''));
             renderMeds();
             renderAgenda();
-            renderRecipes();
             renderPlainReport();
-        }, (error) => {
-            document.getElementById('syncIndicator').textContent = '🔴 Erro de permissão no banco: ' + error.message;
         });
+
+        const unsubScheds = userFolderRef().collection('agendamentos').onSnapshot((snap) => {
+            appState.agendamentos = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+            renderAgenda();
+            renderPlainReport();
+        });
+
+        const unsubTaken = userFolderRef().collection('tomados').onSnapshot((snap) => {
+            const map = {};
+            snap.docs.forEach(d => {
+                const data = d.data();
+                if (data.status) {
+                    map[d.id] = data;
+                } else if (data.tomado === true) {
+                    map[d.id] = { ...data, status: 'tomado' };
+                }
+            });
+            appState.registros = map;
+            renderAgenda();
+            renderPlainReport();
+        });
+
+        const unsubRecipes = userFolderRef().collection('receitas').onSnapshot((snap) => {
+            appState.receitas = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+            appState.receitas.sort((a, b) => (a.validade || '').localeCompare(b.validade || ''));
+            renderRecipes();
+        });
+
+        unsubscribers.push(unsubProfile, unsubMeds, unsubScheds, unsubTaken, unsubRecipes);
     }
 
     // ==================== NAVEGAÇÃO ENTRE ABAS ====================
@@ -1879,7 +1878,7 @@
             observacoes: document.getElementById('patNotes').value.trim()
         };
 
-        await userNode('paciente').set(pacienteData);
+        await userFolderRef().set({ paciente: pacienteData }, { merge: true });
         alert('Dados do paciente salvos com sucesso!');
         switchTab('agenda');
     }
@@ -2034,19 +2033,21 @@
 
         const nextStatus = (prevStatus === targetStatus) ? null : targetStatus;
 
-        const updates = {};
+        const batch = db.batch();
+        const regRef = userFolderRef().collection('tomados').doc(regKey);
+
         if (nextStatus === null) {
-            updates['tomados/' + regKey] = null;
+            batch.delete(regRef);
         } else {
-            updates['tomados/' + regKey] = {
+            batch.set(regRef, {
                 status: nextStatus,
                 tomado: nextStatus === 'tomado',
                 data: selectedDate,
                 horarioId: schedId,
                 horario: sched.horario,
                 remedioNome: medName,
-                atualizadoEm: firebase.database.ServerValue.TIMESTAMP
-            };
+                atualizadoEm: firebase.firestore.FieldValue.serverTimestamp()
+            });
         }
 
         if (med) {
@@ -2059,11 +2060,12 @@
 
             if (stockDelta !== 0) {
                 const novoEstoque = Math.max(0, Number(med.estoque) + stockDelta);
-                updates['remedios/' + med.id + '/estoque'] = novoEstoque;
+                const medRef = userFolderRef().collection('remedios').doc(med.id);
+                batch.update(medRef, { estoque: novoEstoque });
             }
         }
 
-        await userNode().update(updates);
+        await batch.commit();
     }
 
     // Máscara 24h (00:00 até 23:59)
@@ -2154,16 +2156,16 @@
         };
 
         if (id) {
-            await userNode('agendamentos/' + id).update(data);
+            await userFolderRef().collection('agendamentos').doc(id).update(data);
         } else {
-            await userNode('agendamentos').push(data);
+            await userFolderRef().collection('agendamentos').add(data);
         }
         closeModal('scheduleModal');
     }
 
     async function deleteSchedule(id) {
         if (!confirm('Remover este horário da agenda?')) return;
-        await userNode('agendamentos/' + id).remove();
+        await userFolderRef().collection('agendamentos').doc(id).delete();
     }
 
     // ==================== ABA RESUMO VISUAL + TEXTO ====================
@@ -2497,9 +2499,9 @@
         };
 
         if (id) {
-            await userNode('remedios/' + id).update(data);
+            await userFolderRef().collection('remedios').doc(id).update(data);
         } else {
-            await userNode('remedios').push(data);
+            await userFolderRef().collection('remedios').add(data);
         }
         closeModal('medModal');
     }
@@ -2508,12 +2510,12 @@
         const med = appState.remedios.find(m => m.id === id);
         if (!med) return;
         const novo = Math.max(0, Number(med.estoque) + delta);
-        await userNode('remedios/' + id + '/estoque').set(novo);
+        await userFolderRef().collection('remedios').doc(id).update({ estoque: novo });
     }
 
     async function deleteMed(id) {
         if (!confirm('Deseja excluir este remédio do cadastro?')) return;
-        await userNode('remedios/' + id).remove();
+        await userFolderRef().collection('remedios').doc(id).delete();
     }
 
     // ==================== RECEITAS DO POSTO DE SAÚDE ====================
@@ -2601,16 +2603,16 @@
         };
 
         if (id) {
-            await userNode('receitas/' + id).update(data);
+            await userFolderRef().collection('receitas').doc(id).update(data);
         } else {
-            await userNode('receitas').push(data);
+            await userFolderRef().collection('receitas').add(data);
         }
         closeModal('recipeModal');
     }
 
     async function deleteRecipe(id) {
         if (!confirm('Excluir esta receita?')) return;
-        await userNode('receitas/' + id).remove();
+        await userFolderRef().collection('receitas').doc(id).delete();
     }
 
     // ==================== UTILITÁRIOS ====================
