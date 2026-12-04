@@ -162,6 +162,39 @@
             border-color: var(--primary);
         }
 
+        .password-wrapper {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .password-wrapper input {
+            padding-right: 48px;
+        }
+
+        .toggle-pass-btn {
+            position: absolute;
+            right: 10px;
+            background: transparent;
+            border: none;
+            font-size: 1.2rem;
+            cursor: pointer;
+            padding: 6px;
+            color: var(--text-muted);
+        }
+
+        .forgot-link {
+            display: inline-block;
+            margin-top: 8px;
+            background: none;
+            border: none;
+            color: var(--primary);
+            font-size: 0.9rem;
+            font-weight: 700;
+            cursor: pointer;
+            text-decoration: underline;
+        }
+
         .form-row {
             display: grid;
             grid-template-columns: 1fr 1fr;
@@ -233,6 +266,12 @@
             background: var(--danger-bg);
             color: var(--danger);
             border: 1px solid #fca5a5;
+        }
+
+        .alert-success {
+            background: var(--success-bg);
+            color: var(--success);
+            border: 1px solid #86efac;
         }
 
         /* Cabeçalho Compacto e Recolhível */
@@ -1026,6 +1065,7 @@
             </div>
 
             <div id="authErrorBox" class="alert-box alert-error hidden"></div>
+            <div id="authSuccessBox" class="alert-box alert-success hidden"></div>
 
             <form id="authForm" onsubmit="handleAuthSubmit(event)">
                 <div id="patientNameGroup" class="form-group hidden">
@@ -1040,7 +1080,13 @@
 
                 <div class="form-group">
                     <label for="authPassword">Senha (mínimo 6 caracteres) *</label>
-                    <input type="password" id="authPassword" required minlength="6" placeholder="Digite sua senha">
+                    <div class="password-wrapper">
+                        <input type="password" id="authPassword" required minlength="6" placeholder="Digite sua senha">
+                        <button type="button" class="toggle-pass-btn" onclick="togglePasswordVisibility()" title="Mostrar ou ocultar senha">👁️</button>
+                    </div>
+                    <div id="forgotPassRow" style="text-align: right;">
+                        <button type="button" class="forgot-link" onclick="sendPasswordReset()">Esqueci minha senha</button>
+                    </div>
                 </div>
 
                 <button type="submit" id="authSubmitBtn" class="btn btn-primary">
@@ -1074,7 +1120,7 @@
                 </div>
             </div>
             <div class="sync-status">
-                <span id="syncIndicator">🟢 Sincronizado na nuvem</span>
+                <span id="syncIndicator">🟢 Conectado ao Realtime Database</span>
                 <span id="userEmailDisplay" style="font-size: 0.72rem; opacity: 0.85;"></span>
             </div>
         </header>
@@ -1349,16 +1395,17 @@
     </div>
 </div>
 
-<!-- Firebase SDKs (Compat v10) -->
+<!-- Firebase SDKs (Compat v10 - Auth + Realtime Database) -->
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 
 <script>
-    // Configuração do Projeto Firebase: remedios-15886
+    // Configuração do Projeto Firebase: remedios-15886 (com Realtime Database)
     const MEU_FIREBASE = {
         apiKey: "AIzaSyAHLAOzcYwcc4hTWlzIMMeDreFQRe4S7Tw",
         authDomain: "remedios-15886.firebaseapp.com",
+        databaseURL: "https://remedios-15886-default-rtdb.firebaseio.com",
         projectId: "remedios-15886",
         storageBucket: "remedios-15886.firebasestorage.app",
         messagingSenderId: "929622934425",
@@ -1367,11 +1414,11 @@
     };
 
     let auth = null;
-    let db = null;
+    let rtdb = null;
     let firebaseReady = false;
     let currentUser = null;
     let authMode = 'login';
-    let unsubscribers = [];
+    let userRootRef = null;
 
     // Controle de Notificações e Alarme Sonoro
     let notificationsEnabled = localStorage.getItem('remedios_notif_on') === 'true';
@@ -1379,7 +1426,7 @@
     let alarmInterval = null;
     let audioCtx = null;
 
-    // Estado em memória sincronizado com usuarios/{uid}
+    // Estado em memória sincronizado com usuarios/{uid} no Realtime Database
     let appState = {
         paciente: {
             nome: 'Paciente',
@@ -1407,7 +1454,7 @@
                 firebase.initializeApp(MEU_FIREBASE);
             }
             auth = firebase.auth();
-            db = firebase.firestore();
+            rtdb = firebase.database();
             firebaseReady = true;
 
             auth.onAuthStateChanged((user) => {
@@ -1429,21 +1476,54 @@
     function switchAuthMode(mode) {
         authMode = mode;
         document.getElementById('authErrorBox').classList.add('hidden');
+        document.getElementById('authSuccessBox').classList.add('hidden');
         document.getElementById('tabLoginBtn').classList.toggle('active', mode === 'login');
         document.getElementById('tabRegisterBtn').classList.toggle('active', mode === 'register');
 
         const patientGroup = document.getElementById('patientNameGroup');
         const patientInput = document.getElementById('regPatientName');
         const submitBtn = document.getElementById('authSubmitBtn');
+        const forgotRow = document.getElementById('forgotPassRow');
 
         if (mode === 'register') {
             patientGroup.classList.remove('hidden');
             patientInput.required = true;
+            forgotRow.classList.add('hidden');
             submitBtn.textContent = 'Criar Cadastro';
         } else {
             patientGroup.classList.add('hidden');
             patientInput.required = false;
+            forgotRow.classList.remove('hidden');
             submitBtn.textContent = 'Entrar na Conta';
+        }
+    }
+
+    function togglePasswordVisibility() {
+        const passInput = document.getElementById('authPassword');
+        passInput.type = passInput.type === 'password' ? 'text' : 'password';
+    }
+
+    async function sendPasswordReset() {
+        const email = document.getElementById('authEmail').value.trim();
+        document.getElementById('authErrorBox').classList.add('hidden');
+        document.getElementById('authSuccessBox').classList.add('hidden');
+
+        if (!email) {
+            showAuthError('Digite seu e-mail acima antes de clicar em "Esqueci minha senha".');
+            return;
+        }
+        if (!firebaseReady || !auth) {
+            showAuthError('Servidor ainda carregando, tente novamente em instantes.');
+            return;
+        }
+
+        try {
+            await auth.sendPasswordResetEmail(email);
+            const okBox = document.getElementById('authSuccessBox');
+            okBox.textContent = 'Link de redefinição de senha enviado para ' + email + '! Verifique sua caixa de entrada e spam.';
+            okBox.classList.remove('hidden');
+        } catch (err) {
+            showAuthError(translateFirebaseError(err.code, err.message));
         }
     }
 
@@ -1460,6 +1540,7 @@
         const submitBtn = document.getElementById('authSubmitBtn');
 
         document.getElementById('authErrorBox').classList.add('hidden');
+        document.getElementById('authSuccessBox').classList.add('hidden');
         submitBtn.disabled = true;
         submitBtn.textContent = 'Aguarde...';
 
@@ -1467,9 +1548,9 @@
             if (authMode === 'register') {
                 const cred = await auth.createUserWithEmailAndPassword(email, password);
                 const uid = cred.user.uid;
-                await db.collection('usuarios').doc(uid).set({
+                await rtdb.ref('usuarios/' + uid).update({
                     email: email,
-                    criadoEm: firebase.firestore.FieldValue.serverTimestamp(),
+                    criadoEm: firebase.database.ServerValue.TIMESTAMP,
                     paciente: {
                         nome: patientName || 'Paciente',
                         nascimento: '',
@@ -1478,7 +1559,7 @@
                         alergias: '',
                         observacoes: ''
                     }
-                }, { merge: true });
+                });
             } else {
                 await auth.signInWithEmailAndPassword(email, password);
             }
@@ -1494,13 +1575,13 @@
         const map = {
             'auth/invalid-email': 'O e-mail digitado não é válido.',
             'auth/user-not-found': 'Nenhuma conta encontrada com este e-mail. Clique em "Criar Cadastro".',
-            'auth/wrong-password': 'Senha incorreta. Tente novamente.',
-            'auth/invalid-credential': 'E-mail ou senha incorretos.',
+            'auth/wrong-password': 'Senha incorreta. Use o olho 👁️ para conferir ou clique em "Esqueci minha senha".',
+            'auth/invalid-credential': 'E-mail ou senha incorretos. Confira a senha no ícone 👁️ ou clique em "Esqueci minha senha".',
             'auth/email-already-in-use': 'Este e-mail já possui cadastro. Clique na aba "Entrar".',
             'auth/weak-password': 'A senha deve ter pelo menos 6 caracteres.',
-            'auth/too-many-requests': 'Muitas tentativas. Aguarde alguns instantes e tente de novo.',
+            'auth/too-many-requests': 'Muitas tentativas seguidas. Aguarde alguns minutos ou redefina a senha.',
             'auth/network-request-failed': 'Sem conexão com a internet ou acesso bloqueado.',
-            'auth/unauthorized-domain': 'Este domínio não está autorizado no Firebase Authentication. Adicione o endereço do seu site nas configurações do Firebase.'
+            'auth/unauthorized-domain': 'Este domínio não está autorizado no Firebase Authentication.'
         };
         return map[code] || ('Não foi possível entrar (' + (code || 'erro') + '): ' + (rawMessage || 'Verifique seus dados.'));
     }
@@ -1530,14 +1611,25 @@
         localStorage.setItem('remedios_header_collapsed', isCollapsed ? 'true' : 'false');
     }
 
-    // ==================== SINCRONIZAÇÃO COM FIRESTORE ====================
-    function userFolderRef() {
-        return db.collection('usuarios').doc(currentUser.uid);
+    // ==================== SINCRONIZAÇÃO COM REALTIME DATABASE ====================
+    function userNode(subpath) {
+        const base = 'usuarios/' + currentUser.uid;
+        return subpath ? rtdb.ref(base + '/' + subpath) : rtdb.ref(base);
     }
 
     function cleanupListeners() {
-        unsubscribers.forEach(unsub => unsub());
-        unsubscribers = [];
+        if (userRootRef) {
+            userRootRef.off();
+            userRootRef = null;
+        }
+    }
+
+    function objectToArray(obj) {
+        if (!obj || typeof obj !== 'object') return [];
+        return Object.keys(obj).map(key => ({
+            id: key,
+            ...obj[key]
+        }));
     }
 
     function enterApp() {
@@ -1554,55 +1646,46 @@
 
         cleanupListeners();
 
-        const unsubProfile = userFolderRef().onSnapshot((doc) => {
-            if (doc.exists && doc.data().paciente) {
-                appState.paciente = { ...appState.paciente, ...doc.data().paciente };
+        userRootRef = userNode();
+        userRootRef.on('value', (snapshot) => {
+            const val = snapshot.val() || {};
+
+            if (val.paciente) {
+                appState.paciente = { ...appState.paciente, ...val.paciente };
             } else {
-                userFolderRef().set({
-                    email: currentUser.email,
-                    paciente: appState.paciente
-                }, { merge: true });
+                userNode('paciente').set(appState.paciente);
             }
-            renderPatientHeader();
-            fillPatientForm();
-        });
 
-        const unsubMeds = userFolderRef().collection('remedios').onSnapshot((snap) => {
-            appState.remedios = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-            appState.remedios.sort((a, b) => a.nome.localeCompare(b.nome));
-            renderMeds();
-            renderAgenda();
-            renderPlainReport();
-        });
+            appState.remedios = objectToArray(val.remedios);
+            appState.remedios.sort((a, b) => (a.nome || '').localeCompare(b.nome || ''));
 
-        const unsubScheds = userFolderRef().collection('agendamentos').onSnapshot((snap) => {
-            appState.agendamentos = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-            renderAgenda();
-            renderPlainReport();
-        });
+            appState.agendamentos = objectToArray(val.agendamentos);
 
-        const unsubTaken = userFolderRef().collection('tomados').onSnapshot((snap) => {
-            const map = {};
-            snap.docs.forEach(d => {
-                const data = d.data();
-                if (data.status) {
-                    map[d.id] = data;
-                } else if (data.tomado === true) {
-                    map[d.id] = { ...data, status: 'tomado' };
+            const rawTomados = val.tomados || {};
+            const regMap = {};
+            Object.keys(rawTomados).forEach(k => {
+                const item = rawTomados[k];
+                if (!item) return;
+                if (item.status) {
+                    regMap[k] = item;
+                } else if (item.tomado === true) {
+                    regMap[k] = { ...item, status: 'tomado' };
                 }
             });
-            appState.registros = map;
+            appState.registros = regMap;
+
+            appState.receitas = objectToArray(val.receitas);
+            appState.receitas.sort((a, b) => (a.validade || '').localeCompare(b.validade || ''));
+
+            renderPatientHeader();
+            fillPatientForm();
+            renderMeds();
             renderAgenda();
-            renderPlainReport();
-        });
-
-        const unsubRecipes = userFolderRef().collection('receitas').onSnapshot((snap) => {
-            appState.receitas = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-            appState.receitas.sort((a, b) => a.validade.localeCompare(b.validade));
             renderRecipes();
+            renderPlainReport();
+        }, (error) => {
+            document.getElementById('syncIndicator').textContent = '🔴 Erro de permissão no banco: ' + error.message;
         });
-
-        unsubscribers.push(unsubProfile, unsubMeds, unsubScheds, unsubTaken, unsubRecipes);
     }
 
     // ==================== NAVEGAÇÃO ENTRE ABAS ====================
@@ -1796,7 +1879,7 @@
             observacoes: document.getElementById('patNotes').value.trim()
         };
 
-        await userFolderRef().set({ paciente: pacienteData }, { merge: true });
+        await userNode('paciente').set(pacienteData);
         alert('Dados do paciente salvos com sucesso!');
         switchTab('agenda');
     }
@@ -1853,7 +1936,7 @@
                 if (s.frequencia === 'single') return s.dataInicio === selectedDate;
                 return selectedDate >= (s.dataInicio || '2000-01-01');
             })
-            .sort((a, b) => a.horario.localeCompare(b.horario));
+            .sort((a, b) => (a.horario || '').localeCompare(b.horario || ''));
 
         if (daySchedules.length === 0) {
             document.getElementById('progressText').textContent = '0 de 0';
@@ -1951,21 +2034,19 @@
 
         const nextStatus = (prevStatus === targetStatus) ? null : targetStatus;
 
-        const batch = db.batch();
-        const regRef = userFolderRef().collection('tomados').doc(regKey);
-
+        const updates = {};
         if (nextStatus === null) {
-            batch.delete(regRef);
+            updates['tomados/' + regKey] = null;
         } else {
-            batch.set(regRef, {
+            updates['tomados/' + regKey] = {
                 status: nextStatus,
                 tomado: nextStatus === 'tomado',
                 data: selectedDate,
                 horarioId: schedId,
                 horario: sched.horario,
                 remedioNome: medName,
-                atualizadoEm: firebase.firestore.FieldValue.serverTimestamp()
-            });
+                atualizadoEm: firebase.database.ServerValue.TIMESTAMP
+            };
         }
 
         if (med) {
@@ -1978,12 +2059,11 @@
 
             if (stockDelta !== 0) {
                 const novoEstoque = Math.max(0, Number(med.estoque) + stockDelta);
-                const medRef = userFolderRef().collection('remedios').doc(med.id);
-                batch.update(medRef, { estoque: novoEstoque });
+                updates['remedios/' + med.id + '/estoque'] = novoEstoque;
             }
         }
 
-        await batch.commit();
+        await userNode().update(updates);
     }
 
     // Máscara 24h (00:00 até 23:59)
@@ -2074,16 +2154,16 @@
         };
 
         if (id) {
-            await userFolderRef().collection('agendamentos').doc(id).update(data);
+            await userNode('agendamentos/' + id).update(data);
         } else {
-            await userFolderRef().collection('agendamentos').add(data);
+            await userNode('agendamentos').push(data);
         }
         closeModal('scheduleModal');
     }
 
     async function deleteSchedule(id) {
         if (!confirm('Remover este horário da agenda?')) return;
-        await userFolderRef().collection('agendamentos').doc(id).delete();
+        await userNode('agendamentos/' + id).remove();
     }
 
     // ==================== ABA RESUMO VISUAL + TEXTO ====================
@@ -2107,7 +2187,7 @@
         let totalRecusado = 0;
         let totalDosesConsideradas = 0;
 
-        const plainLines = [`*RESUMO DE MEDICAÇÃO - ${appState.paciente.nome.toUpperCase()}*`, ''];
+        const plainLines = [`*RESUMO DE MEDICAÇÃO - ${(appState.paciente.nome || 'PACIENTE').toUpperCase()}*`, ''];
         let timelineHtml = '';
 
         descDates.forEach(dateIso => {
@@ -2120,7 +2200,7 @@
                     if (s.frequencia === 'single') return s.dataInicio === dateIso;
                     return dateIso >= (s.dataInicio || '2000-01-01');
                 })
-                .sort((a, b) => a.horario.localeCompare(b.horario));
+                .sort((a, b) => (a.horario || '').localeCompare(b.horario || ''));
 
             const dayRegs = Object.values(appState.registros).filter(r => r.data === dateIso);
 
@@ -2218,7 +2298,6 @@
             `;
         });
 
-        // Montagem do texto puro em ordem cronológica crescente para cópia
         sortedDates.forEach(dateIso => {
             const [y, m, d] = dateIso.split('-');
             const shortDate = `${d}/${m}`;
@@ -2228,7 +2307,7 @@
                     if (s.frequencia === 'single') return s.dataInicio === dateIso;
                     return dateIso >= (s.dataInicio || '2000-01-01');
                 })
-                .sort((a, b) => a.horario.localeCompare(b.horario));
+                .sort((a, b) => (a.horario || '').localeCompare(b.horario || ''));
 
             const dayRegs = Object.values(appState.registros).filter(r => r.data === dateIso);
             if (dayScheds.length === 0 && dayRegs.length === 0) return;
@@ -2344,7 +2423,7 @@
         container.innerHTML = appState.remedios.map(med => {
             const minAlert = Number(med.alertaMinimo || 5);
             const lowStock = Number(med.estoque) <= minAlert;
-            const daysToExpire = diffDays(today, med.validade);
+            const daysToExpire = med.validade ? diffDays(today, med.validade) : 999;
 
             let expBadge = `<span class="badge badge-ok">Validade: ${formatBrDate(med.validade)}</span>`;
             if (daysToExpire < 0) {
@@ -2418,9 +2497,9 @@
         };
 
         if (id) {
-            await userFolderRef().collection('remedios').doc(id).update(data);
+            await userNode('remedios/' + id).update(data);
         } else {
-            await userFolderRef().collection('remedios').add(data);
+            await userNode('remedios').push(data);
         }
         closeModal('medModal');
     }
@@ -2429,12 +2508,12 @@
         const med = appState.remedios.find(m => m.id === id);
         if (!med) return;
         const novo = Math.max(0, Number(med.estoque) + delta);
-        await userFolderRef().collection('remedios').doc(id).update({ estoque: novo });
+        await userNode('remedios/' + id + '/estoque').set(novo);
     }
 
     async function deleteMed(id) {
         if (!confirm('Deseja excluir este remédio do cadastro?')) return;
-        await userFolderRef().collection('remedios').doc(id).delete();
+        await userNode('remedios/' + id).remove();
     }
 
     // ==================== RECEITAS DO POSTO DE SAÚDE ====================
@@ -2453,7 +2532,7 @@
 
         const today = getTodayStr();
         container.innerHTML = appState.receitas.map(rec => {
-            const daysLeft = diffDays(today, rec.validade);
+            const daysLeft = rec.validade ? diffDays(today, rec.validade) : 0;
             let statusBadge = `<span class="badge badge-ok">✅ Válida (faltam ${daysLeft} dias)</span>`;
             if (daysLeft < 0) {
                 statusBadge = `<span class="badge badge-danger">🚨 VENCIDA há ${Math.abs(daysLeft)} dia(s) - Renovar!</span>`;
@@ -2522,16 +2601,16 @@
         };
 
         if (id) {
-            await userFolderRef().collection('receitas').doc(id).update(data);
+            await userNode('receitas/' + id).update(data);
         } else {
-            await userFolderRef().collection('receitas').add(data);
+            await userNode('receitas').push(data);
         }
         closeModal('recipeModal');
     }
 
     async function deleteRecipe(id) {
         if (!confirm('Excluir esta receita?')) return;
-        await userFolderRef().collection('receitas').doc(id).delete();
+        await userNode('receitas/' + id).remove();
     }
 
     // ==================== UTILITÁRIOS ====================
